@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.core.contracts.auth import AuthenticatedPrincipal
 from backend.app.core.exceptions import DomainException
+from backend.app.modules.engagements.audit import record_sensitive_access
 from backend.app.modules.engagements.interfaces import IEngagementsDomainService
 from backend.app.modules.engagements.repository import (
     EngagementExtensionRepository,
@@ -337,6 +338,13 @@ class EngagementService:
         if not rel:
             raise RelationshipNotFoundException(details={"relationship_id": str(relationship_id)})
         self.verify_participant_access(rel, principal)
+
+        is_supervisor = any(principal.has_role(r) for r in self.SUPERVISORY_ROLES)
+        if not is_supervisor and rel.client_user_id == principal.id:
+            raise NotRelationshipParticipantException(
+                message="Only the assigned professional or clinical supervisor can accept a therapeutic relationship.",
+                details={"relationship_id": str(relationship_id)},
+            )
 
         if rel.status not in ("pending", "draft", "reopened"):
             raise InvalidStateTransitionException(
@@ -782,12 +790,22 @@ class IntakeService:
                 message="Caller is not authorized to inspect this intake questionnaire submission.",
             )
 
-        # Non-clients must provide justification
-        if not is_client and (not access_reason or len(access_reason.strip()) < 10):
-            raise DomainException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                code="ACCESS_REASON_REQUIRED",
-                message="Access reason must be supplied with at least 10 characters for clinical audit logging.",
+        # Non-clients must provide justification and log sensitive access
+        if not is_client:
+            if not access_reason or len(access_reason.strip()) < 10:
+                raise DomainException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    code="ACCESS_REASON_REQUIRED",
+                    message="Access reason must be supplied with at least 10 characters for clinical audit logging.",
+                )
+            record_sensitive_access(
+                db=self.db,
+                actor_user_id=principal.id,
+                actor_role=principal.primary_role,
+                target_data_domain="intake",
+                target_record_id=sub.id,
+                access_reason=access_reason.strip(),
+                action_type="read",
             )
 
         responses = self.repo.get_submission_responses(sub.id)
@@ -908,6 +926,26 @@ class IntakeService:
         sub = self.repo.get_submission_by_id(submission_id)
         if not sub:
             raise SubmissionNotFoundException(details={"submission_id": str(submission_id)})
+
+        is_supervisor = any(principal.has_role(r) for r in ("super_admin", "clinical_director"))
+        is_authorized_pro = False
+        if sub.relationship_id:
+            rel = self.repo.get_relationship_by_id(sub.relationship_id)
+            if rel:
+                prof = self.db.scalars(
+                    select(ProfessionalProfile).where(ProfessionalProfile.id == rel.professional_profile_id)
+                ).first()
+                if prof and prof.user_id == principal.id:
+                    is_authorized_pro = True
+        elif principal.has_role("professional"):
+            is_authorized_pro = True
+
+        if not (is_authorized_pro or is_supervisor):
+            raise DomainException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                code="FORBIDDEN_INTAKE_REVIEW",
+                message="Only an authorized practitioner or clinical director may mark an intake submission reviewed.",
+            )
 
         sub.submission_status = "reviewed"
         sub.reviewed_at = datetime.now(timezone.utc)

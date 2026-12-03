@@ -304,10 +304,10 @@ def verify_live_telehealth_authorized(
 
     Authorizes live telehealth session joining:
     1. Caller must be an authorized clinical participant (client or professional).
-    2. Session status must not be cancelled.
+    2. Session status must be 'scheduled' or 'active' (blocks cancelled/completed/no_show).
 
     Raises:
-        PermissionDeniedError: If caller is not authorized.
+        PermissionDeniedError: If caller is not authorized or session is inactive/cancelled.
     """
     if getattr(session_obj, "client_user_id", None) != user_id and getattr(session_obj, "professional_user_id", None) != user_id:
         logger.warning(
@@ -317,6 +317,12 @@ def verify_live_telehealth_authorized(
         )
         raise PermissionDeniedError(
             f"User {user_id} is not an authorized participant in clinical teleconsultation session {getattr(session_obj, 'id', None)}."
+        )
+
+    session_status = getattr(session_obj, "session_status", "scheduled")
+    if session_status not in ("scheduled", "active"):
+        raise PermissionDeniedError(
+            f"Live teleconsultation session cannot be joined in status '{session_status}'."
         )
 
 

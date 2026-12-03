@@ -97,8 +97,17 @@ async def get_optional_principal(
     Resolve principal from session cookie, Authorization Bearer header, or test headers.
     Returns None if no authentication credentials are provided.
     """
-    # 1. Fast path: Test header mock injection (for unit testing and integration mocks)
+    # 1. Fast path: Test header mock injection (strictly restricted to isolated testing opt-in)
     if x_test_user_id:
+        import os
+
+        if (
+            os.getenv("APP_ENV", "").strip().lower() != "testing"
+            or os.getenv("PSYCHHUB_ENABLE_TEST_AUTH_BYPASS", "0") != "1"
+        ):
+            raise AuthenticationError(
+                "X-Test-User-Id mock authentication header is strictly prohibited outside isolated testing."
+            )
         try:
             uid = UUID(x_test_user_id)
             roles = [r.strip() for r in x_test_roles.split(",")] if x_test_roles else ["client"]

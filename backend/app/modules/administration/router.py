@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from typing import Any, Callable, List, Optional
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Request, status
 from sqlalchemy.orm import Session
 
 from backend.app.api.dependencies.auth import (
@@ -20,7 +20,7 @@ from backend.app.api.dependencies.database import get_db
 from backend.app.api.responses import paginated_response, success_response
 from backend.app.core.contracts.auth import AuthenticatedPrincipal
 from backend.app.core.contracts.response import PaginatedResponse, StandardResponse
-from backend.app.core.exceptions import AuthorizationError
+from backend.app.core.exceptions import AuthorizationError, PermissionDeniedError
 from backend.app.modules.administration.moderation_service import moderation_service
 from backend.app.modules.administration.safeguarding_router import safeguarding_router
 from backend.app.modules.administration.safeguarding_service import safeguarding_service
@@ -453,9 +453,22 @@ def list_announcements_admin(
     summary="Query active announcements for callers filtered by cohort and active time window",
 )
 def list_active_announcements(
+    request: Request,
     cohort: str = Query("all", pattern="^(all|professionals|clients|staff)$"),
     db: Session = Depends(get_db),
 ):
+    if cohort == "staff":
+        from backend.app.api.dependencies.auth import get_current_principal
+        from backend.app.modules.administration.service import OPERATIONAL_STAFF_ROLES
+
+        principal = get_current_principal(
+            request=request,
+            authorization=request.headers.get("authorization"),
+            db=db,
+        )
+        if not any(principal.has_role(r) for r in OPERATIONAL_STAFF_ROLES):
+            raise PermissionDeniedError("Staff cohort announcements require operational staff privileges.")
+
     items = administration_service.list_active_announcements(db=db, user_cohort=cohort)
     return success_response(data=items)
 

@@ -230,7 +230,7 @@ class PrivacyAndAuditService:
             query = query.where(AuditEvent.outcome == outcome)
 
         total = db.scalar(
-            select(func.count(AuditEvent.id))
+            select(func.count()).select_from(query.subquery())
         ) or 0
 
         events = db.execute(
@@ -682,7 +682,7 @@ class PrivacyAndAuditService:
         if status:
             query = query.where(DataSubjectRequest.status == status)
 
-        total = db.scalar(select(func.count(DataSubjectRequest.id))) or 0
+        total = db.scalar(select(func.count()).select_from(query.subquery())) or 0
 
         requests = db.execute(
             query.order_by(DataSubjectRequest.requested_at.desc())
@@ -778,6 +778,8 @@ class PrivacyAndAuditService:
         # Execute lawful pseudonymization
         anonymized_email = f"anonymized_{target_user.id}@deleted.psychhub.internal"
         target_user.email = anonymized_email
+        target_user.phone_number = None
+        target_user.phone_verified = False
         target_user.account_status = "deactivated"
 
         # Scrub profile attributes if exists
@@ -787,7 +789,8 @@ class PrivacyAndAuditService:
         if profile:
             profile.first_name = "Anonymized"
             profile.last_name = "User"
-            profile.phone_number = None
+            profile.display_name = "Anonymized User"
+            profile.bio = None
 
         # Revoke all active sessions
         revoked_count = IdentityService.revoke_all_user_sessions(

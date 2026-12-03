@@ -5,16 +5,19 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response, status
 from sqlalchemy.orm import Session
 
-from backend.app.api.dependencies.auth import get_current_principal
+from backend.app.api.dependencies.auth import get_current_principal, require_active_principal
 from backend.app.api.dependencies.database import get_db
+from backend.app.core.config import AppEnvironment, get_settings
 from backend.app.core.contracts.auth import AuthenticatedPrincipal
 from backend.app.modules.identity.schemas import (
+    ChangePasswordRequest,
     ForgotPasswordRequest,
     LoginRequest,
     LoginResponse,
     MessageResponse,
     RegisterRequest,
     RegisterResponse,
+    ResendVerificationRequest,
     ResetPasswordRequest,
     RevokeAllSessionsResponse,
     UserMeResponse,
@@ -56,13 +59,20 @@ def register(
         user_agent=user_agent,
     )
 
+    settings = get_settings()
+    debug_token = (
+        token
+        if settings.app_env in (AppEnvironment.DEVELOPMENT, AppEnvironment.TESTING)
+        else None
+    )
+
     return RegisterResponse(
         user_id=user.id,
         email=user.email,
         account_status=user.account_status,
         email_verified=user.email_verified,
         message="Registration successful. Please verify your email.",
-        verification_token_debug=token,
+        verification_token_debug=debug_token,
     )
 
 
@@ -108,6 +118,13 @@ def login(
 ):
     ip_addr = request.client.host if request.client else "127.0.0.1"
     user_agent = request.headers.get("user-agent")
+    settings = get_settings()
+
+    IdentityService.check_login_rate_limit(
+        email=payload.email,
+        ip_address=ip_addr,
+        limit_per_minute=settings.security.rate_limit_login_per_minute,
+    )
 
     user, session, token, roles = IdentityService.authenticate_user(
         db=db,
@@ -117,14 +134,14 @@ def login(
         user_agent=user_agent,
     )
 
-    # Set secure HttpOnly cookie
+    # Set session cookie bound to AppSettings security flags
     response.set_cookie(
-        key="psychhub_session",
+        key=settings.security.session_cookie_name,
         value=token,
-        max_age=7 * 24 * 3600,
-        httponly=True,
-        secure=True,
-        samesite="lax",
+        max_age=settings.security.session_duration_days * 24 * 3600,
+        httponly=settings.security.session_cookie_httponly,
+        secure=settings.security.session_cookie_secure,
+        samesite=settings.security.session_cookie_samesite,
         path="/",
     )
 
@@ -165,12 +182,13 @@ def logout(
             user_agent=user_agent,
         )
 
+    sec = get_settings().security
     response.delete_cookie(
-        key="psychhub_session",
+        key=sec.session_cookie_name,
         path="/",
-        httponly=True,
-        secure=True,
-        samesite="lax",
+        httponly=sec.session_cookie_httponly,
+        secure=sec.session_cookie_secure,
+        samesite=sec.session_cookie_samesite,
     )
 
     return MessageResponse(message="Logged out successfully.")
@@ -199,18 +217,68 @@ def revoke_all_sessions(
         user_agent=user_agent,
     )
 
+    sec = get_settings().security
     response.delete_cookie(
-        key="psychhub_session",
+        key=sec.session_cookie_name,
         path="/",
-        httponly=True,
-        secure=True,
-        samesite="lax",
+        httponly=sec.session_cookie_httponly,
+        secure=sec.session_cookie_secure,
+        samesite=sec.session_cookie_samesite,
     )
 
     return RevokeAllSessionsResponse(
         message="All active sessions revoked successfully.",
         revoked_count=count,
     )
+
+
+@router.post(
+    "/resend-verification",
+    response_model=MessageResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Re-issue email verification token for pending accounts",
+)
+def resend_verification(
+    payload: ResendVerificationRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    ip_addr = request.client.host if request.client else "127.0.0.1"
+    user_agent = request.headers.get("user-agent")
+    IdentityService.resend_verification(
+        db=db,
+        email=payload.email,
+        ip_address=ip_addr,
+        user_agent=user_agent,
+    )
+    return MessageResponse(
+        message="If an unverified account exists with that email, a verification link has been dispatched."
+    )
+
+
+@router.post(
+    "/change-password",
+    response_model=MessageResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Change password for the currently authenticated active user",
+)
+def change_password(
+    payload: ChangePasswordRequest,
+    request: Request,
+    principal: AuthenticatedPrincipal = Depends(require_active_principal),
+    db: Session = Depends(get_db),
+):
+    ip_addr = request.client.host if request.client else "127.0.0.1"
+    user_agent = request.headers.get("user-agent")
+    IdentityService.change_password(
+        db=db,
+        user_id=principal.id,
+        current_password=payload.current_password,
+        new_password=payload.new_password,
+        ip_address=ip_addr,
+        user_agent=user_agent,
+    )
+    return MessageResponse(message="Password changed successfully.")
 
 
 @router.post(
