@@ -16,6 +16,7 @@ Security & Architectural Rules:
 
 from __future__ import annotations
 
+import asyncio
 from datetime import datetime, timedelta, timezone
 from enum import Enum
 import hashlib
@@ -181,13 +182,65 @@ class CloudflareR2StorageProvider(StorageProviderProtocol):
         bucket_name: str = "psychhub-production-media",
         public_url: Optional[str] = None,
         default_ttl: int = PRESIGNED_URL_TTL_SECONDS,
+        endpoint_override: Optional[str] = None,
     ):
         self.account_id = account_id
         self.access_key_id = access_key_id
         self.secret_access_key = secret_access_key
         self.bucket_name = bucket_name
+        self.endpoint_override = endpoint_override
         self.public_url = public_url or f"https://{account_id}.r2.cloudflarestorage.com"
         self.default_ttl = default_ttl
+        self._s3_client = None
+
+    @property
+    def _has_live_credentials(self) -> bool:
+        mock_markers = {
+            "",
+            "mock_r2_account",
+            "mock_account_id",
+            "mock_r2_key",
+            "mock_access_key",
+            "mock_r2_secret",
+            "mock_secret_key",
+            "your-cloudflare-account-id",
+            "your-r2-access-key-id",
+            "your-r2-secret-access-key",
+        }
+        return (
+            self.account_id not in mock_markers
+            and self.access_key_id not in mock_markers
+            and self.secret_access_key not in mock_markers
+        )
+
+    def _get_s3_client(self):
+        if self._s3_client is None:
+            import boto3
+            from botocore.config import Config
+
+            endpoint = self.endpoint_override or f"https://{self.account_id}.r2.cloudflarestorage.com"
+            self._s3_client = boto3.client(
+                "s3",
+                endpoint_url=endpoint,
+                aws_access_key_id=self.access_key_id,
+                aws_secret_access_key=self.secret_access_key,
+                config=Config(
+                    signature_version="s3v4",
+                    s3={"addressing_style": "path"},
+                    retries={"max_attempts": 3, "mode": "standard"},
+                ),
+                region_name="auto",
+            )
+        return self._s3_client
+
+    def _parse_storage_ref(self, storage_ref: str) -> tuple[str, str]:
+        prefix = f"r2://{self.bucket_name}/"
+        if storage_ref.startswith("r2://"):
+            rest = storage_ref[5:]
+            if "/" in rest:
+                bucket, key = rest.split("/", 1)
+                return bucket, key
+        return self.bucket_name, storage_ref.replace(prefix, "").lstrip("/")
 
     def _calculate_sigv4_presigned_url(
         self,
@@ -336,15 +389,48 @@ class CloudflareR2StorageProvider(StorageProviderProtocol):
         )
 
     async def verify_object_exists(self, storage_ref: str) -> bool:
-        return True
+        if not self._has_live_credentials:
+            return storage_ref.startswith("r2://") or "/" in storage_ref
+        bucket, key = self._parse_storage_ref(storage_ref)
+        client = self._get_s3_client()
+        try:
+            await asyncio.to_thread(client.head_object, Bucket=bucket, Key=key)
+            return True
+        except Exception:
+            return False
 
     async def get_object_metadata(self, storage_ref: str) -> Dict[str, Any]:
-        return {"size": 1024, "content_type": "application/pdf"}
+        if not self._has_live_credentials:
+            return {"size": 1024, "content_type": "application/pdf"}
+        bucket, key = self._parse_storage_ref(storage_ref)
+        client = self._get_s3_client()
+        resp = await asyncio.to_thread(client.head_object, Bucket=bucket, Key=key)
+        return {
+            "size": resp.get("ContentLength", 0),
+            "content_type": resp.get("ContentType", "application/octet-stream"),
+            "etag": resp.get("ETag", "").strip('"'),
+        }
 
     async def delete_object(self, storage_ref: str) -> bool:
+        if not self._has_live_credentials:
+            return True
+        bucket, key = self._parse_storage_ref(storage_ref)
+        client = self._get_s3_client()
+        await asyncio.to_thread(client.delete_object, Bucket=bucket, Key=key)
         return True
 
     async def copy_object(self, source_ref: str, destination_ref: str) -> bool:
+        if not self._has_live_credentials:
+            return True
+        src_bucket, src_key = self._parse_storage_ref(source_ref)
+        dst_bucket, dst_key = self._parse_storage_ref(destination_ref)
+        client = self._get_s3_client()
+        await asyncio.to_thread(
+            client.copy_object,
+            Bucket=dst_bucket,
+            Key=dst_key,
+            CopySource={"Bucket": src_bucket, "Key": src_key},
+        )
         return True
 
 

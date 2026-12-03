@@ -32,6 +32,7 @@ class CredentialUploadUrlRequest(BaseModel):
     file_name: str = Field(..., min_length=1, max_length=255)
     mime_type: str = Field(..., pattern="^(application/pdf|image/png|image/jpeg)$")
     file_size_bytes: int = Field(..., ge=1, le=20_971_520)  # Max 20 MB
+    sha256_checksum: Optional[str] = Field(None, min_length=64, max_length=64)
 
 
 class PresignedUploadResponseDTO(BaseModel):
@@ -108,9 +109,11 @@ class AuthorizationDecisionResponse(BaseModel):
 class ProfessionalProfileUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    slug: Optional[str] = Field(None, min_length=3, max_length=160, pattern=r"^[a-z0-9-]+$")
     professional_title: Optional[str] = Field(None, max_length=128)
     headline: Optional[str] = Field(None, max_length=255)
     bio: Optional[str] = None
+    avatar_url: Optional[str] = Field(None, max_length=512)
     consultation_duration_minutes: Optional[int] = Field(None, ge=15, le=180)
     default_hourly_rate: Optional[Decimal] = Field(None, ge=0)
     currency: Optional[str] = Field(None, min_length=3, max_length=3)
@@ -119,9 +122,11 @@ class ProfessionalProfileUpdateRequest(BaseModel):
 class ProfessionalProfileDTO(BaseModel):
     id: UUID
     user_id: UUID
+    slug: Optional[str] = None
     professional_title: Optional[str] = None
     headline: Optional[str] = None
     bio: Optional[str] = None
+    avatar_url: Optional[str] = None
     consultation_duration_minutes: int
     default_hourly_rate: Decimal
     currency: str
@@ -189,9 +194,11 @@ class ProfessionalServiceDTO(BaseModel):
 
 class PublicProfessionalItemDTO(BaseModel):
     id: UUID
+    slug: Optional[str] = None
     professional_title: str
     headline: Optional[str] = None
     bio: str
+    avatar_url: Optional[str] = None
     consultation_duration_minutes: int
     default_hourly_rate: Decimal
     currency: str

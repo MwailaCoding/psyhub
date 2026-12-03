@@ -53,9 +53,14 @@ from backend.app.modules.communication.schemas import (
     TemplateRenderPreviewResponse,
     UnreadNotificationCountDTO,
 )
+from backend.app.modules.communication.transports import (
+    get_email_transport,
+    get_sms_transport,
+)
 from psychhub_db.models.administration import (
     Notification,
     NotificationDelivery,
+    NotificationPreference,
     NotificationTemplate,
     NotificationTemplateVersion,
 )
@@ -484,7 +489,11 @@ class CommunicationService:
         request: NotificationTemplateCreateRequest,
     ) -> NotificationTemplateDTO:
         """Creates a new notification template after SSTI verification."""
-        if not (principal.has_role("platform_admin") or principal.has_role("communications_specialist")):
+        if not (
+            principal.has_role("platform_admin")
+            or principal.has_role("communications_specialist")
+            or principal.has_role("operations_director")
+        ):
             raise AuthorizationError(
                 code="FORBIDDEN",
                 message="Only administrative personnel can manage notification templates.",
@@ -552,7 +561,11 @@ class CommunicationService:
         request: NotificationTemplateUpdateRequest,
     ) -> NotificationTemplateDTO:
         """Updates template content and automatically cuts a new version snapshot."""
-        if not (principal.has_role("platform_admin") or principal.has_role("communications_specialist")):
+        if not (
+            principal.has_role("platform_admin")
+            or principal.has_role("communications_specialist")
+            or principal.has_role("operations_director")
+        ):
             raise AuthorizationError(
                 code="FORBIDDEN",
                 message="Only administrative personnel can manage notification templates.",
@@ -756,15 +769,41 @@ class CommunicationService:
             if ch not in ("in_app", "email", "sms", "push"):
                 continue
 
-            # Initial state: in_app is immediately delivered; external channels start pending
             init_status = "delivered" if ch == "in_app" else "pending"
+            provider_ref = None
+            err_msg = None
+            attempted = now if ch == "in_app" else None
+            delivered = now if ch == "in_app" else None
+
+            if ch == "email":
+                attempted = now
+                res = get_email_transport().send_email(
+                    to_email=user.email,
+                    subject=rendered_subject,
+                    text_body=rendered_body,
+                )
+                init_status = "sent" if res.success else "failed"
+                provider_ref = res.provider_reference
+                err_msg = res.error_details
+            elif ch == "sms" and user.phone_number:
+                attempted = now
+                res = get_sms_transport().send_sms(
+                    to_phone=user.phone_number,
+                    message=rendered_body,
+                )
+                init_status = "sent" if res.success else "failed"
+                provider_ref = res.provider_reference
+                err_msg = res.error_details
+
             delivery = NotificationDelivery(
                 id=uuid.uuid4(),
                 notification_id=notif.id,
                 channel=ch,
                 delivery_status=init_status,
-                attempted_at=now if ch == "in_app" else None,
-                delivered_at=now if ch == "in_app" else None,
+                provider_reference=provider_ref,
+                error_details=err_msg,
+                attempted_at=attempted,
+                delivered_at=delivered,
                 created_at=now,
             )
             db.add(delivery)
@@ -820,32 +859,73 @@ class CommunicationService:
         db: Session,
         max_batch_size: int = 50,
     ) -> int:
-        """Ingests pending outbox events matching notification triggers and dispatches them."""
-        # For development / tests: inspect uncommitted outbox events or DB outbox rows
+        """Ingests pending outbox events matching notification/auth-email triggers and dispatches them."""
         pending_events = self._outbox.fetch_pending_events(db, limit=max_batch_size)
         ingested_count = 0
 
         for record in pending_events:
-            # Map event_type to notification template if applicable
-            event_type = record.event_type
-            template_code = self._map_outbox_event_to_template(event_type)
+            if isinstance(record, dict):
+                ev_id = UUID(str(record["id"]))
+                event_type = record["event_type"]
+                raw_payload = record.get("payload", {})
+            else:
+                ev_id = record.id
+                event_type = record.event_type
+                raw_payload = record.payload
 
-            if template_code and "user_id" in record.payload:
+            payload = json.loads(raw_payload) if isinstance(raw_payload, str) else dict(raw_payload or {})
+
+            # Handle transactional identity email events directly
+            if event_type in (
+                "psychhub.identity.auth.email_verification_requested",
+                "psychhub.identity.auth.password_reset_requested",
+            ):
                 try:
-                    uid = UUID(str(record.payload["user_id"]))
+                    to_email = payload.get("email")
+                    if to_email:
+                        is_reset = event_type.endswith("password_reset_requested")
+                        token = payload.get("reset_token") if is_reset else payload.get("verification_token")
+                        subject = (
+                            "Reset your PsychHub password"
+                            if is_reset
+                            else "Verify your PsychHub account"
+                        )
+                        body = (
+                            f"Use this single-use token to reset your password (expires in 15 minutes): {token}"
+                            if is_reset
+                            else f"Use this single-use token to verify your email (expires in 24 hours): {token}"
+                        )
+                        res = get_email_transport().send_email(
+                            to_email=str(to_email),
+                            subject=subject,
+                            text_body=body,
+                        )
+                        if not res.success:
+                            raise RuntimeError(res.error_details or "Email dispatch failed")
+                    self._outbox.mark_published(db, ev_id)
+                    ingested_count += 1
+                except Exception as exc:
+                    logger.warning("Failed to dispatch identity email event %s: %s", ev_id, exc)
+                    self._outbox.mark_failed(db, ev_id, error=str(exc))
+                continue
+
+            template_code = self._map_outbox_event_to_template(event_type)
+            if template_code and "user_id" in payload:
+                try:
+                    uid = UUID(str(payload["user_id"]))
                     self.dispatch_notification(
                         db=db,
                         request=NotificationDispatchRequest(
                             user_id=uid,
                             template_code=template_code,
-                            context=record.payload,
+                            context=payload,
                         ),
                     )
-                    self._outbox.mark_published(db, record.id)
+                    self._outbox.mark_published(db, ev_id)
                     ingested_count += 1
                 except Exception as exc:
-                    logger.warning("Failed to dispatch outbox notification %s: %s", record.id, exc)
-                    self._outbox.mark_failed(db, record.id, error_message=str(exc))
+                    logger.warning("Failed to dispatch outbox notification %s: %s", ev_id, exc)
+                    self._outbox.mark_failed(db, ev_id, error=str(exc))
 
         db.flush()
         return ingested_count
@@ -887,7 +967,7 @@ class CommunicationService:
             query = query.where(Notification.is_read == is_read)
 
         total = db.scalar(
-            select(func.count(Notification.id)).where(Notification.user_id == principal.id)
+            select(func.count()).select_from(query.subquery())
         ) or 0
 
         notifications = db.execute(
@@ -942,13 +1022,33 @@ class CommunicationService:
         db.flush()
         return result.rowcount
 
+    def get_notification_preferences(
+        self,
+        db: Session,
+        principal: AuthenticatedPrincipal,
+    ) -> List[Dict[str, Any]]:
+        """Retrieves persisted per-category channel preferences for the authenticated user."""
+        rows = db.execute(
+            select(NotificationPreference)
+            .where(NotificationPreference.user_id == principal.id)
+            .order_by(NotificationPreference.category.asc())
+        ).scalars().all()
+        return [
+            {
+                "category": row.category,
+                "channels": json.loads(row.channels_json or "{}"),
+                "updated_at": row.updated_at.isoformat(),
+            }
+            for row in rows
+        ]
+
     def update_notification_preferences(
         self,
         db: Session,
         principal: AuthenticatedPrincipal,
         update_req: NotificationPreferenceUpdate,
     ) -> Dict[str, Any]:
-        """Updates user channel preferences, strictly forbidding opting out of statutory security alerts."""
+        """Persists user channel preferences, strictly forbidding opting out of statutory security alerts."""
         category = update_req.category.lower().strip()
 
         # Non-negotiable security invariant (Kenya DPA 2019 Section 43)
@@ -960,10 +1060,33 @@ class CommunicationService:
                     message="Opting out of statutory security alerts is strictly prohibited under Kenya DPA Section 43.",
                 )
 
+        now = datetime.now(timezone.utc)
+        channels_clean = {str(k): bool(v) for k, v in update_req.channels.items()}
+        existing = db.execute(
+            select(NotificationPreference).where(
+                NotificationPreference.user_id == principal.id,
+                NotificationPreference.category == category,
+            )
+        ).scalar_one_or_none()
+        if existing:
+            existing.channels_json = json.dumps(channels_clean)
+            existing.updated_at = now
+        else:
+            existing = NotificationPreference(
+                id=uuid.uuid4(),
+                user_id=principal.id,
+                category=category,
+                channels_json=json.dumps(channels_clean),
+                created_at=now,
+                updated_at=now,
+            )
+            db.add(existing)
+        db.flush()
+
         return {
             "category": category,
-            "channels": update_req.channels,
-            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "channels": channels_clean,
+            "updated_at": existing.updated_at.isoformat(),
         }
 
     # -------------------------------------------------------------------------

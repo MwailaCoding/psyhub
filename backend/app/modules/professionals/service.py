@@ -161,8 +161,9 @@ class ProfessionalServiceManager:
         file_name: str,
         content_type: str,
         file_size_bytes: int,
+        sha256_checksum: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Generates 15-minute presigned PUT URL for direct R2 binary upload."""
+        """Generates 15-minute presigned PUT URL for direct storage binary upload."""
         if file_size_bytes > 20_971_520:
             raise DomainException(
                 status_code=422,
@@ -176,13 +177,13 @@ class ProfessionalServiceManager:
                 message="Allowed document types are PDF, PNG, and JPEG.",
             )
 
-        # Mock sha256 placeholder if not yet uploaded
+        checksum = (sha256_checksum or ("0" * 64)).strip().lower()
         req = PresignedUploadRequest(
             classification=StorageClassificationEnum.CREDENTIAL_DOCUMENT,
             file_name=file_name,
             content_type=content_type,
             file_size_bytes=file_size_bytes,
-            sha256_checksum="0" * 64,
+            sha256_checksum=checksum,
             owner_user_id=user_id,
         )
         res = await storage.generate_presigned_upload(req)
@@ -204,8 +205,7 @@ class ProfessionalServiceManager:
         sha256_checksum: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
-        Generates 15-minute presigned PUT URL for Cloudflare R2 public avatar upload (F26).
-        Bucket: psychhub-public-media.
+        Generates 15-minute presigned PUT URL for practitioner avatar upload via configured StorageProviderProtocol.
         Validates image MIME type (image/jpeg, image/png, image/webp) and size <= 5MB.
         """
         if file_size_bytes > 5_242_880 or file_size_bytes <= 0:
@@ -222,31 +222,22 @@ class ProfessionalServiceManager:
                 message=f"Allowed avatar image types are image/jpeg, image/png, and image/webp. Received '{mime_type}'.",
             )
 
-        sanitized_filename = re.sub(r"[^a-zA-Z0-9_.-]", "_", file_name)
-        object_key = f"avatars/{user_id}/{uuid4().hex}_{sanitized_filename}"
-        bucket_name = "psychhub-public-media"
-        storage_ref = f"r2://{bucket_name}/{object_key}"
-
-        now = datetime.now(timezone.utc)
-        checksum = sha256_checksum or ("0" * 64)
-
-        from backend.app.core.storage.provider import CloudflareR2StorageProvider
-        avatar_provider = CloudflareR2StorageProvider(bucket_name=bucket_name)
-        upload_url = avatar_provider._calculate_sigv4_presigned_url(
-            http_method="PUT",
-            object_key=object_key,
-            ttl_seconds=900,
-            signed_headers_dict={"content-type": mime_type.lower()},
+        checksum = (sha256_checksum or ("0" * 64)).strip().lower()
+        req = PresignedUploadRequest(
+            classification=StorageClassificationEnum.PUBLIC_RESOURCE,
+            file_name=file_name,
+            content_type=mime_type.lower(),
+            file_size_bytes=file_size_bytes,
+            sha256_checksum=checksum,
+            owner_user_id=user_id,
         )
+        res = await storage.generate_presigned_upload(req)
 
         return {
-            "upload_url": upload_url,
-            "storage_ref": storage_ref,
+            "upload_url": res.upload_url,
+            "storage_ref": res.storage_ref,
             "expires_in_seconds": 900,
-            "required_headers": {
-                "Content-Type": mime_type.lower(),
-                "x-amz-checksum-sha256": checksum,
-            },
+            "required_headers": res.required_headers,
         }
 
     @classmethod
@@ -781,10 +772,27 @@ class ProfessionalServiceManager:
             .subquery()
         )
 
+        # Subquery for approved category per user
+        approved_cat_subquery = (
+            select(
+                ProfessionalApplication.user_id,
+                ProfessionalCategory.code.label("category_code"),
+                ProfessionalCategory.name.label("category_name"),
+            )
+            .join(
+                ProfessionalCategory,
+                ProfessionalCategory.id == ProfessionalApplication.category_id,
+            )
+            .where(ProfessionalApplication.status == "approved")
+            .distinct(ProfessionalApplication.user_id)
+            .subquery()
+        )
+
         base_query = (
             select(
                 ProfessionalProfile,
                 active_svc_subquery.c.svc_count,
+                approved_cat_subquery.c.category_name,
             )
             .join(User, User.id == ProfessionalProfile.user_id)
             .join(
@@ -794,6 +802,10 @@ class ProfessionalServiceManager:
             .join(
                 active_svc_subquery,
                 active_svc_subquery.c.professional_profile_id == ProfessionalProfile.id,
+            )
+            .outerjoin(
+                approved_cat_subquery,
+                approved_cat_subquery.c.user_id == ProfessionalProfile.user_id,
             )
             .where(
                 User.account_status == "active",
@@ -815,6 +827,20 @@ class ProfessionalServiceManager:
                 )
             )
 
+        if category:
+            c_clean = category.strip()
+            base_query = base_query.where(
+                or_(
+                    func.lower(approved_cat_subquery.c.category_code) == c_clean.lower(),
+                    approved_cat_subquery.c.category_name.ilike(f"%{c_clean}%"),
+                )
+            )
+
+        if currency:
+            base_query = base_query.where(
+                func.upper(ProfessionalProfile.currency) == currency.strip().upper()
+            )
+
         if min_price is not None:
             base_query = base_query.where(ProfessionalProfile.default_hourly_rate >= min_price)
         if max_price is not None:
@@ -831,16 +857,18 @@ class ProfessionalServiceManager:
         ).all()
 
         results = []
-        for prof, svc_count in rows:
+        for prof, svc_count, cat_name in rows:
             results.append({
                 "id": prof.id,
+                "slug": getattr(prof, "slug", None),
                 "professional_title": prof.professional_title,
                 "headline": prof.headline,
                 "bio": prof.bio,
+                "avatar_url": getattr(prof, "avatar_url", None),
                 "consultation_duration_minutes": prof.consultation_duration_minutes,
                 "default_hourly_rate": prof.default_hourly_rate,
                 "currency": prof.currency,
-                "category_name": "Mental Health Specialist",
+                "category_name": cat_name or "Mental Health Specialist",
                 "active_services_count": svc_count or 0,
             })
 
@@ -860,9 +888,8 @@ class ProfessionalServiceManager:
             stmt = select(ProfessionalProfile).where(ProfessionalProfile.id == prof_id)
             profile = db.execute(stmt).scalar_one_or_none()
         except ValueError:
-            # Identifier might be title or slug — filter eligible profiles inside SQL before .first()
-            # so ineligible newer profiles never shadow eligible profiles
-            stmt = (
+            # Prefer exact slug match, falling back to title ILIKE on eligible profiles
+            eligible_base = (
                 select(ProfessionalProfile)
                 .join(User, User.id == ProfessionalProfile.user_id)
                 .join(
@@ -870,7 +897,6 @@ class ProfessionalServiceManager:
                     ProfessionalAuthorization.professional_profile_id == ProfessionalProfile.id,
                 )
                 .where(
-                    ProfessionalProfile.professional_title.ilike(f"%{identifier}%"),
                     User.account_status == "active",
                     ProfessionalProfile.is_published.is_(True),
                     ProfessionalAuthorization.authorization_status == "authorized",
@@ -883,9 +909,15 @@ class ProfessionalServiceManager:
                     ),
                     active_subscription_exists_clause(ProfessionalProfile.id, now),
                 )
-                .order_by(ProfessionalProfile.created_at.desc())
             )
-            profile = db.execute(stmt).scalars().first()
+            profile = db.execute(
+                eligible_base.where(func.lower(ProfessionalProfile.slug) == identifier.strip().lower())
+            ).scalars().first()
+            if not profile:
+                profile = db.execute(
+                    eligible_base.where(ProfessionalProfile.professional_title.ilike(f"%{identifier}%"))
+                    .order_by(ProfessionalProfile.created_at.desc())
+                ).scalars().first()
 
         if not profile:
             raise ResourceNotFoundError("ProfessionalProfile", identifier)
@@ -921,15 +953,27 @@ class ProfessionalServiceManager:
         if not services:
             raise ResourceNotFoundError("ProfessionalProfile", identifier)
 
+        cat_name = db.execute(
+            select(ProfessionalCategory.name)
+            .join(ProfessionalApplication, ProfessionalApplication.category_id == ProfessionalCategory.id)
+            .where(
+                ProfessionalApplication.user_id == profile.user_id,
+                ProfessionalApplication.status == "approved",
+            )
+            .limit(1)
+        ).scalar_one_or_none()
+
         return {
             "id": profile.id,
+            "slug": getattr(profile, "slug", None),
             "professional_title": profile.professional_title,
             "headline": profile.headline,
             "bio": profile.bio,
+            "avatar_url": getattr(profile, "avatar_url", None),
             "consultation_duration_minutes": profile.consultation_duration_minutes,
             "default_hourly_rate": profile.default_hourly_rate,
             "currency": profile.currency,
-            "category_name": "Mental Health Specialist",
+            "category_name": cat_name or "Mental Health Specialist",
             "active_services_count": len(services),
             "services": [
                 {
@@ -1064,7 +1108,10 @@ class ProfessionalServiceManager:
 
     @classmethod
     def get_dashboard_summary(cls, db: Session, user_id: UUID) -> Dict[str, Any]:
-        """Aggregates metrics for the practitioner dashboard."""
+        """Aggregates real SQL metrics for the practitioner dashboard."""
+        from psychhub_db.models.bookings import Booking
+        from psychhub_db.models.payments import ProfessionalEarning
+
         profile = cls.get_or_create_profile(db, user_id)
 
         stmt = select(ProfessionalAuthorization).where(
@@ -1081,6 +1128,23 @@ class ProfessionalServiceManager:
         )
         active_svc_count = db.execute(svc_stmt).scalar() or 0
 
+        completed_bookings = (
+            db.execute(
+                select(func.count(Booking.id)).where(
+                    Booking.professional_profile_id == profile.id,
+                    Booking.status == "completed",
+                )
+            ).scalar()
+            or 0
+        )
+
+        net_earnings_raw = db.execute(
+            select(func.coalesce(func.sum(ProfessionalEarning.net_earning), 0)).where(
+                ProfessionalEarning.professional_profile_id == profile.id
+            )
+        ).scalar()
+        estimated_net_earnings = Decimal(str(net_earnings_raw or "0.00")).quantize(Decimal("0.01"))
+
         now = datetime.now(timezone.utc)
         auth_status = auth.authorization_status if auth else "pending"
         expires_at = _ensure_utc(auth.expires_at) if auth else None
@@ -1094,8 +1158,8 @@ class ProfessionalServiceManager:
                 "renewal_required": renewal_required,
             },
             "active_services_count": active_svc_count,
-            "total_bookings_completed": 0,
-            "estimated_net_earnings": Decimal("0.00"),
+            "total_bookings_completed": int(completed_bookings),
+            "estimated_net_earnings": estimated_net_earnings,
             "currency": profile.currency,
         }
 
