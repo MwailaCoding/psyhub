@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from psychhub_db.models.audit import AuditEvent, SensitiveAccessEvent
 from psychhub_db.models.identity import SecurityEvent
-from app.core.exceptions import SensitiveAccessDeniedError
+from backend.app.core.exceptions import SensitiveAccessDeniedError
 
 
 class AuditService:

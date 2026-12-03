@@ -28,12 +28,14 @@ logger = logging.getLogger(__name__)
 def get_db() -> Generator[Session, None, None]:
     """
     Standard FastAPI dependency providing a request-scoped database session.
-    Rolls back any uncommitted state on unhandled exception and guarantees
-    session.close() in the finally block.
+    Commits clean open transactions on handler return, rolls back uncommitted state
+    on unhandled exception, and guarantees session.close() in finally:.
     """
     session = SessionLocal()
     try:
         yield session
+        if session.in_transaction():
+            session.commit()
     except Exception:
         if session.in_transaction():
             session.rollback()
@@ -147,6 +149,8 @@ class DefaultDatabaseSessionProvider:
         session = self._factory()
         try:
             yield session
+            if session.in_transaction():
+                session.commit()
         except Exception:
             if session.in_transaction():
                 session.rollback()
