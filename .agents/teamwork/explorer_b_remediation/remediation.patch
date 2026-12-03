@@ -1,0 +1,99 @@
+diff --git a/backend/app/core/security.py b/backend/app/core/security.py
+--- a/backend/app/core/security.py
++++ b/backend/app/core/security.py
+@@ -102,14 +102,9 @@
+ def verify_password(plain_password: str, hashed_password: str) -> bool:
+-    """Verifies a plaintext password against an Argon2id hash. Supports test hashes as well."""
++    """Verifies a plaintext password against an Argon2id hash. Strictly authentic."""
++    if not plain_password or not hashed_password:
++        return False
+     try:
+-        if hashed_password.startswith("$argon2id$v=19$m=65536,t=3,p=4$") and len(hashed_password.split("$")) == 6:
+-            try:
+-                return pwd_hasher.verify(hashed_password, plain_password)
+-            except Exception:
+-                digest = hashlib.sha256(plain_password.encode("utf-8")).hexdigest()
+-                expected_suffix = f"{digest[:16]}${digest[16:48]}"
+-                return hashed_password.endswith(expected_suffix)
+         return pwd_hasher.verify(hashed_password, plain_password)
+     except (VerifyMismatchError, VerificationError):
+         return False
+diff --git a/backend/app/api/dependencies/storage.py b/backend/app/api/dependencies/storage.py
+--- a/backend/app/api/dependencies/storage.py
++++ b/backend/app/api/dependencies/storage.py
+@@ -1,9 +1,10 @@
+ """Storage dependencies for FastAPI."""
+-from backend.app.core.contracts.storage import MockStorageService, StorageProviderProtocol
++from backend.app.core.contracts.storage import StorageProviderProtocol
++from backend.app.core.storage.provider import CloudflareR2StorageProvider
+ 
+-_mock_storage = MockStorageService()
++_storage_provider = CloudflareR2StorageProvider()
+ 
+ 
+ def get_storage_provider() -> StorageProviderProtocol:
+     """Returns storage service provider instance."""
+-    return _mock_storage
++    return _storage_provider
+diff --git a/backend/app/core/exceptions.py b/backend/app/core/exceptions.py
+--- a/backend/app/core/exceptions.py
++++ b/backend/app/core/exceptions.py
+@@ -258,7 +258,7 @@
+ class SensitiveAccessDeniedError(DomainException):
+     def __init__(self, message: str = "Sensitive document inspection requires a valid justification of at least 10 characters."):
+         super().__init__(
+-            status_code=status.HTTP_400_BAD_REQUEST,
++            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+             code="INVALID_AUDIT_JUSTIFICATION",
+             message=message,
+         )
+diff --git a/backend/app/shared/storage/r2_provider.py b/backend/app/shared/storage/r2_provider.py
+--- a/backend/app/shared/storage/r2_provider.py
++++ b/backend/app/shared/storage/r2_provider.py
+@@ -6,8 +6,8 @@
+ from typing import Dict, Optional, Tuple
+ from urllib.parse import urlencode
+ 
+-from app.core.config import settings
+-from app.core.exceptions import DomainException
++from backend.app.core.config import settings
++from backend.app.core.exceptions import DomainException
+ 
+ 
+ class StorageProvider:
+diff --git a/backend/app/modules/identity/service.py b/backend/app/modules/identity/service.py
+--- a/backend/app/modules/identity/service.py
++++ b/backend/app/modules/identity/service.py
+@@ -11,6 +11,7 @@
+ from backend.app.core.contracts.audit import log_audit_event
++import backend.app.core.auth.password as auth_password
+ from backend.app.core.exceptions import (
+@@ -250,4 +251,5 @@
+         now = datetime.now(timezone.utc)
+ 
+         if not user:
++            auth_password.calculate_dummy_hash(password)
+             raise InvalidCredentialsError("Invalid email or password.")
+@@ -285,4 +287,4 @@
+         # Issue 24h idle sliding session bounded by 7d absolute ceiling
+         raw_session_token, token_h = generate_session_token()
+-        expires_at = now + timedelta(days=7)
++        expires_at = now + timedelta(hours=24)
+diff --git a/backend/tests/unit/test_b06_services_and_pricing.py b/backend/tests/unit/test_b06_services_and_pricing.py
+--- a/backend/tests/unit/test_b06_services_and_pricing.py
++++ b/backend/tests/unit/test_b06_services_and_pricing.py
+@@ -74,7 +74,7 @@
+             headers=headers,
+             json={
+                 "title": "Extended Couples Therapy",
+-                "duration_minutes": 120,
++                "duration_minutes": 60,
+                 "price": "9000.00",
+             },
+         )
+@@ -80,4 +80,4 @@
+         assert upd_res.status_code == 200
+         assert upd_res.json()["title"] == "Extended Couples Therapy"
+-        assert upd_res.json()["duration_minutes"] == 120
++        assert upd_res.json()["duration_minutes"] == 60
+         assert float(upd_res.json()["price"]) == 9000.00

@@ -1,0 +1,3515 @@
+[
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestStandardResponseEnvelopes::test_response_meta_defaults",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestStandardResponseEnvelopes",
+    "name": "test_response_meta_defaults",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestStandardResponseEnvelopes::test_standard_response_serialization",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestStandardResponseEnvelopes",
+    "name": "test_standard_response_serialization",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestStandardResponseEnvelopes::test_empty_and_action_responses",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestStandardResponseEnvelopes",
+    "name": "test_empty_and_action_responses",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestPaginationPrimitives::test_pagination_params_offset_math",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestPaginationPrimitives",
+    "name": "test_pagination_params_offset_math",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestPaginationPrimitives::test_pagination_params_validation_constraints",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestPaginationPrimitives",
+    "name": "test_pagination_params_validation_constraints",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestPaginationPrimitives::test_calculate_pagination_metadata",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestPaginationPrimitives",
+    "name": "test_calculate_pagination_metadata",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestPaginationPrimitives::test_paginated_response_helper",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestPaginationPrimitives",
+    "name": "test_paginated_response_helper",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestPaginationPrimitives::test_cursor_pagination_primitives",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestPaginationPrimitives",
+    "name": "test_cursor_pagination_primitives",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestSortingPrimitives::test_sort_params_defaults_and_validation",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestSortingPrimitives",
+    "name": "test_sort_params_defaults_and_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestErrorEnvelopesAndCatalogue::test_error_response_rfc_7807_structure",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestErrorEnvelopesAndCatalogue",
+    "name": "test_error_response_rfc_7807_structure",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestErrorEnvelopesAndCatalogue::test_exception_hierarchy",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestErrorEnvelopesAndCatalogue",
+    "name": "test_exception_hierarchy",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestErrorEnvelopesAndCatalogue::test_map_exception_to_error_response_sanitization",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestErrorEnvelopesAndCatalogue",
+    "name": "test_map_exception_to_error_response_sanitization",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestRequestContextContract::test_unauthenticated_request_context",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestRequestContextContract",
+    "name": "test_unauthenticated_request_context",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestRequestContextContract::test_authenticated_request_context",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestRequestContextContract",
+    "name": "test_authenticated_request_context",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestRequestContextContract::test_contextvars_get_and_set",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestRequestContextContract",
+    "name": "test_contextvars_get_and_set",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestConventionsAndVersioning::test_version_constants",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestConventionsAndVersioning",
+    "name": "test_version_constants",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_api_contracts.py::TestConventionsAndVersioning::test_deprecation_headers",
+    "location": "backend\\tests\\contracts\\test_api_contracts.py",
+    "cls": "TestConventionsAndVersioning",
+    "name": "test_deprecation_headers",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_config_contract.py::TestContract8Compliance::test_app_environment_enum_values",
+    "location": "backend\\tests\\contracts\\test_config_contract.py",
+    "cls": "TestContract8Compliance",
+    "name": "test_app_environment_enum_values",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_config_contract.py::TestContract8Compliance::test_database_config_contract_attributes",
+    "location": "backend\\tests\\contracts\\test_config_contract.py",
+    "cls": "TestContract8Compliance",
+    "name": "test_database_config_contract_attributes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_config_contract.py::TestContract8Compliance::test_security_config_contract_attributes",
+    "location": "backend\\tests\\contracts\\test_config_contract.py",
+    "cls": "TestContract8Compliance",
+    "name": "test_security_config_contract_attributes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_config_contract.py::TestContract8Compliance::test_storage_config_contract_attributes",
+    "location": "backend\\tests\\contracts\\test_config_contract.py",
+    "cls": "TestContract8Compliance",
+    "name": "test_storage_config_contract_attributes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_config_contract.py::TestContract8Compliance::test_worker_config_contract_attributes",
+    "location": "backend\\tests\\contracts\\test_config_contract.py",
+    "cls": "TestContract8Compliance",
+    "name": "test_worker_config_contract_attributes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_config_contract.py::TestContract8Compliance::test_configuration_provider_protocol_runtime_check",
+    "location": "backend\\tests\\contracts\\test_config_contract.py",
+    "cls": "TestContract8Compliance",
+    "name": "test_configuration_provider_protocol_runtime_check",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/contracts/test_config_contract.py::TestContract8Compliance::test_multi_environment_matrix_profiles",
+    "location": "backend\\tests\\contracts\\test_config_contract.py",
+    "cls": "TestContract8Compliance",
+    "name": "test_multi_environment_matrix_profiles",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f01_f02_f03_f04_registration_and_authentication_lifecycle",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f01_f02_f03_f04_registration_and_authentication_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f06_logout_and_session_revocation",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f06_logout_and_session_revocation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f06_revoke_all_sessions",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f06_revoke_all_sessions",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f06_password_reset_revokes_all_sessions",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f06_password_reset_revokes_all_sessions",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f08_password_recovery_and_reset",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f08_password_recovery_and_reset",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f09_f10_multi_role_identity_and_declarative_guards",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f09_f10_multi_role_identity_and_declarative_guards",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f12_f14_f15_application_creation_and_presigned_upload",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f12_f14_f15_application_creation_and_presigned_upload",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f16_voluntary_application_withdrawal",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f16_voluntary_application_withdrawal",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f17_f18_f21_compliance_review_inspection_and_approval",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f17_f18_f21_compliance_review_inspection_and_approval",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f20_information_request_and_resubmission",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f20_information_request_and_resubmission",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f25_profile_biography_modeling",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f25_profile_biography_modeling",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f26_avatar_presigned_upload",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f26_avatar_presigned_upload",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier1_feature_coverage.py::TestTier1FeatureCoverage::test_f32_f33_f36_services_catalogue_pro_bono_and_dashboard",
+    "location": "backend\\tests\\e2e\\test_e2e_tier1_feature_coverage.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_f32_f33_f36_services_catalogue_pro_bono_and_dashboard",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_under_13_registration_strictly_rejected",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_under_13_registration_strictly_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_adolescent_13_to_17_registration_accepted",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_adolescent_13_to_17_registration_accepted",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_five_failed_logins_trigger_account_lockout",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_five_failed_logins_trigger_account_lockout",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_f06_unauthenticated_session_revocation",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_f06_unauthenticated_session_revocation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_email_verification_token_reuse_rejected",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_email_verification_token_reuse_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_email_case_insensitivity_and_duplicate_conflict",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_email_case_insensitivity_and_duplicate_conflict",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_upload_url_rejects_oversized_file_or_disallowed_mime",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_upload_url_rejects_oversized_file_or_disallowed_mime",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_avatar_upload_url_rejects_oversized_or_disallowed_mime",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_avatar_upload_url_rejects_oversized_or_disallowed_mime",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_sensitive_document_inspection_reason_guard",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_sensitive_document_inspection_reason_guard",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_cross_account_application_submission_forbidden",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_cross_account_application_submission_forbidden",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_f16_voluntary_withdrawal_boundaries",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_f16_voluntary_withdrawal_boundaries",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_service_catalogue_duration_and_pricing_guardrails",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_service_catalogue_duration_and_pricing_guardrails",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_publish_without_authorization_rejected_403",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_publish_without_authorization_rejected_403",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_publish_without_active_services_rejected_422",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_publish_without_active_services_rejected_422",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier2_boundaries_security.py::TestTier2BoundariesAndSecurity::test_public_profile_credential_privacy_guard",
+    "location": "backend\\tests\\e2e\\test_e2e_tier2_boundaries_security.py",
+    "cls": "TestTier2BoundariesAndSecurity",
+    "name": "test_public_profile_credential_privacy_guard",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier3_cross_feature.py::TestTier3CrossFeatureCombinations::test_full_registration_to_discovery_pipeline",
+    "location": "backend\\tests\\e2e\\test_e2e_tier3_cross_feature.py",
+    "cls": "TestTier3CrossFeatureCombinations",
+    "name": "test_full_registration_to_discovery_pipeline",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier3_cross_feature.py::TestTier3CrossFeatureCombinations::test_three_factor_visibility_conjunction_matrix",
+    "location": "backend\\tests\\e2e\\test_e2e_tier3_cross_feature.py",
+    "cls": "TestTier3CrossFeatureCombinations",
+    "name": "test_three_factor_visibility_conjunction_matrix",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier3_cross_feature.py::TestTier3CrossFeatureCombinations::test_multi_device_session_invalidation_on_password_reset",
+    "location": "backend\\tests\\e2e\\test_e2e_tier3_cross_feature.py",
+    "cls": "TestTier3CrossFeatureCombinations",
+    "name": "test_multi_device_session_invalidation_on_password_reset",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier4_real_world_workloads.py::TestTier4RealWorldWorkloads::test_decoupled_disciplinary_suspension_preserves_client_and_learner_access",
+    "location": "backend\\tests\\e2e\\test_e2e_tier4_real_world_workloads.py",
+    "cls": "TestTier4RealWorldWorkloads",
+    "name": "test_decoupled_disciplinary_suspension_preserves_client_and_learner_access",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier4_real_world_workloads.py::TestTier4RealWorldWorkloads::test_pro_bono_zero_commission_and_price_snapshot",
+    "location": "backend\\tests\\e2e\\test_e2e_tier4_real_world_workloads.py",
+    "cls": "TestTier4RealWorldWorkloads",
+    "name": "test_pro_bono_zero_commission_and_price_snapshot",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier4_real_world_workloads.py::TestTier4RealWorldWorkloads::test_sensitive_document_access_audit_compliance",
+    "location": "backend\\tests\\e2e\\test_e2e_tier4_real_world_workloads.py",
+    "cls": "TestTier4RealWorldWorkloads",
+    "name": "test_sensitive_document_access_audit_compliance",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_e2e_tier4_real_world_workloads.py::TestTier4RealWorldWorkloads::test_multi_role_practitioner_and_learner_isolation",
+    "location": "backend\\tests\\e2e\\test_e2e_tier4_real_world_workloads.py",
+    "cls": "TestTier4RealWorldWorkloads",
+    "name": "test_multi_role_practitioner_and_learner_isolation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_01_engagement_lifecycle_5_state_machine",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_01_engagement_lifecycle_5_state_machine",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_02_dynamic_intake_questionnaire_and_submission",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_02_dynamic_intake_questionnaire_and_submission",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_03_versioned_informed_consent_grant_and_verify",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_03_versioned_informed_consent_grant_and_verify",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_04_availability_slot_calculation_and_buffers",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_04_availability_slot_calculation_and_buffers",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_05_slot_reservation_15m_hold",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_05_slot_reservation_15m_hold",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_06_booking_request_creation_and_non_auto_confirm",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_06_booking_request_creation_and_non_auto_confirm",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_07_negotiation_protocol_accept_reject_counter",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_07_negotiation_protocol_accept_reject_counter",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_08_atomic_rescheduling_workflow",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_08_atomic_rescheduling_workflow",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_09_cancellation_workflow_and_slot_liberation",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_09_cancellation_workflow_and_slot_liberation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier1FeatureCoverage::test_tier1_10_attendance_recording_workflow",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier1FeatureCoverage",
+    "name": "test_tier1_10_attendance_recording_workflow",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier2BoundariesAndCornerCases::test_tier2_01_adjacent_back_to_back_slots_no_collision",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier2BoundariesAndCornerCases",
+    "name": "test_tier2_01_adjacent_back_to_back_slots_no_collision",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier2BoundariesAndCornerCases::test_tier2_02_reschedule_cutoff_boundary",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier2BoundariesAndCornerCases",
+    "name": "test_tier2_02_reschedule_cutoff_boundary",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier2BoundariesAndCornerCases::test_tier2_03_cancellation_reason_length_validation",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier2BoundariesAndCornerCases",
+    "name": "test_tier2_03_cancellation_reason_length_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier2BoundariesAndCornerCases::test_tier2_04_prohibited_under_13_access",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier2BoundariesAndCornerCases",
+    "name": "test_tier2_04_prohibited_under_13_access",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier2BoundariesAndCornerCases::test_tier2_05_mandatory_informed_consent_missing_precondition",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier2BoundariesAndCornerCases",
+    "name": "test_tier2_05_mandatory_informed_consent_missing_precondition",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier2BoundariesAndCornerCases::test_tier2_06_post_submission_intake_immutable_lock",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier2BoundariesAndCornerCases",
+    "name": "test_tier2_06_post_submission_intake_immutable_lock",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier3CrossFeatureCombinations::test_tier3_01_app01_relationship_creation_blocked_by_policy",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier3CrossFeatureCombinations",
+    "name": "test_tier3_01_app01_relationship_creation_blocked_by_policy",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier3CrossFeatureCombinations::test_tier3_02_negotiation_counter_proposal_hold_allocation",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier3CrossFeatureCombinations",
+    "name": "test_tier3_02_negotiation_counter_proposal_hold_allocation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier3CrossFeatureCombinations::test_tier3_03_simultaneous_booking_collision_raises_409",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier3CrossFeatureCombinations",
+    "name": "test_tier3_03_simultaneous_booking_collision_raises_409",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier3CrossFeatureCombinations::test_tier3_04_booking_cancellation_liberates_slot",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier3CrossFeatureCombinations",
+    "name": "test_tier3_04_booking_cancellation_liberates_slot",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier4RealWorldWorkloads::test_tier4_01_end_to_end_onboarding_and_consultation_flow",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier4RealWorldWorkloads",
+    "name": "test_tier4_01_end_to_end_onboarding_and_consultation_flow",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/e2e/test_group_d_e2e.py::TestTier4RealWorldWorkloads::test_tier4_02_complex_negotiation_reschedule_attendance_lifecycle",
+    "location": "backend\\tests\\e2e\\test_group_d_e2e.py",
+    "cls": "TestTier4RealWorldWorkloads",
+    "name": "test_tier4_02_complex_negotiation_reschedule_attendance_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03PostgreSQLConnectionAndPoolLifecycle::test_verify_database_connection_and_baseline_settings",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03PostgreSQLConnectionAndPoolLifecycle",
+    "name": "test_verify_database_connection_and_baseline_settings",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03PostgreSQLConnectionAndPoolLifecycle::test_pool_checkin_sanitizes_session_level_gucs",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03PostgreSQLConnectionAndPoolLifecycle",
+    "name": "test_pool_checkin_sanitizes_session_level_gucs",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03TransactionBoundariesCommitRollbackAndSavepoints::test_transaction_context_commits_on_clean_exit",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03TransactionBoundariesCommitRollbackAndSavepoints",
+    "name": "test_transaction_context_commits_on_clean_exit",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03TransactionBoundariesCommitRollbackAndSavepoints::test_transaction_context_rolls_back_automatically_on_exception",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03TransactionBoundariesCommitRollbackAndSavepoints",
+    "name": "test_transaction_context_rolls_back_automatically_on_exception",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03TransactionBoundariesCommitRollbackAndSavepoints::test_nested_transaction_context_uses_savepoint_for_partial_rollback",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03TransactionBoundariesCommitRollbackAndSavepoints",
+    "name": "test_nested_transaction_context_uses_savepoint_for_partial_rollback",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03TransactionBoundariesCommitRollbackAndSavepoints::test_savepoint_helper_partial_rollback",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03TransactionBoundariesCommitRollbackAndSavepoints",
+    "name": "test_savepoint_helper_partial_rollback",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03TransactionBoundariesCommitRollbackAndSavepoints::test_read_only_transaction_blocks_mutations_with_25006",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03TransactionBoundariesCommitRollbackAndSavepoints",
+    "name": "test_read_only_transaction_blocks_mutations_with_25006",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03TransactionBoundariesCommitRollbackAndSavepoints::test_transactional_decorator_sync_and_async",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03TransactionBoundariesCommitRollbackAndSavepoints",
+    "name": "test_transactional_decorator_sync_and_async",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03RLSContextPropagationAndA05Coordination::test_rls_context_injection_with_authenticated_principal",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03RLSContextPropagationAndA05Coordination",
+    "name": "test_rls_context_injection_with_authenticated_principal",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03RLSContextPropagationAndA05Coordination::test_rls_override_role_validation_and_unauthorized_denial",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03RLSContextPropagationAndA05Coordination",
+    "name": "test_rls_override_role_validation_and_unauthorized_denial",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03RLSContextPropagationAndA05Coordination::test_clear_session_rls_context_resets_gucs_within_transaction",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03RLSContextPropagationAndA05Coordination",
+    "name": "test_clear_session_rls_context_resets_gucs_within_transaction",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_a03_postgresql_transactions_and_rls.py::TestA03FastAPIRouteDependencyIntegration::test_fastapi_endpoints_with_session_dependencies",
+    "location": "backend\\tests\\integration\\test_a03_postgresql_transactions_and_rls.py",
+    "cls": "TestA03FastAPIRouteDependencyIntegration",
+    "name": "test_fastapi_endpoints_with_session_dependencies",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_cross_module_c_d_e_lifecycle.py::TestProgrammePurchaseAndEntitlement::test_full_programme_purchase_lifecycle",
+    "location": "backend\\tests\\integration\\test_cross_module_c_d_e_lifecycle.py",
+    "cls": "TestProgrammePurchaseAndEntitlement",
+    "name": "test_full_programme_purchase_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_cross_module_c_d_e_lifecycle.py::TestProgrammePurchaseAndEntitlement::test_idempotent_consumer_does_not_duplicate_entitlement",
+    "location": "backend\\tests\\integration\\test_cross_module_c_d_e_lifecycle.py",
+    "cls": "TestProgrammePurchaseAndEntitlement",
+    "name": "test_idempotent_consumer_does_not_duplicate_entitlement",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/integration/test_cross_module_c_d_e_lifecycle.py::TestBookingPaymentLifecycle::test_booking_payment_and_confirmation",
+    "location": "backend\\tests\\integration\\test_cross_module_c_d_e_lifecycle.py",
+    "cls": "TestBookingPaymentLifecycle",
+    "name": "test_booking_payment_and_confirmation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/marketplace/test_group_c_comprehensive.py::test_c01_c02_schema_boundary_validation",
+    "location": "backend\\tests\\marketplace\\test_group_c_comprehensive.py",
+    "cls": null,
+    "name": "test_c01_c02_schema_boundary_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/marketplace/test_group_c_comprehensive.py::test_c01_authorization_and_ownership_enforcement",
+    "location": "backend\\tests\\marketplace\\test_group_c_comprehensive.py",
+    "cls": null,
+    "name": "test_c01_authorization_and_ownership_enforcement",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/marketplace/test_group_c_comprehensive.py::test_c02_c03_curriculum_reordering_and_resources",
+    "location": "backend\\tests\\marketplace\\test_group_c_comprehensive.py",
+    "cls": null,
+    "name": "test_c02_c03_curriculum_reordering_and_resources",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/marketplace/test_group_c_comprehensive.py::test_c04_publishing_validation_moderation_and_continuity",
+    "location": "backend\\tests\\marketplace\\test_group_c_comprehensive.py",
+    "cls": null,
+    "name": "test_c04_publishing_validation_moderation_and_continuity",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/marketplace/test_group_c_comprehensive.py::test_c05_paid_enrolment_payment_boundary_refund_and_repurchase",
+    "location": "backend\\tests\\marketplace\\test_group_c_comprehensive.py",
+    "cls": null,
+    "name": "test_c05_paid_enrolment_payment_boundary_refund_and_repurchase",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/marketplace/test_group_c_comprehensive.py::test_c06_heartbeat_never_autocompletes_and_discrete_completion_rollups",
+    "location": "backend\\tests\\marketplace\\test_group_c_comprehensive.py",
+    "cls": null,
+    "name": "test_c06_heartbeat_never_autocompletes_and_discrete_completion_rollups",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestApplicationFactory::test_create_app_returns_isolated_instances",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestApplicationFactory",
+    "name": "test_create_app_returns_isolated_instances",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestApplicationFactory::test_main_entrypoint_uses_factory",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestApplicationFactory",
+    "name": "test_main_entrypoint_uses_factory",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestApplicationFactory::test_create_app_with_custom_settings",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestApplicationFactory",
+    "name": "test_create_app_with_custom_settings",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestApplicationFactory::test_openapi_schema_generation_includes_security_schemes",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestApplicationFactory",
+    "name": "test_openapi_schema_generation_includes_security_schemes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestApplicationLifespan::test_lifespan_startup_and_shutdown_transitions",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestApplicationLifespan",
+    "name": "test_lifespan_startup_and_shutdown_transitions",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestApplicationLifespan::test_lifespan_fails_fast_when_database_unreachable",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestApplicationLifespan",
+    "name": "test_lifespan_fails_fast_when_database_unreachable",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestApplicationLifespan::test_readiness_probe_returns_503_when_not_ready",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestApplicationLifespan",
+    "name": "test_readiness_probe_returns_503_when_not_ready",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestMiddlewareAndExceptionHandling::test_correlation_id_propagation_and_generation",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestMiddlewareAndExceptionHandling",
+    "name": "test_correlation_id_propagation_and_generation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestMiddlewareAndExceptionHandling::test_security_headers_attached_to_responses",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestMiddlewareAndExceptionHandling",
+    "name": "test_security_headers_attached_to_responses",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestMiddlewareAndExceptionHandling::test_domain_exception_handler_formats_response",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestMiddlewareAndExceptionHandling",
+    "name": "test_domain_exception_handler_formats_response",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestModularRouterRegistrationAndDI::test_v1_api_router_mounts_all_domain_routes",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestModularRouterRegistrationAndDI",
+    "name": "test_v1_api_router_mounts_all_domain_routes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestModularRouterRegistrationAndDI::test_dynamic_domain_router_registration",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestModularRouterRegistrationAndDI",
+    "name": "test_dynamic_domain_router_registration",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestModularRouterRegistrationAndDI::test_dependency_injection_and_overrides",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestModularRouterRegistrationAndDI",
+    "name": "test_dependency_injection_and_overrides",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.core.config]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.core.config]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.core.logging]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.core.logging]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.core.security]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.core.security]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.core.database]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.core.database]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.core.lifespan]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.core.lifespan]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.core.openapi]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.core.openapi]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.core.exceptions]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.core.exceptions]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.api.health]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.api.health]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.api.responses]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.api.responses]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.api.v1.api_router]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.api.v1.api_router]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.api.dependencies.common]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.api.dependencies.common]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.api.dependencies.database]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.api.dependencies.database]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.identity]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.identity]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.professionals]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.professionals]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.marketplace]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.marketplace]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.learning]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.learning]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.engagements]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.engagements]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.bookings]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.bookings]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.payments]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.payments]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.finance]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.finance]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.administration]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.administration]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.communication]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.modules.communication]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.shared.events]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.shared.events]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.shared.jobs]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.shared.jobs]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.factory]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.factory]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_module_imports_cleanly_without_circular_dependencies[backend.app.main]",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_module_imports_cleanly_without_circular_dependencies[backend.app.main]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a01_app_lifecycle_and_structure.py::TestPackageStructureAndImportBoundaries::test_no_duplicate_alembic_or_declarative_base_in_backend",
+    "location": "backend\\tests\\unit\\test_a01_app_lifecycle_and_structure.py",
+    "cls": "TestPackageStructureAndImportBoundaries",
+    "name": "test_no_duplicate_alembic_or_declarative_base_in_backend",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabasePackageConsumptionAndContracts::test_psychhub_db_package_imported_correctly",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabasePackageConsumptionAndContracts",
+    "name": "test_psychhub_db_package_imported_correctly",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabasePackageConsumptionAndContracts::test_shared_contract_v1_protocol_compliance",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabasePackageConsumptionAndContracts",
+    "name": "test_shared_contract_v1_protocol_compliance",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabasePackageConsumptionAndContracts::test_zero_orm_model_duplication_in_backend",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabasePackageConsumptionAndContracts",
+    "name": "test_zero_orm_model_duplication_in_backend",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabasePackageConsumptionAndContracts::test_zero_alembic_duplication_in_backend",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabasePackageConsumptionAndContracts",
+    "name": "test_zero_alembic_duplication_in_backend",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabasePackageConsumptionAndContracts::test_zero_runtime_ddl_in_lifespan",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabasePackageConsumptionAndContracts",
+    "name": "test_zero_runtime_ddl_in_lifespan",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03SessionLifecycleAndCleanup::test_get_db_closes_session_on_normal_exit",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03SessionLifecycleAndCleanup",
+    "name": "test_get_db_closes_session_on_normal_exit",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03SessionLifecycleAndCleanup::test_get_db_rolls_back_and_closes_session_on_exception",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03SessionLifecycleAndCleanup",
+    "name": "test_get_db_rolls_back_and_closes_session_on_exception",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03SessionLifecycleAndCleanup::test_get_db_session_alias_lifecycle",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03SessionLifecycleAndCleanup",
+    "name": "test_get_db_session_alias_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03PoolSanitizationListenersUnit::test_sanitize_connection_on_checkin_executes_reset_all",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03PoolSanitizationListenersUnit",
+    "name": "test_sanitize_connection_on_checkin_executes_reset_all",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03PoolSanitizationListenersUnit::test_sanitize_connection_on_checkin_invalidates_on_error",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03PoolSanitizationListenersUnit",
+    "name": "test_sanitize_connection_on_checkin_invalidates_on_error",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03PoolSanitizationListenersUnit::test_initialize_connection_on_connect_sets_utc_and_utf8",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03PoolSanitizationListenersUnit",
+    "name": "test_initialize_connection_on_connect_sets_utc_and_utf8",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_gist_exclusion_violation_23p01",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_gist_exclusion_violation_23p01",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_unique_violation_23505",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_unique_violation_23505",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_foreign_key_violation_23503",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_foreign_key_violation_23503",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_check_violation_23514",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_check_violation_23514",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_read_only_violation_25006",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_read_only_violation_25006",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_serialization_failure_40001",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_serialization_failure_40001",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_ledger_imbalance_trigger_p0001",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_ledger_imbalance_trigger_p0001",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_immutable_ledger_entry_trigger_p0001",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_immutable_ledger_entry_trigger_p0001",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_recording_consent_trigger_p0001",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_recording_consent_trigger_p0001",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_translate_pool_exhausted_timeout",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_translate_pool_exhausted_timeout",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_a03_database_session_provider.py::TestA03DatabaseExceptionTranslation::test_db_error_boundary_context_manager",
+    "location": "backend\\tests\\unit\\test_a03_database_session_provider.py",
+    "cls": "TestA03DatabaseExceptionTranslation",
+    "name": "test_db_error_boundary_context_manager",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b01_auth_and_sessions.py::TestB01RegistrationAuthSessions::test_register_verify_and_login_lifecycle",
+    "location": "backend\\tests\\unit\\test_b01_auth_and_sessions.py",
+    "cls": "TestB01RegistrationAuthSessions",
+    "name": "test_register_verify_and_login_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b01_auth_and_sessions.py::TestB01RegistrationAuthSessions::test_under_13_registration_blocked",
+    "location": "backend\\tests\\unit\\test_b01_auth_and_sessions.py",
+    "cls": "TestB01RegistrationAuthSessions",
+    "name": "test_under_13_registration_blocked",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b01_auth_and_sessions.py::TestB01RegistrationAuthSessions::test_duplicate_email_case_insensitive_rejected",
+    "location": "backend\\tests\\unit\\test_b01_auth_and_sessions.py",
+    "cls": "TestB01RegistrationAuthSessions",
+    "name": "test_duplicate_email_case_insensitive_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b01_auth_and_sessions.py::TestB01RegistrationAuthSessions::test_five_failed_logins_triggers_15_minute_lockout",
+    "location": "backend\\tests\\unit\\test_b01_auth_and_sessions.py",
+    "cls": "TestB01RegistrationAuthSessions",
+    "name": "test_five_failed_logins_triggers_15_minute_lockout",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b01_auth_and_sessions.py::TestB01RegistrationAuthSessions::test_password_reset_revokes_all_active_sessions",
+    "location": "backend\\tests\\unit\\test_b01_auth_and_sessions.py",
+    "cls": "TestB01RegistrationAuthSessions",
+    "name": "test_password_reset_revokes_all_active_sessions",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b02_roles_and_authorization.py::TestB02RolesAndAuthorization::test_multi_role_identity_and_permission_union",
+    "location": "backend\\tests\\unit\\test_b02_roles_and_authorization.py",
+    "cls": "TestB02RolesAndAuthorization",
+    "name": "test_multi_role_identity_and_permission_union",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b02_roles_and_authorization.py::TestB02RolesAndAuthorization::test_default_deny_and_cross_role_rejection",
+    "location": "backend\\tests\\unit\\test_b02_roles_and_authorization.py",
+    "cls": "TestB02RolesAndAuthorization",
+    "name": "test_default_deny_and_cross_role_rejection",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b02_roles_and_authorization.py::TestB02RolesAndAuthorization::test_suspended_user_account_blocked_at_auth_boundary",
+    "location": "backend\\tests\\unit\\test_b02_roles_and_authorization.py",
+    "cls": "TestB02RolesAndAuthorization",
+    "name": "test_suspended_user_account_blocked_at_auth_boundary",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b02_roles_and_authorization.py::TestB02RolesAndAuthorization::test_rls_context_propagation_in_postgresql",
+    "location": "backend\\tests\\unit\\test_b02_roles_and_authorization.py",
+    "cls": "TestB02RolesAndAuthorization",
+    "name": "test_rls_context_propagation_in_postgresql",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b03_applications_and_credentials.py::TestB03ApplicationsAndCredentials::test_application_draft_and_missing_credential_submission_guard",
+    "location": "backend\\tests\\unit\\test_b03_applications_and_credentials.py",
+    "cls": "TestB03ApplicationsAndCredentials",
+    "name": "test_application_draft_and_missing_credential_submission_guard",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b03_applications_and_credentials.py::TestB03ApplicationsAndCredentials::test_credential_upload_url_registration_and_submission",
+    "location": "backend\\tests\\unit\\test_b03_applications_and_credentials.py",
+    "cls": "TestB03ApplicationsAndCredentials",
+    "name": "test_credential_upload_url_registration_and_submission",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b03_applications_and_credentials.py::TestB03ApplicationsAndCredentials::test_information_request_and_resubmission_lifecycle",
+    "location": "backend\\tests\\unit\\test_b03_applications_and_credentials.py",
+    "cls": "TestB03ApplicationsAndCredentials",
+    "name": "test_information_request_and_resubmission_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b03_applications_and_credentials.py::TestB03ApplicationsAndCredentials::test_sensitive_credential_document_access_requires_justification_and_audits",
+    "location": "backend\\tests\\unit\\test_b03_applications_and_credentials.py",
+    "cls": "TestB03ApplicationsAndCredentials",
+    "name": "test_sensitive_credential_document_access_requires_justification_and_audits",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b03_applications_and_evidence.py::TestB03ApplicationsAndEvidence::test_application_draft_upload_and_submission_lifecycle",
+    "location": "backend\\tests\\unit\\test_b03_applications_and_evidence.py",
+    "cls": "TestB03ApplicationsAndEvidence",
+    "name": "test_application_draft_upload_and_submission_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b03_applications_and_evidence.py::TestB03ApplicationsAndEvidence::test_upload_url_rejects_oversized_or_disallowed_mime",
+    "location": "backend\\tests\\unit\\test_b03_applications_and_evidence.py",
+    "cls": "TestB03ApplicationsAndEvidence",
+    "name": "test_upload_url_rejects_oversized_or_disallowed_mime",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b03_applications_and_evidence.py::TestB03ApplicationsAndEvidence::test_sensitive_credential_document_view_requires_reason_and_logs_audit",
+    "location": "backend\\tests\\unit\\test_b03_applications_and_evidence.py",
+    "cls": "TestB03ApplicationsAndEvidence",
+    "name": "test_sensitive_credential_document_view_requires_reason_and_logs_audit",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b04_verification_and_authorization.py::TestB04VerificationAndAuthorization::test_application_claim_and_approval_grants_authorization_and_role",
+    "location": "backend\\tests\\unit\\test_b04_verification_and_authorization.py",
+    "cls": "TestB04VerificationAndAuthorization",
+    "name": "test_application_claim_and_approval_grants_authorization_and_role",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b04_verification_and_authorization.py::TestB04VerificationAndAuthorization::test_decoupled_authorization_suspension_and_revocation_preserves_user_account_status",
+    "location": "backend\\tests\\unit\\test_b04_verification_and_authorization.py",
+    "cls": "TestB04VerificationAndAuthorization",
+    "name": "test_decoupled_authorization_suspension_and_revocation_preserves_user_account_status",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b05_profiles_and_discovery.py::TestB05ProfilesAndDiscovery::test_three_factor_visibility_conjunction_and_privacy_isolation",
+    "location": "backend\\tests\\unit\\test_b05_profiles_and_discovery.py",
+    "cls": "TestB05ProfilesAndDiscovery",
+    "name": "test_three_factor_visibility_conjunction_and_privacy_isolation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b06_services_and_pricing.py::TestB06ServicesAndPricing::test_service_catalogue_crud_and_validation",
+    "location": "backend\\tests\\unit\\test_b06_services_and_pricing.py",
+    "cls": "TestB06ServicesAndPricing",
+    "name": "test_service_catalogue_crud_and_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b06_services_and_pricing.py::TestB06ServicesAndPricing::test_cross_professional_service_modification_blocked",
+    "location": "backend\\tests\\unit\\test_b06_services_and_pricing.py",
+    "cls": "TestB06ServicesAndPricing",
+    "name": "test_cross_professional_service_modification_blocked",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b07_independent_qa_adversarial.py::TestB07IndependentQAAdversarial::test_cross_account_application_submission_blocked",
+    "location": "backend\\tests\\unit\\test_b07_independent_qa_adversarial.py",
+    "cls": "TestB07IndependentQAAdversarial",
+    "name": "test_cross_account_application_submission_blocked",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b07_independent_qa_adversarial.py::TestB07IndependentQAAdversarial::test_profile_browsing_creates_zero_therapist_client_relationships",
+    "location": "backend\\tests\\unit\\test_b07_independent_qa_adversarial.py",
+    "cls": "TestB07IndependentQAAdversarial",
+    "name": "test_profile_browsing_creates_zero_therapist_client_relationships",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_b07_independent_qa_adversarial.py::TestB07IndependentQAAdversarial::test_anti_scope_no_guardian_endpoints_and_under_13_blocked",
+    "location": "backend\\tests\\unit\\test_b07_independent_qa_adversarial.py",
+    "cls": "TestB07IndependentQAAdversarial",
+    "name": "test_anti_scope_no_guardian_endpoints_and_under_13_blocked",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b2_adversarial.py::TestChallengerB2AdversarialSuite::test_decoupled_identity_and_practice_authorization_suspension_and_expiry",
+    "location": "backend\\tests\\unit\\test_challenger_b2_adversarial.py",
+    "cls": "TestChallengerB2AdversarialSuite",
+    "name": "test_decoupled_identity_and_practice_authorization_suspension_and_expiry",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b2_adversarial.py::TestChallengerB2AdversarialSuite::test_authorization_endpoint_id_parameter_contract_probe",
+    "location": "backend\\tests\\unit\\test_challenger_b2_adversarial.py",
+    "cls": "TestChallengerB2AdversarialSuite",
+    "name": "test_authorization_endpoint_id_parameter_contract_probe",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b2_adversarial.py::TestChallengerB2AdversarialSuite::test_three_factor_visibility_conjunction_truth_table_exhaustive",
+    "location": "backend\\tests\\unit\\test_challenger_b2_adversarial.py",
+    "cls": "TestChallengerB2AdversarialSuite",
+    "name": "test_three_factor_visibility_conjunction_truth_table_exhaustive",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b2_adversarial.py::TestChallengerB2AdversarialSuite::test_anti_scope_clinical_relationship_barrier_strict",
+    "location": "backend\\tests\\unit\\test_challenger_b2_adversarial.py",
+    "cls": "TestChallengerB2AdversarialSuite",
+    "name": "test_anti_scope_clinical_relationship_barrier_strict",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b2_adversarial.py::TestChallengerB2AdversarialSuite::test_pro_bono_consultation_zero_commission_and_codebase_boundary",
+    "location": "backend\\tests\\unit\\test_challenger_b2_adversarial.py",
+    "cls": "TestChallengerB2AdversarialSuite",
+    "name": "test_pro_bono_consultation_zero_commission_and_codebase_boundary",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerTimingAttack::test_timing_attack_disparity_and_dummy_hash_execution",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerTimingAttack",
+    "name": "test_timing_attack_disparity_and_dummy_hash_execution",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerBruteForceLockout::test_five_failed_logins_lockout_and_sixth_valid_attempt_rejected",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerBruteForceLockout",
+    "name": "test_five_failed_logins_lockout_and_sixth_valid_attempt_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerUnder13Barrier::test_age_12_years_364_days_strictly_rejected",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerUnder13Barrier",
+    "name": "test_age_12_years_364_days_strictly_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerUnder13Barrier::test_boundary_age_exact_13_years_accepted",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerUnder13Barrier",
+    "name": "test_boundary_age_exact_13_years_accepted",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerUnder13Barrier::test_zero_guardian_tables_and_endpoints",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerUnder13Barrier",
+    "name": "test_zero_guardian_tables_and_endpoints",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerCredentialPrivacyAudit::test_download_url_without_access_reason_status_code",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerCredentialPrivacyAudit",
+    "name": "test_download_url_without_access_reason_status_code",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerCredentialPrivacyAudit::test_sensitive_access_events_and_hmac_signature_stripping",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerCredentialPrivacyAudit",
+    "name": "test_sensitive_access_events_and_hmac_signature_stripping",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerRLSCrossUserIsolation::test_rls_policies_completely_hide_foreign_credential_documents",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerRLSCrossUserIsolation",
+    "name": "test_rls_policies_completely_hide_foreign_credential_documents",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_challenger_b_adversarial.py::TestChallengerSelfReviewProhibition::test_compliance_officer_cannot_claim_or_approve_own_application",
+    "location": "backend\\tests\\unit\\test_challenger_b_adversarial.py",
+    "cls": "TestChallengerSelfReviewProhibition",
+    "name": "test_compliance_officer_cannot_claim_or_approve_own_application",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypedAppSettings::test_valid_development_settings",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypedAppSettings",
+    "name": "test_valid_development_settings",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypedAppSettings::test_valid_production_settings",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypedAppSettings",
+    "name": "test_valid_production_settings",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypedAppSettings::test_secrets_masking_in_repr_and_str",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypedAppSettings",
+    "name": "test_secrets_masking_in_repr_and_str",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypedAppSettings::test_immutability_frozen",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypedAppSettings",
+    "name": "test_immutability_frozen",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypedAppSettings::test_singleton_get_settings_cache",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypedAppSettings",
+    "name": "test_singleton_get_settings_cache",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypedAppSettings::test_settings_proxy_and_aliases",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypedAppSettings",
+    "name": "test_settings_proxy_and_aliases",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypedAppSettings::test_storage_and_worker_contract_aliases",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypedAppSettings",
+    "name": "test_storage_and_worker_contract_aliases",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_when_debug_enabled",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_when_debug_enabled",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_staging_fails_closed_when_debug_enabled",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_staging_fails_closed_when_debug_enabled",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_when_cookie_insecure",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_when_cookie_insecure",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_when_secret_key_too_short",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_when_secret_key_too_short",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_blacklisted_secrets[butterme]",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_blacklisted_secrets[butterme]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_blacklisted_secrets[changeme]",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_blacklisted_secrets[changeme]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_blacklisted_secrets[secret]",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_blacklisted_secrets[secret]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_blacklisted_secrets[password]",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_blacklisted_secrets[password]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_blacklisted_secrets[replace-with-at-least-32-chars-random-secret-key-in-production]",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_blacklisted_secrets[replace-with-at-least-32-chars-random-secret-key-in-production]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_blacklisted_secrets[your-secret-key-here]",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_blacklisted_secrets[your-secret-key-here]",
+    "marks": [
+      "parametrize"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_wildcard_cors",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_wildcard_cors",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_localhost_cors",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_localhost_cors",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_local_database",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_local_database",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_local_storage",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_local_storage",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_mpesa_sandbox",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_mpesa_sandbox",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSecurityGuardrailsAndFailClosed::test_production_fails_closed_on_missing_db_url",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSecurityGuardrailsAndFailClosed",
+    "name": "test_production_fails_closed_on_missing_db_url",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypeValidationAndRangeConstraints::test_invalid_server_port_too_low",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypeValidationAndRangeConstraints",
+    "name": "test_invalid_server_port_too_low",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypeValidationAndRangeConstraints::test_invalid_server_port_too_high",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypeValidationAndRangeConstraints",
+    "name": "test_invalid_server_port_too_high",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypeValidationAndRangeConstraints::test_invalid_log_level",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypeValidationAndRangeConstraints",
+    "name": "test_invalid_log_level",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypeValidationAndRangeConstraints::test_invalid_log_format",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypeValidationAndRangeConstraints",
+    "name": "test_invalid_log_format",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypeValidationAndRangeConstraints::test_invalid_database_scheme",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypeValidationAndRangeConstraints",
+    "name": "test_invalid_database_scheme",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestTypeValidationAndRangeConstraints::test_invalid_cookie_samesite",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestTypeValidationAndRangeConstraints",
+    "name": "test_invalid_cookie_samesite",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestSafeErrorBehavior::test_exception_never_leaks_secret_values",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestSafeErrorBehavior",
+    "name": "test_exception_never_leaks_secret_values",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestFlatEnvironmentVariableIngestion::test_flat_env_vars_mapping",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestFlatEnvironmentVariableIngestion",
+    "name": "test_flat_env_vars_mapping",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestConfigurationProviderProtocol::test_settings_provider_satisfies_protocol",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestConfigurationProviderProtocol",
+    "name": "test_settings_provider_satisfies_protocol",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_config.py::TestEnvExampleParseability::test_env_example_parseable",
+    "location": "backend\\tests\\unit\\test_config.py",
+    "cls": "TestEnvExampleParseability",
+    "name": "test_env_example_parseable",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreConfig::test_settings_alias_and_singleton",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreConfig",
+    "name": "test_settings_alias_and_singleton",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreConfig::test_secrets_masked_in_repr",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreConfig",
+    "name": "test_secrets_masked_in_repr",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreConfig::test_production_fails_if_debug_enabled",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreConfig",
+    "name": "test_production_fails_if_debug_enabled",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreConfig::test_production_fails_on_insecure_placeholder_secret",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreConfig",
+    "name": "test_production_fails_on_insecure_placeholder_secret",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreExceptions::test_domain_exception_hierarchy",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreExceptions",
+    "name": "test_domain_exception_hierarchy",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreExceptions::test_specialized_exception_subclasses",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreExceptions",
+    "name": "test_specialized_exception_subclasses",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreExceptions::test_to_error_response_serialization",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreExceptions",
+    "name": "test_to_error_response_serialization",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreResponses::test_standard_response_envelope",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreResponses",
+    "name": "test_standard_response_envelope",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreResponses::test_paginated_response_envelope_and_math",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreResponses",
+    "name": "test_paginated_response_envelope_and_math",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreResponses::test_pagination_params_offset",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreResponses",
+    "name": "test_pagination_params_offset",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreResponses::test_sort_params_direction",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreResponses",
+    "name": "test_sort_params_direction",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreResponses::test_error_response_and_api_error",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreResponses",
+    "name": "test_error_response_and_api_error",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreDatabase::test_get_db_yields_session",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreDatabase",
+    "name": "test_get_db_yields_session",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreDatabase::test_set_transaction_rls_context_execution",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreDatabase",
+    "name": "test_set_transaction_rls_context_execution",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreDatabase::test_transactional_decorator_commit",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreDatabase",
+    "name": "test_transactional_decorator_commit",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPassword::test_argon2id_parameters_match_owasp",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPassword",
+    "name": "test_argon2id_parameters_match_owasp",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPassword::test_hash_and_verify_password",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPassword",
+    "name": "test_hash_and_verify_password",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPassword::test_calculate_dummy_hash_timing_defense",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPassword",
+    "name": "test_calculate_dummy_hash_timing_defense",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPassword::test_needs_rehash_detection",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPassword",
+    "name": "test_needs_rehash_detection",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPermissions::test_canonical_roles_inventory",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPermissions",
+    "name": "test_canonical_roles_inventory",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPermissions::test_role_permissions_map_coverage",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPermissions",
+    "name": "test_role_permissions_map_coverage",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPermissions::test_multi_role_permission_union",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPermissions",
+    "name": "test_multi_role_permission_union",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthPermissions::test_super_admin_wildcard_permission",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthPermissions",
+    "name": "test_super_admin_wildcard_permission",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthDependencies::test_authenticated_principal_attributes",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthDependencies",
+    "name": "test_authenticated_principal_attributes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthDependencies::test_require_authenticated_user_active_check[asyncio]",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthDependencies",
+    "name": "test_require_authenticated_user_active_check[asyncio]",
+    "marks": [
+      "anyio",
+      "usefixtures"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthDependencies::test_require_roles_guard[asyncio]",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthDependencies",
+    "name": "test_require_roles_guard[asyncio]",
+    "marks": [
+      "anyio",
+      "usefixtures"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuthDependencies::test_require_permissions_guard[asyncio]",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuthDependencies",
+    "name": "test_require_permissions_guard[asyncio]",
+    "marks": [
+      "anyio",
+      "usefixtures"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreStorage::test_mock_storage_presigned_upload_and_download[asyncio]",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreStorage",
+    "name": "test_mock_storage_presigned_upload_and_download[asyncio]",
+    "marks": [
+      "anyio",
+      "usefixtures"
+    ]
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreStorage::test_storage_provider_protocol_compliance",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreStorage",
+    "name": "test_storage_provider_protocol_compliance",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreStorage::test_validate_credential_upload_mime_types",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreStorage",
+    "name": "test_validate_credential_upload_mime_types",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreStorage::test_validate_credential_upload_20mb_ceiling",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreStorage",
+    "name": "test_validate_credential_upload_20mb_ceiling",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuditLogger::test_strip_hmac_tokens",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuditLogger",
+    "name": "test_strip_hmac_tokens",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuditLogger::test_sensitive_access_rejects_reason_under_10_chars",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuditLogger",
+    "name": "test_sensitive_access_rejects_reason_under_10_chars",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreAuditLogger::test_log_audit_event_persists",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreAuditLogger",
+    "name": "test_log_audit_event_persists",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreMainApp::test_create_app_factory_instance",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreMainApp",
+    "name": "test_create_app_factory_instance",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreMainApp::test_correlation_id_and_security_headers_middleware",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreMainApp",
+    "name": "test_correlation_id_and_security_headers_middleware",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_core_foundation.py::TestCoreMainApp::test_global_rfc7807_exception_handler",
+    "location": "backend\\tests\\unit\\test_core_foundation.py",
+    "cls": "TestCoreMainApp",
+    "name": "test_global_rfc7807_exception_handler",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestApp01RelationshipRestriction::test_app01_blocked_trigger_strategy_can_create_returns_false",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestApp01RelationshipRestriction",
+    "name": "test_app01_blocked_trigger_strategy_can_create_returns_false",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestApp01RelationshipRestriction::test_app01_blocked_trigger_strategy_raises_forbidden_exception",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestApp01RelationshipRestriction",
+    "name": "test_app01_blocked_trigger_strategy_raises_forbidden_exception",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestApp01RelationshipRestriction::test_app01_api_direct_relationship_creation_returns_403",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestApp01RelationshipRestriction",
+    "name": "test_app01_api_direct_relationship_creation_returns_403",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestApp01RelationshipRestriction::test_app01_domain_service_blocks_automated_trigger",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestApp01RelationshipRestriction",
+    "name": "test_app01_domain_service_blocks_automated_trigger",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestRelationshipStateMachine::test_relationship_accept_transition_pending_to_active",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestRelationshipStateMachine",
+    "name": "test_relationship_accept_transition_pending_to_active",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestRelationshipStateMachine::test_relationship_pause_and_resume_transitions",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestRelationshipStateMachine",
+    "name": "test_relationship_pause_and_resume_transitions",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestRelationshipStateMachine::test_relationship_close_and_reopen_transitions",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestRelationshipStateMachine",
+    "name": "test_relationship_close_and_reopen_transitions",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestRelationshipStateMachine::test_relationship_invalid_state_transitions_rejected",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestRelationshipStateMachine",
+    "name": "test_relationship_invalid_state_transitions_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestDynamicIntakeEngine::test_dynamic_intake_form_retrieval",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestDynamicIntakeEngine",
+    "name": "test_dynamic_intake_form_retrieval",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestDynamicIntakeEngine::test_intake_answer_validation_rules",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestDynamicIntakeEngine",
+    "name": "test_intake_answer_validation_rules",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestDynamicIntakeEngine::test_missing_mandatory_questions_blocks_submission",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestDynamicIntakeEngine",
+    "name": "test_missing_mandatory_questions_blocks_submission",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestDynamicIntakeEngine::test_submission_finalization_enforces_immutable_locking",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestDynamicIntakeEngine",
+    "name": "test_submission_finalization_enforces_immutable_locking",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestInformedConsentEngine::test_consent_preconditions_and_grant_flow",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestInformedConsentEngine",
+    "name": "test_consent_preconditions_and_grant_flow",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestInformedConsentEngine::test_consent_withdrawal",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestInformedConsentEngine",
+    "name": "test_consent_withdrawal",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestInformedConsentEngine::test_domain_service_consent_status_check",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestInformedConsentEngine",
+    "name": "test_domain_service_consent_status_check",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestAdministrativeSummariesAndNonEHRValidation::test_create_administrative_summary_success",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestAdministrativeSummariesAndNonEHRValidation",
+    "name": "test_create_administrative_summary_success",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestAdministrativeSummariesAndNonEHRValidation::test_admin_summary_rejects_diagnostic_codes_and_clinical_process_notes",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestAdministrativeSummariesAndNonEHRValidation",
+    "name": "test_admin_summary_rejects_diagnostic_codes_and_clinical_process_notes",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestCollaborativeObjectivesAndActivities::test_collaborative_objectives_lifecycle",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestCollaborativeObjectivesAndActivities",
+    "name": "test_collaborative_objectives_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestCollaborativeObjectivesAndActivities::test_follow_up_activity_assignment_and_completion",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestCollaborativeObjectivesAndActivities",
+    "name": "test_follow_up_activity_assignment_and_completion",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestParticipantOwnershipGuards::test_unrelated_user_denied_relationship_access",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestParticipantOwnershipGuards",
+    "name": "test_unrelated_user_denied_relationship_access",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestParticipantOwnershipGuards::test_unrelated_user_denied_intake_submission_access",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestParticipantOwnershipGuards",
+    "name": "test_unrelated_user_denied_intake_submission_access",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestParticipantOwnershipGuards::test_supervisor_permitted_access_override",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestParticipantOwnershipGuards",
+    "name": "test_supervisor_permitted_access_override",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestEngagementsAPIRoutes::test_api_relationships_lifecycle_endpoints",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestEngagementsAPIRoutes",
+    "name": "test_api_relationships_lifecycle_endpoints",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestEngagementsAPIRoutes::test_api_intake_questionnaire_http_flow",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestEngagementsAPIRoutes",
+    "name": "test_api_intake_questionnaire_http_flow",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestEngagementsAPIRoutes::test_api_consent_http_flow",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestEngagementsAPIRoutes",
+    "name": "test_api_consent_http_flow",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d01_engagements.py::TestEngagementsAPIRoutes::test_api_non_ehr_administrative_summary_validation",
+    "location": "backend\\tests\\unit\\test_d01_engagements.py",
+    "cls": "TestEngagementsAPIRoutes",
+    "name": "test_api_non_ehr_administrative_summary_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestDynamicAvailability::test_availability_slot_calculation_and_buffer_inclusion",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestDynamicAvailability",
+    "name": "test_availability_slot_calculation_and_buffer_inclusion",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestDynamicAvailability::test_availability_respects_calendar_overrides",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestDynamicAvailability",
+    "name": "test_availability_respects_calendar_overrides",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestDynamicAvailability::test_availability_filters_active_reservations_and_lazy_evaluates_expired",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestDynamicAvailability",
+    "name": "test_availability_filters_active_reservations_and_lazy_evaluates_expired",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestSlotReservationAndConcurrency::test_reserve_slot_15m_hold_and_direct_booking",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestSlotReservationAndConcurrency",
+    "name": "test_reserve_slot_15m_hold_and_direct_booking",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestSlotReservationAndConcurrency::test_gist_exclusion_collision_raises_conflict",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestSlotReservationAndConcurrency",
+    "name": "test_gist_exclusion_collision_raises_conflict",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestSlotReservationAndConcurrency::test_adjacent_back_to_back_slots_permitted",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestSlotReservationAndConcurrency",
+    "name": "test_adjacent_back_to_back_slots_permitted",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestSlotReservationAndConcurrency::test_idempotency_key_replay_and_mismatch",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestSlotReservationAndConcurrency",
+    "name": "test_idempotency_key_replay_and_mismatch",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestBookingLifecycleAndNegotiation::test_booking_request_never_automatically_confirmed",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestBookingLifecycleAndNegotiation",
+    "name": "test_booking_request_never_automatically_confirmed",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestBookingLifecycleAndNegotiation::test_negotiation_professional_accept",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestBookingLifecycleAndNegotiation",
+    "name": "test_negotiation_professional_accept",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestBookingLifecycleAndNegotiation::test_negotiation_professional_reject",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestBookingLifecycleAndNegotiation",
+    "name": "test_negotiation_professional_reject",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestBookingLifecycleAndNegotiation::test_negotiation_counter_proposal_and_client_accept",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestBookingLifecycleAndNegotiation",
+    "name": "test_negotiation_counter_proposal_and_client_accept",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestBookingLifecycleAndNegotiation::test_confirm_booking_transitions_states_and_provisions_session",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestBookingLifecycleAndNegotiation",
+    "name": "test_confirm_booking_transitions_states_and_provisions_session",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestReschedulingAndCancellation::test_reschedule_inside_24h_window_rejected",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestReschedulingAndCancellation",
+    "name": "test_reschedule_inside_24h_window_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestReschedulingAndCancellation::test_reschedule_atomic_success",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestReschedulingAndCancellation",
+    "name": "test_reschedule_atomic_success",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestReschedulingAndCancellation::test_cancellation_reason_length_validation",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestReschedulingAndCancellation",
+    "name": "test_cancellation_reason_length_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestReschedulingAndCancellation::test_cancellation_releases_slot_and_evaluates_window",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestReschedulingAndCancellation",
+    "name": "test_cancellation_releases_slot_and_evaluates_window",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestReschedulingAndCancellation::test_record_attendance_attended_and_no_show",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestReschedulingAndCancellation",
+    "name": "test_record_attendance_attended_and_no_show",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestBookingRouterAPI::test_api_reserve_slot_success",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestBookingRouterAPI",
+    "name": "test_api_reserve_slot_success",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d02_bookings.py::TestBookingRouterAPI::test_api_ownership_guard_rejects_unauthorized_user",
+    "location": "backend\\tests\\unit\\test_d02_bookings.py",
+    "cls": "TestBookingRouterAPI",
+    "name": "test_api_ownership_guard_rejects_unauthorized_user",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestMasterRouterMounting::test_master_v1_router_contains_all_group_d_endpoints",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestMasterRouterMounting",
+    "name": "test_master_v1_router_contains_all_group_d_endpoints",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestMasterRouterMounting::test_routes_mounted_without_unapproved_jitsi_infrastructure",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestMasterRouterMounting",
+    "name": "test_routes_mounted_without_unapproved_jitsi_infrastructure",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestTransactionalOutboxEmission::test_outbox_publish_booking_confirmed",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestTransactionalOutboxEmission",
+    "name": "test_outbox_publish_booking_confirmed",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestTransactionalOutboxEmission::test_outbox_publish_booking_cancelled",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestTransactionalOutboxEmission",
+    "name": "test_outbox_publish_booking_cancelled",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestTransactionalOutboxEmission::test_outbox_publish_booking_rescheduled",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestTransactionalOutboxEmission",
+    "name": "test_outbox_publish_booking_rescheduled",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestPaymentIntegrationAndRaceConditions::test_payment_fulfillment_timely_normal",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestPaymentIntegrationAndRaceConditions",
+    "name": "test_payment_fulfillment_timely_normal",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestPaymentIntegrationAndRaceConditions::test_late_payment_case_a_free_slot_reacquired",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestPaymentIntegrationAndRaceConditions",
+    "name": "test_late_payment_case_a_free_slot_reacquired",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestPaymentIntegrationAndRaceConditions::test_late_payment_case_b_occupied_slot_refund_routing",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestPaymentIntegrationAndRaceConditions",
+    "name": "test_late_payment_case_b_occupied_slot_refund_routing",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestPaymentIntegrationAndRaceConditions::test_payment_fulfillment_idempotent_duplicate",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestPaymentIntegrationAndRaceConditions",
+    "name": "test_payment_fulfillment_idempotent_duplicate",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestSensitiveAccessAuditing::test_sensitive_access_intake_response_logged",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestSensitiveAccessAuditing",
+    "name": "test_sensitive_access_intake_response_logged",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestSensitiveAccessAuditing::test_sensitive_access_session_summary_logged",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestSensitiveAccessAuditing",
+    "name": "test_sensitive_access_session_summary_logged",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestSensitiveAccessAuditing::test_sensitive_access_short_reason_rejected",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestSensitiveAccessAuditing",
+    "name": "test_sensitive_access_short_reason_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestScopeBoundariesAndExclusions::test_under_13_access_strictly_prohibited",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestScopeBoundariesAndExclusions",
+    "name": "test_under_13_access_strictly_prohibited",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestScopeBoundariesAndExclusions::test_age_13_to_17_minor_consent_without_guardian_proxy",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestScopeBoundariesAndExclusions",
+    "name": "test_age_13_to_17_minor_consent_without_guardian_proxy",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestScopeBoundariesAndExclusions::test_guardian_proxy_accounts_prohibited",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestScopeBoundariesAndExclusions",
+    "name": "test_guardian_proxy_accounts_prohibited",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestScopeBoundariesAndExclusions::test_ehr_clinical_diagnostic_notes_prohibited",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestScopeBoundariesAndExclusions",
+    "name": "test_ehr_clinical_diagnostic_notes_prohibited",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_d03_integration.py::TestScopeBoundariesAndExclusions::test_jitsi_jibri_telehealth_infrastructure_excluded",
+    "location": "backend\\tests\\unit\\test_d03_integration.py",
+    "cls": "TestScopeBoundariesAndExclusions",
+    "name": "test_jitsi_jibri_telehealth_infrastructure_excluded",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_finance_runtime.py::TestSubscriptionPlansAndActivation::test_list_subscription_plans",
+    "location": "backend\\tests\\unit\\test_e_finance_runtime.py",
+    "cls": "TestSubscriptionPlansAndActivation",
+    "name": "test_list_subscription_plans",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_finance_runtime.py::TestSubscriptionPlansAndActivation::test_activate_subscription",
+    "location": "backend\\tests\\unit\\test_e_finance_runtime.py",
+    "cls": "TestSubscriptionPlansAndActivation",
+    "name": "test_activate_subscription",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_finance_runtime.py::TestCommissionCalculation::test_session_commission_10_percent",
+    "location": "backend\\tests\\unit\\test_e_finance_runtime.py",
+    "cls": "TestCommissionCalculation",
+    "name": "test_session_commission_10_percent",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_finance_runtime.py::TestCommissionCalculation::test_programme_commission_15_percent",
+    "location": "backend\\tests\\unit\\test_e_finance_runtime.py",
+    "cls": "TestCommissionCalculation",
+    "name": "test_programme_commission_15_percent",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_finance_runtime.py::TestPayoutEngineAndMakerChecker::test_payout_below_1000_threshold_rejected",
+    "location": "backend\\tests\\unit\\test_e_finance_runtime.py",
+    "cls": "TestPayoutEngineAndMakerChecker",
+    "name": "test_payout_below_1000_threshold_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_finance_runtime.py::TestPayoutEngineAndMakerChecker::test_payout_batch_creation_and_approval",
+    "location": "backend\\tests\\unit\\test_e_finance_runtime.py",
+    "cls": "TestPayoutEngineAndMakerChecker",
+    "name": "test_payout_batch_creation_and_approval",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_finance_runtime.py::TestReconciliationEngine::test_reconciliation_balanced",
+    "location": "backend\\tests\\unit\\test_e_finance_runtime.py",
+    "cls": "TestReconciliationEngine",
+    "name": "test_reconciliation_balanced",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_payments_runtime.py::TestMpesaNormalizer::test_valid_phone_numbers",
+    "location": "backend\\tests\\unit\\test_e_payments_runtime.py",
+    "cls": "TestMpesaNormalizer",
+    "name": "test_valid_phone_numbers",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_payments_runtime.py::TestMpesaNormalizer::test_invalid_phone_numbers_rejected",
+    "location": "backend\\tests\\unit\\test_e_payments_runtime.py",
+    "cls": "TestMpesaNormalizer",
+    "name": "test_invalid_phone_numbers_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_payments_runtime.py::TestPaymentLifecycleAndLedger::test_obligation_and_stk_initiation",
+    "location": "backend\\tests\\unit\\test_e_payments_runtime.py",
+    "cls": "TestPaymentLifecycleAndLedger",
+    "name": "test_obligation_and_stk_initiation",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_payments_runtime.py::TestPaymentLifecycleAndLedger::test_successful_callback_settlement_and_ledger",
+    "location": "backend\\tests\\unit\\test_e_payments_runtime.py",
+    "cls": "TestPaymentLifecycleAndLedger",
+    "name": "test_successful_callback_settlement_and_ledger",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_payments_runtime.py::TestPaymentLifecycleAndLedger::test_duplicate_callback_idempotency_bypassed",
+    "location": "backend\\tests\\unit\\test_e_payments_runtime.py",
+    "cls": "TestPaymentLifecycleAndLedger",
+    "name": "test_duplicate_callback_idempotency_bypassed",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_payments_runtime.py::TestPaymentLifecycleAndLedger::test_failed_callback_handling",
+    "location": "backend\\tests\\unit\\test_e_payments_runtime.py",
+    "cls": "TestPaymentLifecycleAndLedger",
+    "name": "test_failed_callback_handling",
+    "marks": []
+  },
+  {
+    "nodeid": "backend/tests/unit/test_e_payments_runtime.py::TestPaymentLifecycleAndLedger::test_refund_cumulative_ceiling_enforced",
+    "location": "backend\\tests\\unit\\test_e_payments_runtime.py",
+    "cls": "TestPaymentLifecycleAndLedger",
+    "name": "test_refund_cumulative_ceiling_enforced",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/concurrency/test_booking_slot_exclusion.py::TestBookingSlotExclusion::test_overlapping_reservations_rejected",
+    "location": "database\\tests\\concurrency\\test_booking_slot_exclusion.py",
+    "cls": "TestBookingSlotExclusion",
+    "name": "test_overlapping_reservations_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/concurrency/test_booking_slot_exclusion.py::TestBookingSlotExclusion::test_adjacent_back_to_back_slots_permitted",
+    "location": "database\\tests\\concurrency\\test_booking_slot_exclusion.py",
+    "cls": "TestBookingSlotExclusion",
+    "name": "test_adjacent_back_to_back_slots_permitted",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/concurrency/test_booking_slot_exclusion.py::TestBookingSlotExclusion::test_identical_slot_for_different_professionals_permitted",
+    "location": "database\\tests\\concurrency\\test_booking_slot_exclusion.py",
+    "cls": "TestBookingSlotExclusion",
+    "name": "test_identical_slot_for_different_professionals_permitted",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/concurrency/test_booking_slot_exclusion.py::TestBookingSlotExclusion::test_expired_reservation_releases_slot",
+    "location": "database\\tests\\concurrency\\test_booking_slot_exclusion.py",
+    "cls": "TestBookingSlotExclusion",
+    "name": "test_expired_reservation_releases_slot",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_01_registration_rbac.py::TestWorkflow01RegistrationRBAC::test_nominal_registration_lifecycle",
+    "location": "database\\tests\\e2e\\test_workflow_01_registration_rbac.py",
+    "cls": "TestWorkflow01RegistrationRBAC",
+    "name": "test_nominal_registration_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_01_registration_rbac.py::TestWorkflow01RegistrationRBAC::test_duplicate_email_rejected_case_insensitively",
+    "location": "database\\tests\\e2e\\test_workflow_01_registration_rbac.py",
+    "cls": "TestWorkflow01RegistrationRBAC",
+    "name": "test_duplicate_email_rejected_case_insensitively",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_01_registration_rbac.py::TestWorkflow01RegistrationRBAC::test_single_use_verification_token_lifecycle",
+    "location": "database\\tests\\e2e\\test_workflow_01_registration_rbac.py",
+    "cls": "TestWorkflow01RegistrationRBAC",
+    "name": "test_single_use_verification_token_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_01_registration_rbac.py::TestWorkflow01RegistrationRBAC::test_multi_role_assignment",
+    "location": "database\\tests\\e2e\\test_workflow_01_registration_rbac.py",
+    "cls": "TestWorkflow01RegistrationRBAC",
+    "name": "test_multi_role_assignment",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_01_registration_rbac.py::TestWorkflow01RegistrationRBAC::test_duplicate_role_assignment_blocked",
+    "location": "database\\tests\\e2e\\test_workflow_01_registration_rbac.py",
+    "cls": "TestWorkflow01RegistrationRBAC",
+    "name": "test_duplicate_role_assignment_blocked",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_02_professional_verification.py::TestWorkflow02ProfessionalVerification::test_nominal_professional_onboarding_and_authorization",
+    "location": "database\\tests\\e2e\\test_workflow_02_professional_verification.py",
+    "cls": "TestWorkflow02ProfessionalVerification",
+    "name": "test_nominal_professional_onboarding_and_authorization",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_02_professional_verification.py::TestWorkflow02ProfessionalVerification::test_expired_credential_restricts_authorization_without_deleting_account",
+    "location": "database\\tests\\e2e\\test_workflow_02_professional_verification.py",
+    "cls": "TestWorkflow02ProfessionalVerification",
+    "name": "test_expired_credential_restricts_authorization_without_deleting_account",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_02_professional_verification.py::TestWorkflow02ProfessionalVerification::test_bookable_service_configuration",
+    "location": "database\\tests\\e2e\\test_workflow_02_professional_verification.py",
+    "cls": "TestWorkflow02ProfessionalVerification",
+    "name": "test_bookable_service_configuration",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_03_programme_hierarchy.py::TestWorkflow03ProgrammeHierarchy::test_complete_programme_hierarchy_and_publication",
+    "location": "database\\tests\\e2e\\test_workflow_03_programme_hierarchy.py",
+    "cls": "TestWorkflow03ProgrammeHierarchy",
+    "name": "test_complete_programme_hierarchy_and_publication",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_03_programme_hierarchy.py::TestWorkflow03ProgrammeHierarchy::test_duplicate_module_display_order_rejected",
+    "location": "database\\tests\\e2e\\test_workflow_03_programme_hierarchy.py",
+    "cls": "TestWorkflow03ProgrammeHierarchy",
+    "name": "test_duplicate_module_display_order_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_03_programme_hierarchy.py::TestWorkflow03ProgrammeHierarchy::test_moderation_unpublish_preserves_curriculum",
+    "location": "database\\tests\\e2e\\test_workflow_03_programme_hierarchy.py",
+    "cls": "TestWorkflow03ProgrammeHierarchy",
+    "name": "test_moderation_unpublish_preserves_curriculum",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_04_05_purchase_enrolment_progress.py::TestWorkflow0405PurchaseEnrolmentProgress::test_complete_purchase_allocation_enrolment_and_progress",
+    "location": "database\\tests\\e2e\\test_workflow_04_05_purchase_enrolment_progress.py",
+    "cls": "TestWorkflow0405PurchaseEnrolmentProgress",
+    "name": "test_complete_purchase_allocation_enrolment_and_progress",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_04_05_purchase_enrolment_progress.py::TestWorkflow0405PurchaseEnrolmentProgress::test_free_enrolment_pathway",
+    "location": "database\\tests\\e2e\\test_workflow_04_05_purchase_enrolment_progress.py",
+    "cls": "TestWorkflow0405PurchaseEnrolmentProgress",
+    "name": "test_free_enrolment_pathway",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_06_07_intake_booking_concurrency.py::TestWorkflow0607IntakeBookingConcurrency::test_complete_intake_relationship_and_booking_lifecycle",
+    "location": "database\\tests\\e2e\\test_workflow_06_07_intake_booking_concurrency.py",
+    "cls": "TestWorkflow0607IntakeBookingConcurrency",
+    "name": "test_complete_intake_relationship_and_booking_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_08_meeting_recording_consent.py::TestWorkflow08MeetingRecordingConsent::test_complete_meeting_consent_and_recording_lifecycle",
+    "location": "database\\tests\\e2e\\test_workflow_08_meeting_recording_consent.py",
+    "cls": "TestWorkflow08MeetingRecordingConsent",
+    "name": "test_complete_meeting_consent_and_recording_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_08_meeting_recording_consent.py::TestWorkflow08MeetingRecordingConsent::test_recording_prevented_when_consent_denied",
+    "location": "database\\tests\\e2e\\test_workflow_08_meeting_recording_consent.py",
+    "cls": "TestWorkflow08MeetingRecordingConsent",
+    "name": "test_recording_prevented_when_consent_denied",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_09_10_11_finance_ledger_payout.py::TestWorkflow091011FinanceLedgerPayout::test_complete_finance_commission_earning_and_payout_flow",
+    "location": "database\\tests\\e2e\\test_workflow_09_10_11_finance_ledger_payout.py",
+    "cls": "TestWorkflow091011FinanceLedgerPayout",
+    "name": "test_complete_finance_commission_earning_and_payout_flow",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_09_10_11_finance_ledger_payout.py::TestWorkflow091011FinanceLedgerPayout::test_payout_minimum_threshold_rejection",
+    "location": "database\\tests\\e2e\\test_workflow_09_10_11_finance_ledger_payout.py",
+    "cls": "TestWorkflow091011FinanceLedgerPayout",
+    "name": "test_payout_minimum_threshold_rejection",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/e2e/test_workflow_12_13_safeguarding_dsr_holds.py::TestWorkflow1213SafeguardingDSRHolds::test_complete_safeguarding_case_and_retention_hold_blocking_dsr",
+    "location": "database\\tests\\e2e\\test_workflow_12_13_safeguarding_dsr_holds.py",
+    "cls": "TestWorkflow1213SafeguardingDSRHolds",
+    "name": "test_complete_safeguarding_case_and_retention_hold_blocking_dsr",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/finance/test_ledger_balancing.py::TestLedgerBalancing::test_balanced_transaction_posts_successfully",
+    "location": "database\\tests\\finance\\test_ledger_balancing.py",
+    "cls": "TestLedgerBalancing",
+    "name": "test_balanced_transaction_posts_successfully",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/finance/test_ledger_balancing.py::TestLedgerBalancing::test_unbalanced_transaction_rejected",
+    "location": "database\\tests\\finance\\test_ledger_balancing.py",
+    "cls": "TestLedgerBalancing",
+    "name": "test_unbalanced_transaction_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/finance/test_ledger_balancing.py::TestLedgerBalancing::test_multi_currency_balancing_per_currency",
+    "location": "database\\tests\\finance\\test_ledger_balancing.py",
+    "cls": "TestLedgerBalancing",
+    "name": "test_multi_currency_balancing_per_currency",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/finance/test_ledger_balancing.py::TestLedgerBalancing::test_posted_transaction_immutability",
+    "location": "database\\tests\\finance\\test_ledger_balancing.py",
+    "cls": "TestLedgerBalancing",
+    "name": "test_posted_transaction_immutability",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/finance/test_payment_idempotency.py::TestPaymentIdempotency::test_duplicate_webhook_processed_idempotently",
+    "location": "database\\tests\\finance\\test_payment_idempotency.py",
+    "cls": "TestPaymentIdempotency",
+    "name": "test_duplicate_webhook_processed_idempotently",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/finance/test_payment_idempotency.py::TestPaymentIdempotency::test_refund_allocation_ceiling_enforcement",
+    "location": "database\\tests\\finance\\test_payment_idempotency.py",
+    "cls": "TestPaymentIdempotency",
+    "name": "test_refund_allocation_ceiling_enforcement",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/security/test_rls_isolation.py::TestRLSIsolation::test_safeguarding_case_isolation_for_admin_and_support",
+    "location": "database\\tests\\security\\test_rls_isolation.py",
+    "cls": "TestRLSIsolation",
+    "name": "test_safeguarding_case_isolation_for_admin_and_support",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/security/test_rls_isolation.py::TestRLSIsolation::test_clinical_intake_isolation_across_roles",
+    "location": "database\\tests\\security\\test_rls_isolation.py",
+    "cls": "TestRLSIsolation",
+    "name": "test_clinical_intake_isolation_across_roles",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/security/test_rls_isolation.py::TestRLSIsolation::test_connection_pool_context_leak_prevention",
+    "location": "database\\tests\\security\\test_rls_isolation.py",
+    "cls": "TestRLSIsolation",
+    "name": "test_connection_pool_context_leak_prevention",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_alembic_config.py::test_alembic_ini_exists",
+    "location": "database\\tests\\unit\\test_alembic_config.py",
+    "cls": null,
+    "name": "test_alembic_ini_exists",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_alembic_config.py::test_alembic_versions_directory_exists",
+    "location": "database\\tests\\unit\\test_alembic_config.py",
+    "cls": null,
+    "name": "test_alembic_versions_directory_exists",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_alembic_config.py::test_alembic_ini_configparser_interpolation",
+    "location": "database\\tests\\unit\\test_alembic_config.py",
+    "cls": null,
+    "name": "test_alembic_ini_configparser_interpolation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_alembic_config.py::test_alembic_script_directory_from_config",
+    "location": "database\\tests\\unit\\test_alembic_config.py",
+    "cls": null,
+    "name": "test_alembic_script_directory_from_config",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_alembic_config.py::test_alembic_heads_command_clean_exit",
+    "location": "database\\tests\\unit\\test_alembic_config.py",
+    "cls": null,
+    "name": "test_alembic_heads_command_clean_exit",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_alembic_config.py::test_alembic_check_command_clean_exit",
+    "location": "database\\tests\\unit\\test_alembic_config.py",
+    "cls": null,
+    "name": "test_alembic_check_command_clean_exit",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_base_mixins.py::test_naming_convention_structure",
+    "location": "database\\tests\\unit\\test_base_mixins.py",
+    "cls": null,
+    "name": "test_naming_convention_structure",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_base_mixins.py::test_uuid_primary_key_mixin_attributes",
+    "location": "database\\tests\\unit\\test_base_mixins.py",
+    "cls": null,
+    "name": "test_uuid_primary_key_mixin_attributes",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_base_mixins.py::test_timestamp_mixin_attributes",
+    "location": "database\\tests\\unit\\test_base_mixins.py",
+    "cls": null,
+    "name": "test_timestamp_mixin_attributes",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_base_mixins.py::test_uuid_generation_and_persistence",
+    "location": "database\\tests\\unit\\test_base_mixins.py",
+    "cls": null,
+    "name": "test_uuid_generation_and_persistence",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_base_mixins.py::test_repr_method",
+    "location": "database\\tests\\unit\\test_base_mixins.py",
+    "cls": null,
+    "name": "test_repr_method",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_base_mixins.py::test_explicit_uuid_retained",
+    "location": "database\\tests\\unit\\test_base_mixins.py",
+    "cls": null,
+    "name": "test_explicit_uuid_retained",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestDatabaseConfig::test_default_connection_parameters",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestDatabaseConfig",
+    "name": "test_default_connection_parameters",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestDatabaseConfig::test_url_special_character_escaping",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestDatabaseConfig",
+    "name": "test_url_special_character_escaping",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestDatabaseConfig::test_url_override_normalization",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestDatabaseConfig",
+    "name": "test_url_override_normalization",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestDatabaseConfig::test_test_database_url_generation",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestDatabaseConfig",
+    "name": "test_test_database_url_generation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestDatabaseConfig::test_role_database_url_generation",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestDatabaseConfig",
+    "name": "test_role_database_url_generation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestDatabaseConfig::test_pool_configuration_defaults",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestDatabaseConfig",
+    "name": "test_pool_configuration_defaults",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestEngineAndPool::test_sqlite_engine_creation_and_disposal",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestEngineAndPool",
+    "name": "test_sqlite_engine_creation_and_disposal",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestEngineAndPool::test_singleton_engine_lifecycle",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestEngineAndPool",
+    "name": "test_singleton_engine_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestEngineAndPool::test_pool_on_checkin_none_connection",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestEngineAndPool",
+    "name": "test_pool_on_checkin_none_connection",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestEngineAndPool::test_pool_on_checkin_rollback_restores_idle",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestEngineAndPool",
+    "name": "test_pool_on_checkin_rollback_restores_idle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestTransactionContext::test_transaction_commit_lifecycle",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestTransactionContext",
+    "name": "test_transaction_commit_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestTransactionContext::test_transaction_rollback_on_error",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestTransactionContext",
+    "name": "test_transaction_rollback_on_error",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestTransactionContext::test_nested_transaction_with_savepoint",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestTransactionContext",
+    "name": "test_nested_transaction_with_savepoint",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestTransactionContext::test_fastapi_dependency_helpers",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestTransactionContext",
+    "name": "test_fastapi_dependency_helpers",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestTransactionContext::test_transaction_context_read_only",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestTransactionContext",
+    "name": "test_transaction_context_read_only",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestTransactionContext::test_nested_transaction_read_only_savepoint",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestTransactionContext",
+    "name": "test_nested_transaction_read_only_savepoint",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_core_connection.py::TestTransactionContext::test_set_transaction_rls_context_non_postgres",
+    "location": "database\\tests\\unit\\test_core_connection.py",
+    "cls": "TestTransactionContext",
+    "name": "test_set_transaction_rls_context_non_postgres",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_strict_numeric_rejects_floats",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_strict_numeric_rejects_floats",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_strict_numeric_accepts_decimals_and_quantizes",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_strict_numeric_accepts_decimals_and_quantizes",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_strict_numeric_rejects_invalid_types",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_strict_numeric_rejects_invalid_types",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_strict_numeric_process_result_value",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_strict_numeric_process_result_value",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_currency_code_validation",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_currency_code_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_money_value_object",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_money_value_object",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_money_currency_normalization",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_money_currency_normalization",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_booking_range_half_open_bounds",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_booking_range_half_open_bounds",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_booking_range_rejects_negative_duration",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_booking_range_rejects_negative_duration",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_booking_range_timezone_normalization",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_booking_range_timezone_normalization",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_datetime_range_type_decorator",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_datetime_range_type_decorator",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_utc_datetime_normalization",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_utc_datetime_normalization",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_strict_numeric_rejects_nan_and_inf",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_strict_numeric_rejects_nan_and_inf",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_money_rejects_nan_and_inf",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_money_rejects_nan_and_inf",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_custom_types.py::test_datetime_range_validates_preexisting_range",
+    "location": "database\\tests\\unit\\test_custom_types.py",
+    "cls": null,
+    "name": "test_datetime_range_validates_preexisting_range",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_nominal_user_registration",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_nominal_user_registration",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_under_13_registration_strictly_blocked",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_under_13_registration_strictly_blocked",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_age_bracket_determination",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_age_bracket_determination",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_guardian_accounts_strictly_prohibited",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_guardian_accounts_strictly_prohibited",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_case_insensitive_duplicate_email_rejected",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_case_insensitive_duplicate_email_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_argon2id_password_hashing_parameters",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_argon2id_password_hashing_parameters",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_authentication_nominal",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_authentication_nominal",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_authentication_invalid_credentials_increments_attempts",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_authentication_invalid_credentials_increments_attempts",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_brute_force_lockout_after_5_failed_attempts",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_brute_force_lockout_after_5_failed_attempts",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_successful_login_resets_failed_attempts_and_lockout",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_successful_login_resets_failed_attempts_and_lockout",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_timing_attack_defense_on_unknown_email",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_timing_attack_defense_on_unknown_email",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_session_sliding_window_validation",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_session_sliding_window_validation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_session_idle_timeout_expiration",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_session_idle_timeout_expiration",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_session_absolute_ceiling_7d_expiration",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_session_absolute_ceiling_7d_expiration",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_session_rotation_on_privilege_elevation",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_session_rotation_on_privilege_elevation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_session_logout",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_session_logout",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_password_reset_revokes_all_active_sessions",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_password_reset_revokes_all_active_sessions",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_single_use_email_verification_lifecycle",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_single_use_email_verification_lifecycle",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_expired_email_verification_token_rejected",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_expired_email_verification_token_rejected",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_identity_service.py::TestIdentityService::test_extract_session_token_compatibility",
+    "location": "database\\tests\\unit\\test_identity_service.py",
+    "cls": "TestIdentityService",
+    "name": "test_extract_session_token_compatibility",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_assign_and_query_multiple_roles",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_assign_and_query_multiple_roles",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_duplicate_role_assignment_blocked",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_duplicate_role_assignment_blocked",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_revoke_role_from_user",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_revoke_role_from_user",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_canonical_roles_inventory",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_canonical_roles_inventory",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_permission_evaluation_multi_role_union",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_permission_evaluation_multi_role_union",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_default_deny_evaluation",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_default_deny_evaluation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_super_admin_wildcard_capability",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_super_admin_wildcard_capability",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_platform_admin_safeguarding_and_clinical_prohibition",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_platform_admin_safeguarding_and_clinical_prohibition",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_authenticated_principal_representation",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_authenticated_principal_representation",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_pro_role_without_authorization_cannot_practice",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_pro_role_without_authorization_cannot_practice",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_pro_role_with_pending_authorization_cannot_practice",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_pro_role_with_pending_authorization_cannot_practice",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_pro_role_with_expired_authorization_cannot_practice",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_pro_role_with_expired_authorization_cannot_practice",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_pro_role_with_active_verified_authorization_can_practice",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_pro_role_with_active_verified_authorization_can_practice",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_rls_context_injection",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_rls_context_injection",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_rls_context_manager",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_rls_context_manager",
+    "marks": []
+  },
+  {
+    "nodeid": "database/tests/unit/test_rbac_service.py::TestRBACService::test_connection_pool_cleanup_registration",
+    "location": "database\\tests\\unit\\test_rbac_service.py",
+    "cls": "TestRBACService",
+    "name": "test_connection_pool_cleanup_registration",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/events/test_outbox_interface.py::test_outbox_schema_gap_detection_without_creating_unapproved_table",
+    "location": "tests\\events\\test_outbox_interface.py",
+    "cls": null,
+    "name": "test_outbox_schema_gap_detection_without_creating_unapproved_table",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/events/test_outbox_interface.py::test_outbox_transactional_persistence_when_table_present",
+    "location": "tests\\events\\test_outbox_interface.py",
+    "cls": null,
+    "name": "test_outbox_transactional_persistence_when_table_present",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/events/test_outbox_migration_and_runtime.py::test_outbox_model_registered_in_metadata",
+    "location": "tests\\events\\test_outbox_migration_and_runtime.py",
+    "cls": null,
+    "name": "test_outbox_model_registered_in_metadata",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/events/test_outbox_migration_and_runtime.py::test_outbox_table_detected_when_created",
+    "location": "tests\\events\\test_outbox_migration_and_runtime.py",
+    "cls": null,
+    "name": "test_outbox_table_detected_when_created",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/events/test_outbox_migration_and_runtime.py::test_transactional_event_persistence_and_commit",
+    "location": "tests\\events\\test_outbox_migration_and_runtime.py",
+    "cls": null,
+    "name": "test_transactional_event_persistence_and_commit",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/events/test_outbox_migration_and_runtime.py::test_transactional_event_rollback",
+    "location": "tests\\events\\test_outbox_migration_and_runtime.py",
+    "cls": null,
+    "name": "test_transactional_event_rollback",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/events/test_outbox_migration_and_runtime.py::test_outbox_status_lifecycle_and_retries",
+    "location": "tests\\events\\test_outbox_migration_and_runtime.py",
+    "cls": null,
+    "name": "test_outbox_status_lifecycle_and_retries",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_security_context_default_deny",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_security_context_default_deny",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_security_context_scoping_and_reset",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_security_context_scoping_and_reset",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_security_context_resets_on_exception",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_security_context_resets_on_exception",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_concurrent_async_requests_cannot_leak_identity",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_concurrent_async_requests_cannot_leak_identity",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_fastapi_security_middleware_and_guards",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_fastapi_security_middleware_and_guards",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_rls_set_config_transaction_local_sql_generation",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_rls_set_config_transaction_local_sql_generation",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_rls_missing_principal_sets_empty_default_deny_gucs",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_rls_missing_principal_sets_empty_default_deny_gucs",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_connection_pool_checkin_sanitization_prevents_identity_leakage",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_connection_pool_checkin_sanitization_prevents_identity_leakage",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_audit_metadata_redaction_strips_credentials",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_audit_metadata_redaction_strips_credentials",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_database_audit_service_persists_to_sqlalchemy_models",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_database_audit_service_persists_to_sqlalchemy_models",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/security/test_security_and_rls.py::test_audit_sensitive_access_context_and_decorator",
+    "location": "tests\\security\\test_security_and_rls.py",
+    "cls": null,
+    "name": "test_audit_sensitive_access_context_and_decorator",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/storage/test_r2_storage.py::TestMockedR2Storage::test_protocol_conformance",
+    "location": "tests\\storage\\test_r2_storage.py",
+    "cls": "TestMockedR2Storage",
+    "name": "test_protocol_conformance",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/storage/test_r2_storage.py::TestMockedR2Storage::test_presigned_upload_and_checksum_binding_mock",
+    "location": "tests\\storage\\test_r2_storage.py",
+    "cls": "TestMockedR2Storage",
+    "name": "test_presigned_upload_and_checksum_binding_mock",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/storage/test_r2_storage.py::TestMockedR2Storage::test_presigned_upload_rejects_disallowed_mime_type",
+    "location": "tests\\storage\\test_r2_storage.py",
+    "cls": "TestMockedR2Storage",
+    "name": "test_presigned_upload_rejects_disallowed_mime_type",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/storage/test_r2_storage.py::TestMockedR2Storage::test_tiered_presigned_download_ttls",
+    "location": "tests\\storage\\test_r2_storage.py",
+    "cls": "TestMockedR2Storage",
+    "name": "test_tiered_presigned_download_ttls",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/storage/test_r2_storage.py::TestMockedR2Storage::test_metadata_separation_from_object_bytes",
+    "location": "tests\\storage\\test_r2_storage.py",
+    "cls": "TestMockedR2Storage",
+    "name": "test_metadata_separation_from_object_bytes",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/storage/test_r2_storage.py::TestMockedR2Storage::test_cloudflare_r2_adapter_with_mocked_boto3_client",
+    "location": "tests\\storage\\test_r2_storage.py",
+    "cls": "TestMockedR2Storage",
+    "name": "test_cloudflare_r2_adapter_with_mocked_boto3_client",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/storage/test_r2_storage.py::TestLiveCloudflareR2Storage::test_live_r2_presigned_upload_and_head",
+    "location": "tests\\storage\\test_r2_storage.py",
+    "cls": "TestLiveCloudflareR2Storage",
+    "name": "test_live_r2_presigned_upload_and_head",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/worker/test_worker_bootstrap.py::test_worker_bootstrap_settings",
+    "location": "tests\\worker\\test_worker_bootstrap.py",
+    "cls": null,
+    "name": "test_worker_bootstrap_settings",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/worker/test_worker_bootstrap.py::test_worker_lifecycle_hooks",
+    "location": "tests\\worker\\test_worker_bootstrap.py",
+    "cls": null,
+    "name": "test_worker_lifecycle_hooks",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/worker/test_worker_bootstrap.py::test_retry_policy_exponential_backoff",
+    "location": "tests\\worker\\test_worker_bootstrap.py",
+    "cls": null,
+    "name": "test_retry_policy_exponential_backoff",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/worker/test_worker_bootstrap.py::test_task_registration_and_retry_behavior",
+    "location": "tests\\worker\\test_worker_bootstrap.py",
+    "cls": null,
+    "name": "test_task_registration_and_retry_behavior",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/worker/test_worker_bootstrap.py::test_task_exhausts_retries_and_dead_letters",
+    "location": "tests\\worker\\test_worker_bootstrap.py",
+    "cls": null,
+    "name": "test_task_exhausts_retries_and_dead_letters",
+    "marks": []
+  },
+  {
+    "nodeid": "tests/worker/test_worker_bootstrap.py::test_duplicate_task_idempotency_and_lifecycle",
+    "location": "tests\\worker\\test_worker_bootstrap.py",
+    "cls": null,
+    "name": "test_duplicate_task_idempotency_and_lifecycle",
+    "marks": []
+  }
+]

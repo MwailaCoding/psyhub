@@ -1,0 +1,14 @@
+:root {
+  --ph-color-midnight-navy: #0B1F3B;
+  --ph-color-slate-blue: #2F4E73;
+  --ph-color-soft-gold: #D4A94F;
+  --ph-color-pearl: #F8F6EF;
+  --ph-color-cool-grey: #A7B7C7;
+  --ph-color-text-primary: #172335;
+  --ph-color-text-secondary: #5D6875;
+  --ph-color-surface-white: #FFFFFF;
+  --ph-color-surface-muted: #F1F3F5;
+  --ph-color-border: #E1E5EA;
+  --ph-font-display: 'Manrope', sans-serif;
+  --ph-font-body: 'Inter', sans-serif;
+}

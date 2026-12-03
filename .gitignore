@@ -1,0 +1,62 @@
+# Environment variables & secrets (CRITICAL: NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.cert
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Coverage
+.pytest_cache/
+.pytest_cache_audit/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Worktrees, Virtualenvs, Backups & Binary Reference Libraries (kept untouched outside git worktrees)
+.worktrees/
+database/venv/
+backups/
+uploads/
+brand_source/
+docs/references/
+frontend/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

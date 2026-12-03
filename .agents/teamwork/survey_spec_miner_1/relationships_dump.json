@@ -1,0 +1,105 @@
+{
+  "Programme": [
+    {
+      "name": "modules",
+      "target": "Module",
+      "direction": "ONETOMANY",
+      "uselist": true,
+      "back_populates": "programme"
+    }
+  ],
+  "Module": [
+    {
+      "name": "programme",
+      "target": "Programme",
+      "direction": "MANYTOONE",
+      "uselist": false,
+      "back_populates": "modules"
+    },
+    {
+      "name": "lessons",
+      "target": "Lesson",
+      "direction": "ONETOMANY",
+      "uselist": true,
+      "back_populates": "module"
+    }
+  ],
+  "Lesson": [
+    {
+      "name": "module",
+      "target": "Module",
+      "direction": "MANYTOONE",
+      "uselist": false,
+      "back_populates": "lessons"
+    }
+  ],
+  "Resource": [],
+  "ResourceAttachment": [],
+  "PriceHistory": [],
+  "PublicationHistory": [],
+  "Enrolment": [],
+  "ProgrammeProgress": [],
+  "ModuleProgress": [],
+  "LessonProgress": [],
+  "User": [
+    {
+      "name": "profile",
+      "target": "UserProfile",
+      "direction": "ONETOMANY",
+      "uselist": false,
+      "back_populates": "user"
+    },
+    {
+      "name": "roles",
+      "target": "UserRole",
+      "direction": "ONETOMANY",
+      "uselist": true,
+      "back_populates": "user"
+    }
+  ],
+  "UserProfile": [
+    {
+      "name": "user",
+      "target": "User",
+      "direction": "MANYTOONE",
+      "uselist": false,
+      "back_populates": "profile"
+    }
+  ],
+  "ProfessionalProfile": [
+    {
+      "name": "services",
+      "target": "ProfessionalService",
+      "direction": "ONETOMANY",
+      "uselist": true,
+      "back_populates": "profile"
+    }
+  ],
+  "ProfessionalAuthorization": [],
+  "Payment": [
+    {
+      "name": "allocations",
+      "target": "PaymentAllocation",
+      "direction": "ONETOMANY",
+      "uselist": true,
+      "back_populates": "payment"
+    }
+  ],
+  "PaymentAllocation": [
+    {
+      "name": "payment",
+      "target": "Payment",
+      "direction": "MANYTOONE",
+      "uselist": false,
+      "back_populates": "allocations"
+    },
+    {
+      "name": "obligation",
+      "target": "FinancialObligation",
+      "direction": "MANYTOONE",
+      "uselist": false,
+      "back_populates": "allocations"
+    }
+  ],
+  "Refund": []
+}

@@ -1,0 +1,3623 @@
+{
+  "payment_providers": {
+    "model_class": "PaymentProvider",
+    "module": "psychhub_db.models.payments",
+    "table_name": "payment_providers",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "code",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "name",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "provider_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "mobile_money",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "configuration_ref",
+        "sa_type": "VARCHAR(256)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": "Reference to external config (never raw credentials)."
+      },
+      {
+        "name": "is_active",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "True",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_payment_providers_ck_provider_type",
+        "sql": "provider_type IN ('mobile_money', 'card_gateway', 'bank_transfer', 'wallet')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_payment_providers_code",
+        "columns": [
+          "code"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": []
+  },
+  "payments": {
+    "model_class": "Payment",
+    "module": "psychhub_db.models.payments",
+    "table_name": "payments",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payment_reference",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "provider_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "payment_providers.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "payer_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "amount",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payment_purpose",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "programme_purchase",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "initiated",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "failure_reason",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_payments_ck_payment_purpose",
+        "sql": "payment_purpose IN ('programme_purchase', 'session_payment', 'subscription_payment', 'top_up')"
+      },
+      {
+        "name": "ck_payments_ck_payment_positive_amount",
+        "sql": "amount > 0"
+      },
+      {
+        "name": "ck_payments_ck_payment_status",
+        "sql": "status IN ('initiated', 'pending', 'completed', 'failed', 'cancelled', 'refunded')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_payments_payment_reference",
+        "columns": [
+          "payment_reference"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_payments_payer_status",
+        "columns": [
+          "payer_user_id",
+          "status"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_payments_created_at",
+        "columns": [
+          "created_at"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "attribute": "allocations",
+        "target": "PaymentAllocation",
+        "back_populates": "payment",
+        "uselist": true,
+        "direction": "ONETOMANY"
+      }
+    ]
+  },
+  "provider_events": {
+    "model_class": "ProviderEvent",
+    "module": "psychhub_db.models.payments",
+    "table_name": "provider_events",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "provider_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "payment_providers.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "event_id",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "idempotency_key",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "event_type",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payload",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "processing_status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "received",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "error_details",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "processed_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_provider_events_ck_provider_event_status",
+        "sql": "processing_status IN ('received', 'processing', 'processed', 'failed', 'duplicate')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_provider_events_idempotency_key",
+        "columns": [
+          "idempotency_key"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_provider_events_provider_type",
+        "columns": [
+          "provider_id",
+          "event_type"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": []
+  },
+  "financial_obligations": {
+    "model_class": "FinancialObligation",
+    "module": "psychhub_db.models.payments",
+    "table_name": "financial_obligations",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "debtor_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "obligation_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "target_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "programme",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "target_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "amount_due",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "amount_paid",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": "0.00",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "pending",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "due_date",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_financial_obligations_ck_obligation_paid_non_negative",
+        "sql": "amount_paid >= 0"
+      },
+      {
+        "name": "ck_financial_obligations_ck_obligation_positive_amount",
+        "sql": "amount_due > 0"
+      },
+      {
+        "name": "ck_financial_obligations_ck_obligation_status",
+        "sql": "status IN ('pending', 'partially_paid', 'paid', 'cancelled', 'waived')"
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_obligations_debtor_status",
+        "columns": [
+          "debtor_user_id",
+          "status"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "attribute": "allocations",
+        "target": "PaymentAllocation",
+        "back_populates": "obligation",
+        "uselist": true,
+        "direction": "ONETOMANY"
+      }
+    ]
+  },
+  "payment_allocations": {
+    "model_class": "PaymentAllocation",
+    "module": "psychhub_db.models.payments",
+    "table_name": "payment_allocations",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payment_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "payments.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "obligation_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "financial_obligations.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "allocated_amount",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "allocated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_payment_allocations_ck_alloc_positive_amount",
+        "sql": "allocated_amount > 0"
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_allocations_payment",
+        "columns": [
+          "payment_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_allocations_obligation",
+        "columns": [
+          "obligation_id"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "attribute": "payment",
+        "target": "Payment",
+        "back_populates": "allocations",
+        "uselist": false,
+        "direction": "MANYTOONE"
+      },
+      {
+        "attribute": "obligation",
+        "target": "FinancialObligation",
+        "back_populates": "allocations",
+        "uselist": false,
+        "direction": "MANYTOONE"
+      }
+    ]
+  },
+  "refunds": {
+    "model_class": "Refund",
+    "module": "psychhub_db.models.payments",
+    "table_name": "refunds",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "refund_reference",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payment_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "payments.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "payment_allocation_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "payment_allocations.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "amount",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "refund_type",
+        "sa_type": "VARCHAR(16)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "full",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "approved",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "reason",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "requested_by_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "approved_by_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "provider_refund_reference",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "processed_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_refunds_ck_refund_type",
+        "sql": "refund_type IN ('full', 'partial')"
+      },
+      {
+        "name": "ck_refunds_ck_refund_positive_amount",
+        "sql": "amount > 0"
+      },
+      {
+        "name": "ck_refunds_ck_refund_status",
+        "sql": "status IN ('approved', 'processing', 'completed', 'failed', 'rejected')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_refunds_refund_reference",
+        "columns": [
+          "refund_reference"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": []
+  },
+  "subscription_plans": {
+    "model_class": "SubscriptionPlan",
+    "module": "psychhub_db.models.payments",
+    "table_name": "subscription_plans",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "plan_code",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "name",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "description",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "billing_interval",
+        "sa_type": "VARCHAR(16)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "monthly",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "price",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "features",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": "JSON-serialized feature list for display purposes."
+      },
+      {
+        "name": "is_active",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "True",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_subscription_plans_ck_plan_non_negative_price",
+        "sql": "price >= 0"
+      },
+      {
+        "name": "ck_subscription_plans_ck_plan_billing_interval",
+        "sql": "billing_interval IN ('monthly', 'quarterly', 'annual')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_subscription_plans_plan_code",
+        "columns": [
+          "plan_code"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": []
+  },
+  "professional_subscriptions": {
+    "model_class": "ProfessionalSubscription",
+    "module": "psychhub_db.models.payments",
+    "table_name": "professional_subscriptions",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "professional_profile_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_profiles.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "plan_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "subscription_plans.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "active",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "current_period_start",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "current_period_end",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "cancel_at_period_end",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "False",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "cancelled_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_professional_subscriptions_ck_subscription_period_order",
+        "sql": "current_period_end > current_period_start"
+      },
+      {
+        "name": "ck_professional_subscriptions_ck_subscription_status",
+        "sql": "status IN ('active', 'past_due', 'cancelled', 'expired')"
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_prof_subscriptions_profile_status",
+        "columns": [
+          "professional_profile_id",
+          "status"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": []
+  },
+  "commission_rules": {
+    "model_class": "CommissionRule",
+    "module": "psychhub_db.models.payments",
+    "table_name": "commission_rules",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "rule_name",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "target_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "session",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "percentage_rate",
+        "sa_type": "NUMERIC(5, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": "10.00",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "fixed_fee",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": "0.00",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "effective_from",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "effective_to",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "is_active",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "True",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_commission_rules_ck_comm_target_type",
+        "sql": "target_type IN ('session', 'programme')"
+      },
+      {
+        "name": "ck_commission_rules_ck_comm_rate_range",
+        "sql": "percentage_rate >= 0 AND percentage_rate <= 100"
+      },
+      {
+        "name": "ck_commission_rules_ck_comm_fixed_fee_non_negative",
+        "sql": "fixed_fee >= 0"
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [],
+    "relationships": []
+  },
+  "professional_earnings": {
+    "model_class": "ProfessionalEarning",
+    "module": "psychhub_db.models.payments",
+    "table_name": "professional_earnings",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "professional_profile_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_profiles.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "source_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "source_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "allocation_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "payment_allocations.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "commission_rule_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "commission_rules.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "gross_amount",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "platform_commission",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "processing_fee",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "net_earning",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "accrued",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_professional_earnings_ck_earning_net_calculation",
+        "sql": "net_earning = gross_amount - platform_commission - processing_fee"
+      },
+      {
+        "name": "ck_professional_earnings_ck_earning_positive_gross",
+        "sql": "gross_amount > 0"
+      },
+      {
+        "name": "ck_professional_earnings_ck_earning_status",
+        "sql": "status IN ('accrued', 'available', 'paid_out', 'reversed')"
+      },
+      {
+        "name": "ck_professional_earnings_ck_earning_commission_non_negative",
+        "sql": "platform_commission >= 0"
+      },
+      {
+        "name": "ck_professional_earnings_ck_earning_fee_non_negative",
+        "sql": "processing_fee >= 0"
+      },
+      {
+        "name": "ck_professional_earnings_ck_earning_source_type",
+        "sql": "source_type IN ('session', 'programme')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_professional_earnings_allocation_id",
+        "columns": [
+          "allocation_id"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_earnings_profile_status",
+        "columns": [
+          "professional_profile_id",
+          "status"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": []
+  },
+  "ledger_accounts": {
+    "model_class": "LedgerAccount",
+    "module": "psychhub_db.models.finance",
+    "table_name": "ledger_accounts",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "account_code",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "account_name",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "account_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "normal_balance",
+        "sa_type": "VARCHAR(16)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "debit",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "parent_account_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "ledger_accounts.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "is_active",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "True",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_ledger_accounts_ck_ledger_normal_balance",
+        "sql": "normal_balance IN ('debit', 'credit')"
+      },
+      {
+        "name": "ck_ledger_accounts_ck_ledger_account_type",
+        "sql": "account_type IN ('asset', 'liability', 'equity', 'revenue', 'expense')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_ledger_accounts_account_code",
+        "columns": [
+          "account_code"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": []
+  },
+  "ledger_transactions": {
+    "model_class": "LedgerTransaction",
+    "module": "psychhub_db.models.finance",
+    "table_name": "ledger_transactions",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "transaction_reference",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "transaction_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "description",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "source_document_type",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "source_document_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "is_posted",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "False",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "posted_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "voided_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "voided_by_transaction_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "ledger_transactions.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_ledger_transactions_ck_ledger_txn_type",
+        "sql": "transaction_type IN ('payment_received', 'commission_earned', 'professional_payout', 'refund_issued', 'adjustment', 'reversal')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_ledger_transactions_transaction_reference",
+        "columns": [
+          "transaction_reference"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_ledger_txn_posted",
+        "columns": [
+          "is_posted"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_ledger_txn_source",
+        "columns": [
+          "source_document_type",
+          "source_document_id"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "attribute": "entries",
+        "target": "LedgerEntry",
+        "back_populates": "transaction",
+        "uselist": true,
+        "direction": "ONETOMANY"
+      }
+    ]
+  },
+  "ledger_entries": {
+    "model_class": "LedgerEntry",
+    "module": "psychhub_db.models.finance",
+    "table_name": "ledger_entries",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "transaction_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "ledger_transactions.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "account_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "ledger_accounts.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "entry_type",
+        "sa_type": "VARCHAR(16)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "amount",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "description",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "sequence_order",
+        "sa_type": "INTEGER",
+        "py_type": "int",
+        "primary_key": false,
+        "nullable": false,
+        "default": "1",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_ledger_entries_ck_entry_type",
+        "sql": "entry_type IN ('debit', 'credit')"
+      },
+      {
+        "name": "ck_ledger_entries_ck_entry_positive_amount",
+        "sql": "amount > 0"
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_ledger_entry_transaction",
+        "columns": [
+          "transaction_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_ledger_entry_account",
+        "columns": [
+          "account_id"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "attribute": "transaction",
+        "target": "LedgerTransaction",
+        "back_populates": "entries",
+        "uselist": false,
+        "direction": "MANYTOONE"
+      },
+      {
+        "attribute": "account",
+        "target": "LedgerAccount",
+        "back_populates": null,
+        "uselist": false,
+        "direction": "MANYTOONE"
+      }
+    ]
+  },
+  "payouts": {
+    "model_class": "Payout",
+    "module": "psychhub_db.models.finance",
+    "table_name": "payouts",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payout_reference",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "professional_profile_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_profiles.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "total_amount",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payout_provider",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "mpesa_b2c",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "provider_payout_reference",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "scheduled",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "failure_reason",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "initiated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "completed_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_payouts_ck_payout_minimum_amount",
+        "sql": "total_amount >= 1000.00"
+      },
+      {
+        "name": "ck_payouts_ck_payout_status",
+        "sql": "status IN ('scheduled', 'processing', 'completed', 'failed', 'cancelled')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_payouts_payout_reference",
+        "columns": [
+          "payout_reference"
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_payouts_profile_status",
+        "columns": [
+          "professional_profile_id",
+          "status"
+        ],
+        "unique": false
+      }
+    ],
+    "relationships": [
+      {
+        "attribute": "items",
+        "target": "PayoutItem",
+        "back_populates": "payout",
+        "uselist": true,
+        "direction": "ONETOMANY"
+      }
+    ]
+  },
+  "payout_items": {
+    "model_class": "PayoutItem",
+    "module": "psychhub_db.models.finance",
+    "table_name": "payout_items",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payout_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "payouts.id",
+            "ondelete": "CASCADE",
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "earning_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_earnings.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "amount",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_payout_items_ck_payout_item_positive_amount",
+        "sql": "amount > 0"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_payout_items_earning_id",
+        "columns": [
+          "earning_id"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": [
+      {
+        "attribute": "payout",
+        "target": "Payout",
+        "back_populates": "items",
+        "uselist": false,
+        "direction": "MANYTOONE"
+      }
+    ]
+  },
+  "reconciliation_records": {
+    "model_class": "ReconciliationRecord",
+    "module": "psychhub_db.models.finance",
+    "table_name": "reconciliation_records",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "reconciliation_reference",
+        "sa_type": "VARCHAR(64)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "reconciliation_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "period_start",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "period_end",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "expected_total",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "actual_total",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "discrepancy",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "pending_review",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "notes",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "performed_by_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_reconciliation_records_ck_recon_period_order",
+        "sql": "period_end > period_start"
+      },
+      {
+        "name": "ck_reconciliation_records_ck_recon_status",
+        "sql": "status IN ('pending_review', 'balanced', 'discrepancy_found', 'resolved')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_reconciliation_records_reconciliation_reference",
+        "columns": [
+          "reconciliation_reference"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": []
+  },
+  "users": {
+    "model_class": "User",
+    "module": "psychhub_db.models.identity",
+    "table_name": "users",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "email",
+        "sa_type": "VARCHAR(255)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "password_hash",
+        "sa_type": "VARCHAR(255)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "account_status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "pending_verification",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "email_verified",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "False",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "phone_number",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "phone_verified",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "False",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "failed_login_attempts",
+        "sa_type": "INTEGER",
+        "py_type": "int",
+        "primary_key": false,
+        "nullable": false,
+        "default": "0",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "locked_until",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_users_ck_user_status",
+        "sql": "account_status IN ('pending_verification', 'active', 'suspended', 'deactivated')"
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [
+      {
+        "name": "ix_users_lower_email",
+        "columns": [
+          "email"
+        ],
+        "unique": true
+      },
+      {
+        "name": "ix_users_email",
+        "columns": [
+          "email"
+        ],
+        "unique": true
+      }
+    ],
+    "relationships": [
+      {
+        "attribute": "profile",
+        "target": "UserProfile",
+        "back_populates": "user",
+        "uselist": false,
+        "direction": "ONETOMANY"
+      },
+      {
+        "attribute": "roles",
+        "target": "UserRole",
+        "back_populates": "user",
+        "uselist": true,
+        "direction": "ONETOMANY"
+      }
+    ]
+  },
+  "professional_profiles": {
+    "model_class": "ProfessionalProfile",
+    "module": "psychhub_db.models.professionals",
+    "table_name": "professional_profiles",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": "CASCADE",
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "professional_title",
+        "sa_type": "VARCHAR(128)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "headline",
+        "sa_type": "VARCHAR(255)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "bio",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "consultation_duration_minutes",
+        "sa_type": "INTEGER",
+        "py_type": "int",
+        "primary_key": false,
+        "nullable": false,
+        "default": "60",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "default_hourly_rate",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "is_published",
+        "sa_type": "BOOLEAN",
+        "py_type": "bool",
+        "primary_key": false,
+        "nullable": false,
+        "default": "False",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [],
+    "unique_constraints": [
+      {
+        "name": "uq_professional_profiles_user_id",
+        "columns": [
+          "user_id"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": [
+      {
+        "attribute": "services",
+        "target": "ProfessionalService",
+        "back_populates": "profile",
+        "uselist": true,
+        "direction": "ONETOMANY"
+      }
+    ]
+  },
+  "programmes": {
+    "model_class": "Programme",
+    "module": "psychhub_db.models.marketplace",
+    "table_name": "programmes",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "creator_profile_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_profiles.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "slug",
+        "sa_type": "VARCHAR(255)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "title",
+        "sa_type": "VARCHAR(255)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "summary",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "description",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "pricing_type",
+        "sa_type": "VARCHAR(16)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "paid",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "price",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": "0.00",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "difficulty_level",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "all_levels",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "publication_status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "draft",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "published_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_programmes_ck_programme_price_positive",
+        "sql": "price >= 0"
+      },
+      {
+        "name": "ck_programmes_ck_programme_pricing_type",
+        "sql": "pricing_type IN ('free', 'paid')"
+      },
+      {
+        "name": "ck_programmes_ck_programme_pub_status",
+        "sql": "publication_status IN ('draft', 'published', 'archived', 'suspended')"
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_programmes_slug",
+        "columns": [
+          "slug"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": [
+      {
+        "attribute": "modules",
+        "target": "Module",
+        "back_populates": "programme",
+        "uselist": true,
+        "direction": "ONETOMANY"
+      }
+    ]
+  },
+  "enrolments": {
+    "model_class": "Enrolment",
+    "module": "psychhub_db.models.marketplace",
+    "table_name": "enrolments",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": "CASCADE",
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "programme_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "programmes.id",
+            "ondelete": "CASCADE",
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "enrolment_type",
+        "sa_type": "VARCHAR(16)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "paid",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "payment_allocation_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "active",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "enrolled_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "completed_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [],
+    "unique_constraints": [],
+    "indexes": [],
+    "relationships": []
+  },
+  "bookings": {
+    "model_class": "Booking",
+    "module": "psychhub_db.models.bookings",
+    "table_name": "bookings",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "booking_reference",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "client_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "professional_profile_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_profiles.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "service_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_services.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "slot_reservation_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "slot_reservations.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "start_time",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "end_time",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "price_snapshot",
+        "sa_type": "NUMERIC(12, 2)",
+        "py_type": "Decimal",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "currency_snapshot",
+        "sa_type": "VARCHAR(3)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "KES",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "booking_type",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "direct_booking",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "confirmed",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "cancellation_reason",
+        "sa_type": "TEXT",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [],
+    "unique_constraints": [
+      {
+        "name": "uq_bookings_booking_reference",
+        "columns": [
+          "booking_reference"
+        ]
+      },
+      {
+        "name": "uq_bookings_slot_reservation_id",
+        "columns": [
+          "slot_reservation_id"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": []
+  },
+  "sessions": {
+    "model_class": "SessionModel",
+    "module": "psychhub_db.models.bookings",
+    "table_name": "sessions",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "booking_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "bookings.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "professional_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "client_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "session_status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "scheduled",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "actual_start",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "actual_end",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": true,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "updated_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [],
+    "unique_constraints": [
+      {
+        "name": "uq_sessions_booking_id",
+        "columns": [
+          "booking_id"
+        ]
+      }
+    ],
+    "indexes": [],
+    "relationships": []
+  },
+  "slot_reservations": {
+    "model_class": "SlotReservation",
+    "module": "psychhub_db.models.bookings",
+    "table_name": "slot_reservations",
+    "columns": [
+      {
+        "name": "id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": true,
+        "nullable": false,
+        "default": "uuid4",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "professional_profile_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_profiles.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "client_user_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "users.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "service_id",
+        "sa_type": "UUID",
+        "py_type": "UUID",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [
+          {
+            "target": "professional_services.id",
+            "ondelete": null,
+            "onupdate": null
+          }
+        ],
+        "doc": null
+      },
+      {
+        "name": "start_time",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "end_time",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "status",
+        "sa_type": "VARCHAR(32)",
+        "py_type": "str",
+        "primary_key": false,
+        "nullable": false,
+        "default": "reserved",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "expires_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": null,
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      },
+      {
+        "name": "created_at",
+        "sa_type": "DATETIME",
+        "py_type": "datetime",
+        "primary_key": false,
+        "nullable": false,
+        "default": "<lambda>",
+        "server_default": null,
+        "foreign_keys": [],
+        "doc": null
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_slot_reservations_ck_slot_res_duration",
+        "sql": "end_time > start_time"
+      },
+      {
+        "name": "ck_slot_reservations_ck_slot_res_status",
+        "sql": "status IN ('reserved', 'confirmed', 'released', 'expired')"
+      }
+    ],
+    "unique_constraints": [],
+    "indexes": [],
+    "relationships": []
+  }
+}

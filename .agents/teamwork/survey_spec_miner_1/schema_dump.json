@@ -1,0 +1,1714 @@
+{
+  "programmes": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E2CEA0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "creator_profile_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "professional_profiles.id"
+        ]
+      },
+      {
+        "name": "slug",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "summary",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "pricing_type",
+        "type": "VARCHAR(16)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "paid",
+        "foreign_keys": []
+      },
+      {
+        "name": "price",
+        "type": "NUMERIC(12, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0.00",
+        "foreign_keys": []
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "KES",
+        "foreign_keys": []
+      },
+      {
+        "name": "difficulty_level",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "all_levels",
+        "foreign_keys": []
+      },
+      {
+        "name": "publication_status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "draft",
+        "foreign_keys": []
+      },
+      {
+        "name": "published_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Programme.<lambda> at 0x0000023124E2D1C0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Programme.<lambda> at 0x0000023124E2D300>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_programmes_slug",
+        "columns": [
+          "slug"
+        ]
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_programmes_ck_programme_pub_status",
+        "sql": "publication_status IN ('draft', 'published', 'archived', 'suspended')"
+      },
+      {
+        "name": "ck_programmes_ck_programme_price_positive",
+        "sql": "price >= 0"
+      },
+      {
+        "name": "ck_programmes_ck_programme_pricing_type",
+        "sql": "pricing_type IN ('free', 'paid')"
+      }
+    ],
+    "indexes": []
+  },
+  "modules": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E2E340>",
+        "foreign_keys": []
+      },
+      {
+        "name": "programme_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "programmes.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "display_order",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "is_published",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "True",
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Module.<lambda> at 0x0000023124E2E700>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Module.<lambda> at 0x0000023124E2E840>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_module_programme_order",
+        "columns": [
+          "programme_id",
+          "display_order"
+        ]
+      }
+    ],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "lessons": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E2F880>",
+        "foreign_keys": []
+      },
+      {
+        "name": "module_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "modules.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "slug",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "content_type",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "video",
+        "foreign_keys": []
+      },
+      {
+        "name": "body_content",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "media_storage_ref",
+        "type": "VARCHAR(512)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "duration_seconds",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "display_order",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "is_preview",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "False",
+        "foreign_keys": []
+      },
+      {
+        "name": "is_published",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "True",
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Lesson.<lambda> at 0x0000023124E2FD80>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Lesson.<lambda> at 0x0000023124E2FEC0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_lesson_module_order",
+        "columns": [
+          "module_id",
+          "display_order"
+        ]
+      }
+    ],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "resources": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E591C0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "resource_type",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "pdf",
+        "foreign_keys": []
+      },
+      {
+        "name": "storage_ref",
+        "type": "VARCHAR(512)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "file_size_bytes",
+        "type": "INTEGER",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "mime_type",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Resource.<lambda> at 0x0000023124E59300>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "resource_attachments": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E5A020>",
+        "foreign_keys": []
+      },
+      {
+        "name": "resource_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "resources.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "programme_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "programmes.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "attachable_type",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "attachable_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "display_order",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function ResourceAttachment.<lambda> at 0x0000023124E5A3E0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "price_history": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E5B100>",
+        "foreign_keys": []
+      },
+      {
+        "name": "programme_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "programmes.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "price",
+        "type": "NUMERIC(12, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "effective_from",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function PriceHistory.<lambda> at 0x0000023124E5B380>",
+        "foreign_keys": []
+      },
+      {
+        "name": "effective_to",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "changed_by_user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id"
+        ]
+      }
+    ],
+    "unique_constraints": [],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "publication_history": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E90220>",
+        "foreign_keys": []
+      },
+      {
+        "name": "programme_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "programmes.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "old_status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "new_status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "changed_by_user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "changed_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function PublicationHistory.<lambda> at 0x0000023124E905E0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "enrolments": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E91300>",
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "programme_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "programmes.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "enrolment_type",
+        "type": "VARCHAR(16)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "paid",
+        "foreign_keys": []
+      },
+      {
+        "name": "payment_allocation_id",
+        "type": "UUID",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "active",
+        "foreign_keys": []
+      },
+      {
+        "name": "enrolled_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Enrolment.<lambda> at 0x0000023124E916C0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "completed_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "programme_progress": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E925C0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "enrolment_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "enrolments.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "completed_lessons_count",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "total_lessons_count",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "progress_percentage",
+        "type": "NUMERIC(5, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0.00",
+        "foreign_keys": []
+      },
+      {
+        "name": "is_completed",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "False",
+        "foreign_keys": []
+      },
+      {
+        "name": "last_accessed_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function ProgrammeProgress.<lambda> at 0x0000023124E92980>",
+        "foreign_keys": []
+      },
+      {
+        "name": "completed_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_programme_progress_enrolment_id",
+        "columns": [
+          "enrolment_id"
+        ]
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_programme_progress_ck_prog_progress_pct",
+        "sql": "progress_percentage >= 0.00 AND progress_percentage <= 100.00"
+      }
+    ],
+    "indexes": []
+  },
+  "module_progress": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E93740>",
+        "foreign_keys": []
+      },
+      {
+        "name": "enrolment_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "enrolments.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "module_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "modules.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "completed_lessons_count",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "total_lessons_count",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "is_completed",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "False",
+        "foreign_keys": []
+      },
+      {
+        "name": "completed_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_module_progress_enrolment",
+        "columns": [
+          "enrolment_id",
+          "module_id"
+        ]
+      }
+    ],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "lesson_progress": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124EC0900>",
+        "foreign_keys": []
+      },
+      {
+        "name": "enrolment_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "enrolments.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "lesson_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "lessons.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "not_started",
+        "foreign_keys": []
+      },
+      {
+        "name": "progress_seconds",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "completed_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "last_accessed_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function LessonProgress.<lambda> at 0x0000023124EC0CC0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_lesson_progress_enrolment",
+        "columns": [
+          "enrolment_id",
+          "lesson_id"
+        ]
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_lesson_progress_ck_lesson_progress_status",
+        "sql": "status IN ('not_started', 'in_progress', 'completed')"
+      }
+    ],
+    "indexes": []
+  },
+  "users": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124CE74C0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "password_hash",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "account_status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "pending_verification",
+        "foreign_keys": []
+      },
+      {
+        "name": "email_verified",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "False",
+        "foreign_keys": []
+      },
+      {
+        "name": "phone_number",
+        "type": "VARCHAR(32)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "phone_verified",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "False",
+        "foreign_keys": []
+      },
+      {
+        "name": "failed_login_attempts",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "0",
+        "foreign_keys": []
+      },
+      {
+        "name": "locked_until",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function User.<lambda> at 0x0000023124CE7880>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function User.<lambda> at 0x0000023124CE79C0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [],
+    "check_constraints": [
+      {
+        "name": "ck_users_ck_user_status",
+        "sql": "account_status IN ('pending_verification', 'active', 'suspended', 'deactivated')"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_users_email",
+        "columns": [
+          "email"
+        ],
+        "unique": true
+      },
+      {
+        "name": "ix_users_lower_email",
+        "columns": [
+          "email"
+        ],
+        "unique": true
+      }
+    ]
+  },
+  "user_profiles": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124D45F80>",
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "first_name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "last_name",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "display_name",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "date_of_birth",
+        "type": "DATE",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "age_bracket",
+        "type": "VARCHAR(16)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "timezone",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "Africa/Nairobi",
+        "foreign_keys": []
+      },
+      {
+        "name": "locale",
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "en",
+        "foreign_keys": []
+      },
+      {
+        "name": "bio",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function UserProfile.<lambda> at 0x0000023124D46340>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function UserProfile.<lambda> at 0x0000023124D46480>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_user_profiles_user_id",
+        "columns": [
+          "user_id"
+        ]
+      }
+    ],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "professional_profiles": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124D9B420>",
+        "foreign_keys": []
+      },
+      {
+        "name": "user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "professional_title",
+        "type": "VARCHAR(128)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "headline",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "bio",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "consultation_duration_minutes",
+        "type": "INTEGER",
+        "nullable": false,
+        "primary_key": false,
+        "default": "60",
+        "foreign_keys": []
+      },
+      {
+        "name": "default_hourly_rate",
+        "type": "NUMERIC(12, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "KES",
+        "foreign_keys": []
+      },
+      {
+        "name": "is_published",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "primary_key": false,
+        "default": "False",
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function ProfessionalProfile.<lambda> at 0x0000023124D9B880>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function ProfessionalProfile.<lambda> at 0x0000023124D9B9C0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_professional_profiles_user_id",
+        "columns": [
+          "user_id"
+        ]
+      }
+    ],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "professional_authorizations": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124E02200>",
+        "foreign_keys": []
+      },
+      {
+        "name": "professional_profile_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "professional_profiles.id ON DELETE CASCADE"
+        ]
+      },
+      {
+        "name": "authorization_status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "pending",
+        "foreign_keys": []
+      },
+      {
+        "name": "authorized_by_user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "authorized_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function ProfessionalAuthorization.<lambda> at 0x0000023124E025C0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "expires_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "restrictions",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function ProfessionalAuthorization.<lambda> at 0x0000023124E02700>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function ProfessionalAuthorization.<lambda> at 0x0000023124E02840>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_professional_authorizations_professional_profile_id",
+        "columns": [
+          "professional_profile_id"
+        ]
+      }
+    ],
+    "check_constraints": [],
+    "indexes": []
+  },
+  "payments": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124FAC7C0>",
+        "foreign_keys": []
+      },
+      {
+        "name": "payment_reference",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "provider_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "payment_providers.id"
+        ]
+      },
+      {
+        "name": "payer_user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "amount",
+        "type": "NUMERIC(12, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "KES",
+        "foreign_keys": []
+      },
+      {
+        "name": "payment_purpose",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "programme_purchase",
+        "foreign_keys": []
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "initiated",
+        "foreign_keys": []
+      },
+      {
+        "name": "failure_reason",
+        "type": "TEXT",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Payment.<lambda> at 0x0000023124FACB80>",
+        "foreign_keys": []
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Payment.<lambda> at 0x0000023124FACCC0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_payments_payment_reference",
+        "columns": [
+          "payment_reference"
+        ]
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_payments_ck_payment_positive_amount",
+        "sql": "amount > 0"
+      },
+      {
+        "name": "ck_payments_ck_payment_purpose",
+        "sql": "payment_purpose IN ('programme_purchase', 'session_payment', 'subscription_payment', 'top_up')"
+      },
+      {
+        "name": "ck_payments_ck_payment_status",
+        "sql": "status IN ('initiated', 'pending', 'completed', 'failed', 'cancelled', 'refunded')"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_payments_payer_status",
+        "columns": [
+          "payer_user_id",
+          "status"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_payments_created_at",
+        "columns": [
+          "created_at"
+        ],
+        "unique": false
+      }
+    ]
+  },
+  "payment_allocations": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124FD4720>",
+        "foreign_keys": []
+      },
+      {
+        "name": "payment_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "payments.id"
+        ]
+      },
+      {
+        "name": "obligation_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "financial_obligations.id"
+        ]
+      },
+      {
+        "name": "allocated_amount",
+        "type": "NUMERIC(12, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "KES",
+        "foreign_keys": []
+      },
+      {
+        "name": "allocated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function PaymentAllocation.<lambda> at 0x0000023124FD4AE0>",
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [],
+    "check_constraints": [
+      {
+        "name": "ck_payment_allocations_ck_alloc_positive_amount",
+        "sql": "allocated_amount > 0"
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_allocations_payment",
+        "columns": [
+          "payment_id"
+        ],
+        "unique": false
+      },
+      {
+        "name": "ix_allocations_obligation",
+        "columns": [
+          "obligation_id"
+        ],
+        "unique": false
+      }
+    ]
+  },
+  "refunds": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": true,
+        "default": "<function uuid4 at 0x0000023124FD5B20>",
+        "foreign_keys": []
+      },
+      {
+        "name": "refund_reference",
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "payment_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "payments.id"
+        ]
+      },
+      {
+        "name": "payment_allocation_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "payment_allocations.id"
+        ]
+      },
+      {
+        "name": "amount",
+        "type": "NUMERIC(12, 2)",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "currency",
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "KES",
+        "foreign_keys": []
+      },
+      {
+        "name": "refund_type",
+        "type": "VARCHAR(16)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "full",
+        "foreign_keys": []
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(32)",
+        "nullable": false,
+        "primary_key": false,
+        "default": "approved",
+        "foreign_keys": []
+      },
+      {
+        "name": "reason",
+        "type": "TEXT",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "requested_by_user_id",
+        "type": "UUID",
+        "nullable": false,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "approved_by_user_id",
+        "type": "UUID",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": [
+          "users.id"
+        ]
+      },
+      {
+        "name": "provider_refund_reference",
+        "type": "VARCHAR(128)",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "primary_key": false,
+        "default": "<function Refund.<lambda> at 0x0000023124FD6160>",
+        "foreign_keys": []
+      },
+      {
+        "name": "processed_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "primary_key": false,
+        "default": null,
+        "foreign_keys": []
+      }
+    ],
+    "unique_constraints": [
+      {
+        "name": "uq_refunds_refund_reference",
+        "columns": [
+          "refund_reference"
+        ]
+      }
+    ],
+    "check_constraints": [
+      {
+        "name": "ck_refunds_ck_refund_positive_amount",
+        "sql": "amount > 0"
+      },
+      {
+        "name": "ck_refunds_ck_refund_status",
+        "sql": "status IN ('approved', 'processing', 'completed', 'failed', 'rejected')"
+      },
+      {
+        "name": "ck_refunds_ck_refund_type",
+        "sql": "refund_type IN ('full', 'partial')"
+      }
+    ],
+    "indexes": []
+  }
+}

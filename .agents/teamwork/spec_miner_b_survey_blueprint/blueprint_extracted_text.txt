@@ -1,0 +1,808 @@
+=== PAGE 1 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 1
+ PSYCHHUB
+ BATCH 1
+ Master Execution &
+Agent Dispatch Blueprint
+ Identity  Professional Management  Marketplace  Finance  Learning
+Document control
+Value
+Document ID
+B1-EXEC-001 (proposed identifier; subject to project register confirmation)
+Version
+1.0
+Status
+Execution planning baseline — approval required
+Product owner
+PsychHub / Dr. Kendi Ashitiva
+Technology partner
+PrimeTech Kenya / PrimeTech Nexus
+Programme authority
+Agent 00
+Coverage
+Batch 1: Groups B, C and E; Group G independent verification
+Source baseline
+Phase 2, Phase 3, Phase 4, W2-PLAN-001/002/003/004 and Wave 1 Agent 00 report
+This document converts the existing approved/planned requirements and Wave 1 specialist specifications into a controlled Batch
+1 execution structure. It does not authorize unresolved clinical, legal, safeguarding or commercial policies.
+
+
+=== PAGE 2 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 2
+Document purpose and interpretation
+Batch 1 is the coordinated implementation package covering identity and professional management, marketplace and learning,
+and payments and finance. It preserves the revised wave sequence and existing group ownership. The batch is coordinated as
+one programme unit, while its internal components retain explicit dependency and activation gates.
+Important distinction: a specification reported as complete is not proof that its implementation exists. The Wave 1 report
+records specification and readiness evidence, not a completed Batch 1 backend.
+Classification used throughout this document:
+Classification
+Meaning
+Established direction
+A product or architecture direction already recorded in the project baseline.
+Reported specification
+A design or deliverable claimed in a supplied Agent 00 report; repository presence still requires
+verification.
+Technical proposal
+A detailed implementation design that requires review against approved scope and database reality.
+Open decision / approval
+Must not be converted into active product policy without the named authority's decision.
+Execution requirement
+A testable engineering requirement for the batch.
+1. Batch 1 mandate and boundaries
+Objective: deliver the core identity, professional, marketplace, payment, financial and learning capabilities with secure module
+boundaries and verified cross-domain workflows.
+Group
+Existing ownership
+Batch 1 workstreams
+Primary responsibility
+B — B00–B07
+Identity and professional
+management
+BE-WS02, BE-WS03,
+BE-WS04
+Identity, authentication, authorization, professional
+onboarding, verification, profiles and services.
+C — C00–C07
+Marketplace and learning
+BE-WS05, BE-WS06
+Programme authoring, content, publishing, enrolment,
+entitlement and progress.
+E — E00–E07
+Payments and finance
+BE-WS10, BE-WS11
+Payment obligations, M-Pesa, subscriptions,
+commission, ledger, earnings and payouts.
+G — G00–G07
+Independent QA and
+integration
+Progressive verification;
+Batch 1 gate
+Independent test design, integrated verification,
+evidence and gate recommendation.
+Agent 00
+Central architecture and
+execution authority
+All batch work
+Contracts, task dispatch, ownership, dependency
+resolution, integration and gate control.
+Group A remains the foundation owner from the preceding wave. Batch 1 consumes the accepted shared foundation contracts;
+it must not recreate the database package, storage abstraction, queue or core contracts.
+2. Governing product and architecture invariants
+  One central human identity supports multiple roles and learner/client activity. A person may apply for professional status using the
+ same account.
+ Professional permissions activate only after authorized verification and approval. Account status, application status, professional
+ authorization and public profile visibility remain distinct.
+ Revoking, suspending or expiring professional authorization must not deactivate the user's ordinary account or remove their
+ legitimate learner/client access.
+ Profile viewing, referral attribution and programme purchase do not create a therapist-client relationship.
+  Programme purchase and learning entitlement are separate from therapist-client engagement.
+  Paid programme access is granted only after server-side verification of successful payment. Browser redirects, screenshots and
+ user-supplied references are not payment proof.
+
+
+=== PAGE 3 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 3
+ The backend is authoritative for business state. Critical operations must be idempotent, failures persisted and recoverable, and
+ sensitive access audited.
+ Use a modular monolith with documented module interfaces; do not introduce microservices or independent domain databases for
+ this batch.
+ The Phase 5 database package remains authoritative. No duplicate ORM models, secondary Alembic histories or uncoordinated
+ schema changes.
+ No detailed psychotherapy notes/EHR, automated diagnosis, emergency response, quizzes, certificates, AI tutoring, live group
+ classes or other out-of-scope capabilities are introduced through implementation convenience.
+Age and safeguarding boundary: the planning baseline covers ages 13–17 and adults 18+, but adolescent consent/eligibility
+requires APP-03 approval. Under-13 eligibility is not to be enabled. No guardian account, dashboard, linking or
+guardian-management module is in scope.
+3. Batch 1 execution topology
+ Track
+Agents
+Scope
+Start condition
+A — Identity & access
+B01, B02; B00
+oversight
+Registration, authentication, sessions, roles,
+permissions and RLS context.
+Accepted foundation
+contracts and database
+access interface.
+B — Professional
+lifecycle
+B03–B06; B00
+oversight
+Applications, credentials, verification, authorization,
+profiles, discovery and services.
+Identity contracts stable;
+document storage contract
+accepted.
+C — Marketplace
+authoring
+C01–C04; C00
+oversight
+Programmes, curriculum, resources, publishing,
+revisions and moderation hooks.
+Identity/ownership contract
+and storage interface stable.
+D — Finance engine
+E01–E06; E00
+oversight
+Obligations, Daraja, subscriptions, configurable
+rules, ledger, earnings and payout foundations.
+Financial schema, provider
+configuration and shared
+event contracts reviewed.
+E — Learning fulfilment
+C05–C06; C00
+oversight
+Free/paid enrolment, entitlement, lesson completion
+and progress.
+Programme contract plus
+payment/allocation event
+contract accepted.
+F — Independent
+assurance
+B07, C07, E07 and
+G00–G07
+Domain QA, contract testing, PostgreSQL
+acceptance, integrated workflows.
+Can begin test design early;
+acceptance runs on
+integrated candidate.
+The work can proceed concurrently in isolated worktrees. Concurrency does not waive dependency gates. Group C's authoring
+track can proceed while Group E develops payment rails; paid fulfilment must wait for the agreed financial event contract.
+4. Group B — identity and professional management
+B01 — Registration, authentication and sessions
+  Implement email/password registration and login, mandatory email verification, password recovery and secure password hashing.
+  Implement server-managed browser sessions and revocation; preserve any separately approved bearer/API-token workflows.
+  Wave 1 report describes Argon2id, 24-hour sliding / 7-day absolute session expiry, five failed attempts leading to a 15-minute
+ lockout, and token revocation. Treat these values as reported design parameters requiring validation against the full Group B
+specification and security approval before production activation.
+ Persist security-relevant events without logging passwords, tokens, session secrets or unnecessary sensitive data.
+ 
+B02 — Roles, permissions and authorization
+  Implement one identity with multiple role assignments and granular permission resolution.
+  Enforce backend authorization at role, resource, ownership, account-status and contextual levels; default deny.
+  Propagate authenticated user and role context to PostgreSQL RLS using the accepted foundation interface.
+  Test cross-user and cross-role access denial, including sensitive documents and professional/client boundaries.
+  Keep account status independent from professional authorization status.
+ 
+
+=== PAGE 4 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 4
+B03 — Professional applications and credentials
+  Implement application draft, submission, review, information-request, resubmission, approval, rejection and withdrawal behaviour
+ in accordance with the canonical specification.
+ Collect identity/contact information, title, practice area, qualifications, education, registration/licence where applicable, experience
+ and supporting evidence.
+ Use private object storage for credential evidence; validate metadata and enforce authorized retrieval.
+  Preserve application history and decision evidence.
+ 
+B04 — Verification and professional authorization
+  Implement reviewer assignment, manual verification checklist, primary-source verification records, decision rationale and audit.
+  Represent professional/practice authorization separately from the underlying user account.
+  Support approval, restriction, expiry, suspension and revocation according to the approved authorization model.
+  Use manual compliance verification initially; do not invent statutory registry API integrations.
+ 
+B05 — Professional profiles and discovery
+  Implement public profile data separately from private identity, credential and client information.
+  Implement approved profile fields, search/filtering and publication controls.
+  Preserve the reported visibility conjunction: authorization status, expiry, published profile and at least one active service. Confirm
+ the canonical exact expression in the Group B specification before implementation.
+ Ensure unauthorized or expired professionals cannot be presented as currently authorized providers.
+ 
+B06 — Services, pricing and publishing
+  Implement service catalogue, description, duration, price, currency and publication/availability controls.
+  Expose service information to discovery and later booking consumers through stable contracts.
+  Synchronize commission applicability through Group E's rule interface; B06 must not hardcode commission values or
+ independently calculate finance.
+Group B deliverables: services, schemas using the authoritative database package, routers, request/response contracts,
+authorization policies, integration adapters, migrations only through approval, tests, OpenAPI updates, operational notes and a
+group handoff.
+5. Group C — marketplace and learning
+C01 — Programme creation and editing
+  Implement programme ownership and metadata: title, description, cover, category, objectives, intended audience, age suitability,
+ estimated duration, price, currency and lifecycle status.
+ Support draft creation/editing and price-change history.
+  Backend validates ownership and eligibility; never trust price or ownership values submitted by the client.
+ 
+C02 — Modules, lessons and ordering
+  Implement Programme → Modules → Lessons → Content/Resources.
+  Support create/edit/delete, ordering, sequence validation and curriculum integrity.
+  Support approved initial content types: video, formatted text, PDFs, notes, downloads and external resources.
+  Quizzes/examinations are outside the initial scope even if they appear in a technical proposal.
+ 
+C03 — Resource management and storage
+  Consume Group A's accepted IStorageService abstraction and private Cloudflare R2 integration.
+  Implement resource metadata, ownership, relationship to programme/module/lesson, presigned upload, MIME/type validation and
+ authorized delivery.
+
+
+=== PAGE 5 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 5
+ Handle unconfirmed uploads and cleanup using existing valid resource records; do not reference nonexistent draft-upload tables.
+  Programme video hosting, maximum upload sizes, approved external video providers and retention remain open until explicitly
+ decided.
+C04 — Publishing, revisions and moderation
+  Preserve database-aligned states: draft, published, archived and suspended, subject to canonical schema validation.
+  Implement preview, direct publishing by verified professionals after system validation, revision history and
+ unpublish/archive/suspension handling.
+ Routine pre-publication administrative approval is not the documented operating model; moderation is post-publication for reported
+ or flagged content.
+ Define effects of updates/unpublishing on existing learners only after the relevant open decision is approved.
+ 
+C05 — Enrolment and entitlement
+  Implement free enrolment and paid fulfilment separately.
+  Paid enrolment must consume a verified, idempotent payment allocation event from Group E.
+  Preserve reconciled enrolment states: pending_payment, active, completed, cancelled, revoked, subject to direct schema
+ verification.
+ Prevent duplicate enrolment and duplicate financial effects. The report says current uniqueness protection relies on SELECT FOR
+ UPDATE and a physical unique constraint was planned; verify the actual database and obtain schema approval before assuming
+the constraint exists.
+ Implement documented reactivation behaviour for eligible revoked/cancelled enrolments on valid payment allocation; test replay
+ and race conditions.
+C06 — Learning progress
+  Track lesson access, explicit completion, last activity, module/programme progress and completion timestamps.
+  Opening a lesson must not automatically mark it complete.
+  Implement approved playback heartbeat behaviour where applicable.
+  Use transactional locking/atomic rollups for programme and module progress to prevent concurrent lost updates.
+  Use the canonical total lesson count as the progress denominator; include reconciliation tests.
+ Group C deliverables: authoring APIs, curriculum model usage, resource adapter, publishing lifecycle, catalogue endpoints,
+enrolment/entitlement service, progress engine, cross-group contracts, tests, OpenAPI updates and group handoff.
+6. Group E — payments and finance
+E01 — Financial obligations and allocation
+  Create internal payment obligations/intents and correlate them to the user, product/service, amount, currency and purchase
+ reference.
+ Validate amount/currency server-side and implement idempotent payment allocation.
+  Publish fulfilment events only after verified payment state is committed.
+  Support reversals and reconciliation without duplicating allocations.
+ 
+E02 — M-Pesa Daraja
+  Implement Daraja client and STK Push initiation.
+  Correlate requests and callbacks; validate authenticity and transaction association using provider-supported mechanisms.
+  Validate amount, currency, reference and expected purchase association.
+  Implement replay protection, idempotent callback processing, receipt handling and reconciliation.
+  A timeout is not proof of payment failure; persist pending state and reconcile.
+ 
+E03 — Subscription and billing
+
+
+=== PAGE 6 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 6
+ Implement configurable plan catalogue, subscription creation, billing period, renewal, expiry, grace period, cancellation and history.
+  Do not activate seed tariffs as commercial truth without APP-02.
+  Use effective-dated configuration and preserve the rule snapshot applied to historical transactions.
+ 
+E04 — Commission and fee engine
+  Implement dynamic rule lookup, effective dates, applicability, processing-fee allocation, rounding and calculation snapshots.
+  Do not hardcode the competing Phase 3 proposals, Phase 5 seed values or Wave 1 Group E proposals.
+  Keep commercial values inactive until APP-02 is approved by the authorized owner.
+ 
+E05 — Double-entry ledger
+  Implement chart of accounts, journal transactions, debit/credit entries, balance validation, immutable posting and reversal/refund
+ accounting.
+ Use database-backed integrity protections and explicit transactions.
+  Never make an editable balance field the authoritative financial record.
+ 
+E06 — Earnings and payouts
+  Implement professional earnings, eligible/available balances, payout batch creation, configurable threshold, payout execution
+ status, provider response, failed-payout recovery and reconciliation.
+ Payout rail, minimum threshold, frequency and fee deductions remain subject to APP-02 and provider decisions.
+ Group E deliverables: payment adapter, obligation/allocation service, billing and rule engine, ledger, earnings/payout
+foundation, reconciliation, versioned events, tests and group handoff.
+7. Cross-group contract register
+ Contract ID
+Producer → consumer
+Minimum content / invariant
+Gate
+B1-CON-01
+B01/B02 → all groups
+Identity principal, session context, roles, permissions,
+authorization result and errors.
+Wave 1
+foundation
+accepted.
+B1-CON-02
+B03/B04 → C/F
+Professional authorization status, expiry, reviewer decision, public
+eligibility and audit reference.
+Identity contract
+stable.
+B1-CON-03
+B05/B06 → C/D
+Professional profile and service identifiers, published/active state,
+duration, price and currency.
+B authorization
+accepted.
+B1-CON-04
+C01–C04 → C05/C06
+Programme/curriculum/resource identifiers, lifecycle, age
+suitability, current price and version.
+Marketplace
+authoring
+accepted.
+B1-CON-05
+E01/E02 → C05
+Verified payment allocation event, internal transaction ID,
+purchase reference, amount/currency, idempotency key and event
+version.
+Financial event
+contract
+accepted.
+B1-CON-06
+E04 → B06 / finance
+Commission rule identity, effective date, applicability and
+immutable calculation snapshot.
+APP-02 values
+remain inactive.
+B1-CON-07
+E05 → E06
+Posted journal reference, account/entry references, balanced
+status and reversal reference.
+Ledger invariants
+pass.
+B1-CON-08
+A → B/C/E
+Database session provider, config, storage, worker/outbox,
+logging and shared interfaces.
+Wave 1
+foundation
+acceptance.
+Every contract must also define owner, consumer, schema/version, authorization, idempotency, failure semantics, retry policy,
+data classification, compatibility and test fixtures. A group may not silently change another group's contract.
+8. API and event design requirements
+  Use versioned REST APIs; /api/v1/ is the Phase 4 recommended prefix, subject to the accepted foundation convention.
+ 
+
+=== PAGE 7 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 7
+ Use typed Pydantic request/response schemas, consistent errors, pagination/filtering where appropriate and explicit status codes.
+  Do not expose sensitive information in URLs or leak internal persistence identifiers unnecessarily.
+  Document endpoints, authentication and authorization requirements in OpenAPI.
+  Use versioned domain events for cross-module asynchronous workflows; define stable event IDs and idempotency keys.
+  Critical work must use durable processing, not only in-memory background tasks.
+  Workers require retry/backoff, duplicate-execution safety, observable failures, health checks and controlled shutdown.
+  Provider-specific code belongs in integration adapters, not domain services.
+ 
+9. Database and migration governance
+ Verification item
+Required evidence / action
+Disposition
+Schema inventory
+Reconcile Wave 1 report's 34-table statement with Phase 5 report's 86 public
+tables using repository and actual PostgreSQL 18 evidence.
+Wave 0 targeted
+blocker.
+Canonical models
+Confirm backend imports from top-level database package; no duplicated models
+or migration history.
+Mandatory.
+Transactional outbox
+Inspect actual schema and implementation; identify producer/consumer
+transaction semantics.
+Do not assume
+existence.
+Enrolment uniqueness
+Inspect duplicates, constraints and current SELECT FOR UPDATE protection;
+propose constraint if absent.
+Formal DB change.
+RLS
+Verify enabled/forced policies, SET LOCAL context, app role privileges,
+non-superuser and NOBYPASSRLS.
+Native PostgreSQL
+test.
+Ledger integrity
+Verify ledger tables, triggers, immutable posting and balanced transaction
+enforcement.
+Native PostgreSQL
+test.
+GiST/other unrelated
+constraints
+Do not alter booking constraints in Batch 1 unless required by shared foundation;
+booking implementation remains later wave.
+Preserve boundary.
+Migration history
+One canonical Alembic chain; review every revision and rollback/recovery
+considerations.
+Mandatory.
+No ordinary specialist directly modifies the authoritative schema. Schema proposals must include current schema evidence,
+rationale, affected entities, data migration/backfill, locking/downtime impact, rollback/forward-recovery plan, test evidence and
+explicit approval.
+10. Approval and unresolved decision register
+ ID
+Decision / owner
+Batch treatment
+APP-01
+Clinical Governance Board — relationship
+creation trigger
+Not a Batch 1 feature activation. Keep relationship trigger outside
+B/C/E implementation.
+APP-02
+PsychHub management — subscription
+tariffs, commissions, fee allocation, payout
+policy
+Build configurable engines; do not activate unapproved values.
+APP-03
+Legal counsel / DPO — adolescent consent
+and eligibility
+Do not activate dependent 13–17 workflows until approval.
+APP-04
+DPO — recording retention
+Outside Batch 1; retain as later Wave 7/8 gate.
+APP-05
+Chief Architect — architecture/repository
+ratification
+Verify signed decision-register evidence; do not assume or reopen
+without checking.
+UDR-B-01
+Professional statutory register integration
+Manual verification initially; no invented API integration.
+UDR-B-03
+Adolescent consent
+Requires legal approval.
+UDR-C-01–06
+Group C programme/content/learning
+unresolved decisions
+Retrieve full register and assign owners before affected functionality
+is finalized.
+
+
+=== PAGE 8 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 8
+ID
+Decision / owner
+Batch treatment
+Group E open
+decisions
+Payment reconciliation, card provider,
+commercial values, payout rail/frequency
+Retrieve full Group E register; keep provider-dependent or
+commercial policy inactive until approved.
+The full UDR-C and Group E registers must be imported from their canonical specifications. This blueprint records known
+issues but does not claim to reproduce every unresolved item in those source files.
+11. Specialist task and file ownership matrix
+ Agent
+Primary assignment
+Required handoff
+B00
+Group lead; identity/professional domain architecture;
+contracts and integration coordination.
+Group B consolidated spec, ownership map, contract register,
+integration review and group report.
+B01
+Registration, authentication and sessions.
+Auth/session implementation, tests, security parameters and
+API contract.
+B02
+Roles, permissions and authorization.
+Permission engine, policy matrix, RLS context integration and
+cross-user tests.
+B03
+Professional applications and credentials.
+Application lifecycle, evidence workflow, private storage
+interface and tests.
+B04
+Verification review and professional authorization.
+Reviewer workflow, authorization state,
+expiry/restriction/revocation and audit tests.
+B05
+Professional profiles and discovery.
+Profile models/services, search/filtering, visibility logic and
+tests.
+B06
+Services, pricing and publishing.
+Service catalogue, publication and Group E commission
+contract integration.
+B07
+Independent Group B QA.
+Domain audit, adversarial authorization tests, defect register
+and sign-off.
+C00
+Group lead; marketplace architecture and cross-group
+coordination.
+Group C consolidated spec, contracts, integration plan and
+report.
+C01
+Programme creation/editing.
+Programme lifecycle, ownership, pricing history and tests.
+C02
+Modules, lessons and content ordering.
+Curriculum hierarchy, sequence rules and tests.
+C03
+Resource management and storage.
+IStorageService/R2 integration, upload validation, authorized
+retrieval and cleanup tests.
+C04
+Publishing, revisions and moderation.
+Publishing state machine, revision history,
+suspension/moderation integration and tests.
+C05
+Enrolment and entitlement.
+Free/paid fulfilment, payment event consumer, idempotency
+and entitlement tests.
+C06
+Learning progress and completion.
+Heartbeat/completion, atomic rollups, progress reconciliation
+and concurrency tests.
+C07
+Independent Group C QA.
+Domain audit, database mapping checks, adversarial
+fulfilment/progress tests and sign-off.
+E00
+Group lead; financial systems architecture.
+Financial invariants, contracts, integration register and group
+report.
+E01
+Financial obligations and payment allocation.
+Obligation/intent model, allocation service, event contract and
+idempotency tests.
+E02
+M-Pesa Daraja integration.
+STK Push, callback validation, replay/idempotency,
+reconciliation tests.
+E03
+Subscription and billing.
+Plan catalogue, billing lifecycle and configurable rule
+implementation.
+E04
+Commission and fee engine.
+Dynamic rule lookup, effective dates, rounding and calculation
+snapshots.
+
+
+=== PAGE 9 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 9
+Agent
+Primary assignment
+Required handoff
+E05
+Double-entry ledger.
+Chart of accounts, balanced postings, immutability, reversals
+and integrity tests.
+E06
+Earnings and payouts.
+Earnings, payout batches, status handling, recovery and
+reconciliation.
+E07
+Independent financial QA.
+Payment, ledger, refund, commission and payout integrity audit.
+G00–G07
+Independent integration/QA roles as defined in
+W2-PLAN-002.
+Contract tests, PostgreSQL 18, security, workflow, reliability
+and Batch 1 acceptance evidence.
+Roster control: W2-PLAN-002 ranges imply 55 group positions across A00–A06 and B00–G07, while the Wave 1 report claims
+53 specialist roles. Preserve all existing IDs and resolve the discrepancy against original roster evidence before individual
+dispatch. Do not delete or renumber agents.
+12. Prompt dispatch package
+ Prompt ID
+Recipient
+Mandatory contents
+P01-B1
+Agent 00
+Batch mandate, governing source hierarchy, wave mapping, batch register,
+dependency gates, approval register, roster reconciliation and integration authority.
+P02-B
+B00
+Group B scope, B01–B07 assignments, file ownership, contracts, policy boundaries,
+acceptance evidence and reporting format.
+P02-C
+C00
+Group C split between authoring and learning fulfilment, C01–C07 assignments,
+finance dependency, storage interface and database controls.
+P02-E
+E00
+Group E assignments, financial invariants, Daraja scope, configurable rules, APP-02
+restrictions, ledger/payout boundaries.
+P03-B/C/E
+Each specialist
+Standalone context, exact task, files owned, files read-only, inputs, outputs, contracts,
+forbidden changes, test commands and handoff checklist.
+P04-B1
+Agent 00 and group leads
+Integration order, contract compatibility, merge policy, schema review, conflict
+resolution and candidate preparation.
+P05-B1
+G00–G07
+Independent acceptance plan, test matrix, evidence standards, defect severity, retest
+requirements and gate verdict.
+No prompt should say merely 'follow the other agent's chat'. Each specialist prompt must carry enough source context to
+execute independently. Prompts are dispatched only after exact file ownership and dependencies are recorded.
+13. Antigravity operating rules
+  Use separate Antigravity agent sessions for each specialist assignment.
+  Use New Worktree Mode for concurrent write tasks; Local Mode only for deliberate single-writer or read-only work.
+  If isolation is unavailable, use separate local clones/worktrees. If isolation cannot be guaranteed, sequence write tasks rather than
+ allowing shared-tree concurrency.
+ Initial pilot: two concurrent write agents. Increase to three to five only after successful isolation and merge evidence.
+  Six or more concurrent writers require demonstrated capacity; more than ten requires a separate capacity review.
+  Every task must have exclusive write ownership or an explicit shared-file integration protocol.
+  Handoffs must be durable in Git, not only in agent conversation.
+  Group leads review specialist handoffs; Agent 00 coordinates integration; Group G independently verifies the integrated candidate.
+  No agent self-approves its own implementation as independent QA.
+ 
+14. Testing and acceptance matrix
+
+
+=== PAGE 10 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 10
+Domain
+Minimum acceptance coverage
+Identity
+Registration, verification, login, session expiry/revocation, lockout, recovery, multi-role, permissions, RLS and
+cross-user denial.
+Professional
+Application transitions, evidence privacy, manual verification, authorization separation, expiry/revocation and
+profile visibility.
+Marketplace
+Ownership, programme metadata, curriculum ordering, resource validation, private access, publishing
+transitions and moderation hooks.
+Payments
+Daraja initiation, callback authenticity, amount/currency checks, duplicate/replay handling,
+timeout/reconciliation and allocation.
+Finance
+Balanced ledger, immutable posting, reversals/refunds, dynamic commission snapshots and payout recovery.
+Learning
+Free/paid enrolment, verified allocation, duplicate fulfilment, entitlement, explicit completion and concurrent
+progress rollups.
+Integrated
+Register → verify professional → publish service/programme → discover → pay → allocate → enrol → access
+lesson → record progress.
+Database
+Native PostgreSQL 18 migrations, RLS, constraints, transaction isolation, locking and role privileges.
+Wave 1 report states 44 of 76 collected database tests passed; the remaining tests were skeletons awaiting PostgreSQL 18
+execution. Do not report 76/76 passing. Re-run relevant tests on the integrated candidate and attach raw evidence.
+15. Batch 1 exit gate — G-B1
+  All seven Batch 1 workstreams have traceable implementation evidence.
+  B, C and E group leads have reviewed their deliverables and closed critical/high defects.
+  All cross-group contracts are versioned, tested and compatible.
+  The canonical database package and migration chain are preserved.
+  Schema discrepancies and required changes are reconciled and approved.
+  Native PostgreSQL 18 tests verify RLS, constraints, transaction behaviour and financial integrity.
+  Payment callbacks and allocation are idempotent; paid entitlements are only granted after verified payment.
+  Security, privacy and sensitive-resource access tests pass.
+  APP-02 and APP-03 dependent functionality remains inactive until signed approval.
+  Group G issues PASS, PASS WITH CONDITIONS or FAIL with evidence; Agent 00 records the programme decision.
+ A Batch 1 PASS does not authorize later-wave relationship creation, booking, Jitsi/Jibri, recording retention or safeguarding
+workflows. Those remain governed by their own waves and approvals.
+16. Execution registers Agent 00 must maintain
+ Register
+Required fields
+Batch manifest
+Batch ID, scope, wave mapping, status, baseline commit, environment, gate.
+Requirements traceability
+Requirement ID, source document/section, owner, implementation reference, test, status.
+Agent roster
+Agent ID, group, role, active status, source-roster evidence.
+Task register
+Task ID, agent, objective, dependencies, inputs, outputs, priority, status.
+File ownership
+Path, write owner, read-only consumers, shared-file protocol, worktree.
+Contract register
+Contract ID/version, producer, consumer, schema, auth, idempotency, tests.
+Database change register
+Proposal, schema evidence, approval, migration, backfill, rollback/recovery, test evidence.
+Decision/approval register
+Decision ID, question, authority, status, evidence, affected work.
+
+
+=== PAGE 11 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 11
+Register
+Required fields
+Prompt register
+Prompt ID, recipient, version, source context, dispatch status.
+Handoff register
+Commit, changed files, tests, known gaps, risks, reviewer.
+Defect register
+ID, severity, reproduction, owner, fix commit, retest evidence.
+Gate register
+Criteria, evidence links, verdict, conditions, approving authority.
+17. Required source documents and precedence
+The following are the governing sources used for this blueprint. The source documents themselves retain their own approval
+classifications; this blueprint does not silently upgrade working proposals into approved policy.
+  PsychHub Phase 2 — Functional Specification v1.0 (9 November 2026).
+  PsychHub Phase 3 — Business Logic & Operational Workflows v1.0 (9 November 2026).
+  PsychHub Phase 4 — Technical Architecture Specification v1.0 (November 2026).
+  PsychHub Phase 6 — W2-PLAN-001 Master Wave 2 Execution Architecture v1.0.
+  PsychHub Phase 6 — W2-PLAN-002 Multi-Agent Organizational Structure v1.0.
+  PsychHub Phase 6 — W2-PLAN-003 Revised Wave-Based Backend Execution Plan v1.0.
+  PsychHub Phase 6 — W2-PLAN-004 Antigravity Multi-Agent Operating Protocol v1.1.
+  Wave 1 Agent 00 consolidated report supplied on 10 November 2026.
+ Where a specialist report conflicts with Phase 2/3 approved product scope, the product boundary prevails until an authorized
+decision changes it. Where a technical report conflicts with actual PostgreSQL schema, inspect and reconcile the database
+before implementation. Where commercial or clinical policies are unresolved, preserve configurable technical capability but do
+not activate the policy.
+18. Recommended immediate sequence
+ Order
+Action
+Exit evidence
+1
+Agent 00 confirms source hierarchy, Batch 1 scope and canonical baseline
+commit.
+Batch manifest and source register.
+2
+Import/copy Group C consolidated specification into primary repository path
+and verify exact file content.
+Repository path and checksum/commit.
+3
+Retrieve complete Group E detailed specification and unresolved decision
+register; retrieve complete UDR-C register.
+Source completeness checklist.
+4
+Reconcile specialist roster count and preserve IDs.
+Canonical roster register.
+5
+Verify Wave 1 foundation acceptance and targeted database facts.
+Evidence-backed readiness report.
+6
+Approve cross-group contracts and exact file ownership.
+Contract and ownership registers.
+7
+Prepare P01, P02 and P03 prompts plus P05 test package.
+Prompt pack and dispatch manifest.
+8
+Run two-agent isolated-worktree pilot.
+Pilot report with merge/conflict evidence.
+9
+Launch approved Batch 1 specialist execution.
+Agent status and handoff register.
+19. Approval record
+This document is a proposed execution baseline. It becomes the Batch 1 dispatch authority only after the appropriate project
+authority confirms the scope, roster, source versions, unresolved decisions and execution gates.
+
+
+=== PAGE 12 ===
+PSYCHHUB  |  BATCH 1 EXECUTION BLUEPRINT  |  v1.0
+Page 12
+Approval
+Responsible authority
+Status
+Product scope and policy boundaries
+PsychHub product owner / authorized clinical and legal
+reviewers
+Pending confirmation
+Technical architecture and repository
+baseline
+PrimeTech technical lead / Chief Architect
+Pending confirmation against
+APP-05 evidence
+Batch dispatch authorization
+Agent 00
+Pending
+Independent QA plan
+Group G00
+Pending
+ End of document — PsychHub Batch 1 Master Execution & Agent Dispatch Blueprint v1.0
+
+

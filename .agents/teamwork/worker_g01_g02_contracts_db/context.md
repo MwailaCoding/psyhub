@@ -1,0 +1,1 @@
+# Initializing worker_g01_g02_contracts_db

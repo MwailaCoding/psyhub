@@ -1,0 +1,256 @@
+==================== TABLE: programmes ====================
+  COL: 'id', sa.UUID(
+  COL: 'creator_profile_id', sa.UUID(
+  COL: 'slug', sa.String(length=255
+  COL: 'title', sa.String(length=255
+  COL: 'summary', sa.Text(
+  COL: 'description', sa.Text(
+  COL: 'pricing_type', sa.String(length=16
+  COL: 'price', sa.Numeric(precision=12, scale=2
+  COL: 'currency', sa.String(length=3
+  COL: 'difficulty_level', sa.String(length=32
+  COL: 'publication_status', sa.String(length=32
+  COL: 'published_at', sa.DateTime(timezone=True
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  CK: "pricing_type IN ('free', 'paid'
+  CK: "publication_status IN ('draft', 'published', 'archived', 'suspended'
+  CK: 'price >= 0', name=op.f('ck_programmes_ck_programme_price_positive'
+  UQ: 'slug', name=op.f('uq_programmes_slug'
+  FK: ['creator_profile_id'], ['professional_profiles.id'], name=op.f('fk_programmes_creator_profile_id_professional_profiles'
+  PK: 'id', name=op.f('pk_programmes'
+==================== TABLE: modules ====================
+  COL: 'id', sa.UUID(
+  COL: 'programme_id', sa.UUID(
+  COL: 'title', sa.String(length=255
+  COL: 'description', sa.Text(
+  COL: 'display_order', sa.Integer(
+  COL: 'is_published', sa.Boolean(
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  UQ: 'programme_id', 'display_order', name='uq_module_programme_order'
+  FK: ['programme_id'], ['programmes.id'], name=op.f('fk_modules_programme_id_programmes'
+  PK: 'id', name=op.f('pk_modules'
+==================== TABLE: lessons ====================
+  COL: 'id', sa.UUID(
+  COL: 'module_id', sa.UUID(
+  COL: 'title', sa.String(length=255
+  COL: 'slug', sa.String(length=255
+  COL: 'content_type', sa.String(length=32
+  COL: 'body_content', sa.Text(
+  COL: 'media_storage_ref', sa.String(length=512
+  COL: 'duration_seconds', sa.Integer(
+  COL: 'display_order', sa.Integer(
+  COL: 'is_preview', sa.Boolean(
+  COL: 'is_published', sa.Boolean(
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  UQ: 'module_id', 'display_order', name='uq_lesson_module_order'
+  FK: ['module_id'], ['modules.id'], name=op.f('fk_lessons_module_id_modules'
+  PK: 'id', name=op.f('pk_lessons'
+==================== TABLE: resources ====================
+  COL: 'id', sa.UUID(
+  COL: 'title', sa.String(length=255
+  COL: 'description', sa.Text(
+  COL: 'resource_type', sa.String(length=32
+  COL: 'storage_ref', sa.String(length=512
+  COL: 'file_size_bytes', sa.Integer(
+  COL: 'mime_type', sa.String(length=100
+  COL: 'created_at', sa.DateTime(timezone=True
+  PK: 'id', name=op.f('pk_resources'
+==================== TABLE: resource_attachments ====================
+  COL: 'id', sa.UUID(
+  COL: 'resource_id', sa.UUID(
+  COL: 'programme_id', sa.UUID(
+  COL: 'attachable_type', sa.String(length=32
+  COL: 'attachable_id', sa.UUID(
+  COL: 'display_order', sa.Integer(
+  COL: 'created_at', sa.DateTime(timezone=True
+  FK: ['programme_id'], ['programmes.id'], name=op.f('fk_resource_attachments_programme_id_programmes'
+  FK: ['resource_id'], ['resources.id'], name=op.f('fk_resource_attachments_resource_id_resources'
+  PK: 'id', name=op.f('pk_resource_attachments'
+==================== TABLE: price_history ====================
+  COL: 'id', sa.UUID(
+  COL: 'programme_id', sa.UUID(
+  COL: 'price', sa.Numeric(precision=12, scale=2
+  COL: 'currency', sa.String(length=3
+  COL: 'effective_from', sa.DateTime(timezone=True
+  COL: 'effective_to', sa.DateTime(timezone=True
+  COL: 'changed_by_user_id', sa.UUID(
+  FK: ['changed_by_user_id'], ['users.id'], name=op.f('fk_price_history_changed_by_user_id_users'
+  FK: ['programme_id'], ['programmes.id'], name=op.f('fk_price_history_programme_id_programmes'
+  PK: 'id', name=op.f('pk_price_history'
+==================== TABLE: publication_history ====================
+  COL: 'id', sa.UUID(
+  COL: 'programme_id', sa.UUID(
+  COL: 'old_status', sa.String(length=32
+  COL: 'new_status', sa.String(length=32
+  COL: 'reason', sa.Text(
+  COL: 'changed_by_user_id', sa.UUID(
+  COL: 'changed_at', sa.DateTime(timezone=True
+  FK: ['changed_by_user_id'], ['users.id'], name=op.f('fk_publication_history_changed_by_user_id_users'
+  FK: ['programme_id'], ['programmes.id'], name=op.f('fk_publication_history_programme_id_programmes'
+  PK: 'id', name=op.f('pk_publication_history'
+==================== TABLE: enrolments ====================
+  COL: 'id', sa.UUID(
+  COL: 'user_id', sa.UUID(
+  COL: 'programme_id', sa.UUID(
+  COL: 'enrolment_type', sa.String(length=16
+  COL: 'payment_allocation_id', sa.UUID(
+  COL: 'status', sa.String(length=32
+  COL: 'enrolled_at', sa.DateTime(timezone=True
+  COL: 'completed_at', sa.DateTime(timezone=True
+  FK: ['programme_id'], ['programmes.id'], name=op.f('fk_enrolments_programme_id_programmes'
+  FK: ['user_id'], ['users.id'], name=op.f('fk_enrolments_user_id_users'
+  PK: 'id', name=op.f('pk_enrolments'
+==================== TABLE: programme_progress ====================
+  COL: 'id', sa.UUID(
+  COL: 'enrolment_id', sa.UUID(
+  COL: 'completed_lessons_count', sa.Integer(
+  COL: 'total_lessons_count', sa.Integer(
+  COL: 'progress_percentage', sa.Numeric(precision=5, scale=2
+  COL: 'is_completed', sa.Boolean(
+  COL: 'last_accessed_at', sa.DateTime(timezone=True
+  COL: 'completed_at', sa.DateTime(timezone=True
+  CK: 'progress_percentage >= 0.00 AND progress_percentage <= 100.00', name=op.f('ck_programme_progress_ck_prog_progress_pct'
+  UQ: 'enrolment_id', name=op.f('uq_programme_progress_enrolment_id'
+  FK: ['enrolment_id'], ['enrolments.id'], name=op.f('fk_programme_progress_enrolment_id_enrolments'
+  PK: 'id', name=op.f('pk_programme_progress'
+==================== TABLE: module_progress ====================
+  COL: 'id', sa.UUID(
+  COL: 'enrolment_id', sa.UUID(
+  COL: 'module_id', sa.UUID(
+  COL: 'completed_lessons_count', sa.Integer(
+  COL: 'total_lessons_count', sa.Integer(
+  COL: 'is_completed', sa.Boolean(
+  COL: 'completed_at', sa.DateTime(timezone=True
+  UQ: 'enrolment_id', 'module_id', name='uq_module_progress_enrolment'
+  FK: ['enrolment_id'], ['enrolments.id'], name=op.f('fk_module_progress_enrolment_id_enrolments'
+  FK: ['module_id'], ['modules.id'], name=op.f('fk_module_progress_module_id_modules'
+  PK: 'id', name=op.f('pk_module_progress'
+==================== TABLE: lesson_progress ====================
+  COL: 'id', sa.UUID(
+  COL: 'enrolment_id', sa.UUID(
+  COL: 'lesson_id', sa.UUID(
+  COL: 'status', sa.String(length=32
+  COL: 'progress_seconds', sa.Integer(
+  COL: 'completed_at', sa.DateTime(timezone=True
+  COL: 'last_accessed_at', sa.DateTime(timezone=True
+  CK: "status IN ('not_started', 'in_progress', 'completed'
+  UQ: 'enrolment_id', 'lesson_id', name='uq_lesson_progress_enrolment'
+  FK: ['enrolment_id'], ['enrolments.id'], name=op.f('fk_lesson_progress_enrolment_id_enrolments'
+  FK: ['lesson_id'], ['lessons.id'], name=op.f('fk_lesson_progress_lesson_id_lessons'
+  PK: 'id', name=op.f('pk_lesson_progress'
+==================== TABLE: users ====================
+  COL: 'id', sa.UUID(
+  COL: 'email', sa.String(length=255
+  COL: 'password_hash', sa.String(length=255
+  COL: 'account_status', sa.String(length=32
+  COL: 'email_verified', sa.Boolean(
+  COL: 'phone_number', sa.String(length=32
+  COL: 'phone_verified', sa.Boolean(
+  COL: 'failed_login_attempts', sa.Integer(
+  COL: 'locked_until', sa.DateTime(timezone=True
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  CK: "account_status IN ('pending_verification', 'active', 'suspended', 'deactivated'
+  PK: 'id', name=op.f('pk_users'
+==================== TABLE: user_profiles ====================
+  COL: 'id', sa.UUID(
+  COL: 'user_id', sa.UUID(
+  COL: 'first_name', sa.String(length=100
+  COL: 'last_name', sa.String(length=100
+  COL: 'display_name', sa.String(length=100
+  COL: 'date_of_birth', sa.Date(
+  COL: 'age_bracket', sa.String(length=16
+  COL: 'timezone', sa.String(length=64
+  COL: 'locale', sa.String(length=10
+  COL: 'bio', sa.Text(
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  UQ: 'user_id', name=op.f('uq_user_profiles_user_id'
+  FK: ['user_id'], ['users.id'], name=op.f('fk_user_profiles_user_id_users'
+  PK: 'id', name=op.f('pk_user_profiles'
+==================== TABLE: professional_profiles ====================
+  COL: 'id', sa.UUID(
+  COL: 'user_id', sa.UUID(
+  COL: 'professional_title', sa.String(length=128
+  COL: 'headline', sa.String(length=255
+  COL: 'bio', sa.Text(
+  COL: 'consultation_duration_minutes', sa.Integer(
+  COL: 'default_hourly_rate', sa.Numeric(precision=12, scale=2
+  COL: 'currency', sa.String(length=3
+  COL: 'is_published', sa.Boolean(
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  UQ: 'user_id', name=op.f('uq_professional_profiles_user_id'
+  FK: ['user_id'], ['users.id'], name=op.f('fk_professional_profiles_user_id_users'
+  PK: 'id', name=op.f('pk_professional_profiles'
+==================== TABLE: professional_authorizations ====================
+  COL: 'id', sa.UUID(
+  COL: 'professional_profile_id', sa.UUID(
+  COL: 'authorization_status', sa.String(length=32
+  COL: 'authorized_by_user_id', sa.UUID(
+  COL: 'authorized_at', sa.DateTime(timezone=True
+  COL: 'expires_at', sa.DateTime(timezone=True
+  COL: 'restrictions', sa.Text(
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  UQ: 'professional_profile_id', name=op.f('uq_professional_authorizations_professional_profile_id'
+  FK: ['authorized_by_user_id'], ['users.id'], name=op.f('fk_professional_authorizations_authorized_by_user_id_users'
+  FK: ['professional_profile_id'], ['professional_profiles.id'], name=op.f('fk_professional_authorizations_professional_profile_id_professional_profiles'
+  PK: 'id', name=op.f('pk_professional_authorizations'
+==================== TABLE: payments ====================
+  COL: 'id', sa.UUID(
+  COL: 'payment_reference', sa.String(length=64
+  COL: 'provider_id', sa.UUID(
+  COL: 'payer_user_id', sa.UUID(
+  COL: 'amount', sa.Numeric(precision=12, scale=2
+  COL: 'currency', sa.String(length=3
+  COL: 'payment_purpose', sa.String(length=32
+  COL: 'status', sa.String(length=32
+  COL: 'failure_reason', sa.Text(
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'updated_at', sa.DateTime(timezone=True
+  CK: "payment_purpose IN ('programme_purchase', 'session_payment', 'subscription_payment', 'top_up'
+  CK: "status IN ('initiated', 'pending', 'completed', 'failed', 'cancelled', 'refunded'
+  CK: 'amount > 0', name=op.f('ck_payments_ck_payment_positive_amount'
+  UQ: 'payment_reference', name=op.f('uq_payments_payment_reference'
+  FK: ['payer_user_id'], ['users.id'], name=op.f('fk_payments_payer_user_id_users'
+  FK: ['provider_id'], ['payment_providers.id'], name=op.f('fk_payments_provider_id_payment_providers'
+  PK: 'id', name=op.f('pk_payments'
+==================== TABLE: payment_allocations ====================
+  COL: 'id', sa.UUID(
+  COL: 'payment_id', sa.UUID(
+  COL: 'obligation_id', sa.UUID(
+  COL: 'allocated_amount', sa.Numeric(precision=12, scale=2
+  COL: 'currency', sa.String(length=3
+  COL: 'allocated_at', sa.DateTime(timezone=True
+  CK: 'allocated_amount > 0', name=op.f('ck_payment_allocations_ck_alloc_positive_amount'
+  FK: ['obligation_id'], ['financial_obligations.id'], name=op.f('fk_payment_allocations_obligation_id_financial_obligations'
+  FK: ['payment_id'], ['payments.id'], name=op.f('fk_payment_allocations_payment_id_payments'
+  PK: 'id', name=op.f('pk_payment_allocations'
+==================== TABLE: refunds ====================
+  COL: 'id', sa.UUID(
+  COL: 'refund_reference', sa.String(length=64
+  COL: 'payment_id', sa.UUID(
+  COL: 'payment_allocation_id', sa.UUID(
+  COL: 'amount', sa.Numeric(precision=12, scale=2
+  COL: 'currency', sa.String(length=3
+  COL: 'refund_type', sa.String(length=16
+  COL: 'status', sa.String(length=32
+  COL: 'reason', sa.Text(
+  COL: 'requested_by_user_id', sa.UUID(
+  COL: 'approved_by_user_id', sa.UUID(
+  COL: 'provider_refund_reference', sa.String(length=128
+  COL: 'created_at', sa.DateTime(timezone=True
+  COL: 'processed_at', sa.DateTime(timezone=True
+  CK: "refund_type IN ('full', 'partial'
+  CK: "status IN ('approved', 'processing', 'completed', 'failed', 'rejected'
+  CK: 'amount > 0', name=op.f('ck_refunds_ck_refund_positive_amount'
+  UQ: 'refund_reference', name=op.f('uq_refunds_refund_reference'
+  FK: ['approved_by_user_id'], ['users.id'], name=op.f('fk_refunds_approved_by_user_id_users'
+  FK: ['payment_allocation_id'], ['payment_allocations.id'], name=op.f('fk_refunds_payment_allocation_id_payment_allocations'
+  FK: ['payment_id'], ['payments.id'], name=op.f('fk_refunds_payment_id_payments'
+  FK: ['requested_by_user_id'], ['users.id'], name=op.f('fk_refunds_requested_by_user_id_users'
+  PK: 'id', name=op.f('pk_refunds'
