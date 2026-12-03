@@ -56,3 +56,18 @@
     outline-offset: 2px;
   }
 }
+
+/* Additive Public Website Utilities (PH-FE-002) */
+.ph-hero-wash {
+  background-image: var(--ph-ui-hero-wash-slate), var(--ph-ui-hero-wash-gold);
+}
+
+.ph-prose-legal {
+  max-width: 72ch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
