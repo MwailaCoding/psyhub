@@ -527,6 +527,8 @@ class TestApp05LinearArchitecture:
         assert len(heads) == 1, f"Multiple heads detected: {heads}"
         assert len(bases) == 1, f"Multiple bases detected: {bases}"
         assert walk == [
+            ("e5b21d8d3e05", "d4a10c7c2d04"),
+            ("d4a10c7c2d04", "c3f20a6b1c03"),
             ("c3f20a6b1c03", "b2e19f5a0b02"),
             ("b2e19f5a0b02", "a1d08e4f9a01"),
             ("a1d08e4f9a01", "f2c06b2e8d00"),

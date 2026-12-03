@@ -771,6 +771,38 @@ class AdministrativeAction(Base):
     )
 
 
+class NotificationPreference(Base):
+    """Persisted per-user notification channel preferences by category."""
+
+    __tablename__ = "notification_preferences"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    channels_json: Mapped[str] = mapped_column(
+        Text, default="{}", server_default="{}", nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "category", name="uq_notif_pref_user_category"),
+        Index("ix_notif_pref_user", "user_id"),
+    )
+
+
 __all__ = [
     # Safeguarding
     "SafeguardingCase",
@@ -792,6 +824,7 @@ __all__ = [
     "NotificationTemplateVersion",
     "Notification",
     "NotificationDelivery",
+    "NotificationPreference",
     # Platform
     "PlatformSetting",
     "Announcement",

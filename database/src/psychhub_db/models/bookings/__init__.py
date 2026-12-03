@@ -16,6 +16,7 @@ from sqlalchemy import (
     ForeignKey,
     UniqueConstraint,
     CheckConstraint,
+    Index,
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import (
@@ -134,6 +135,48 @@ class RecordingMetadata(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
 
+class AvailabilityRule(Base):
+    """Persisted practitioner availability configuration and calendar overrides."""
+
+    __tablename__ = "availability_rules"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    professional_profile_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("professional_profiles.id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+    timezone: Mapped[str] = mapped_column(String(64), default="Africa/Nairobi", nullable=False)
+    buffer_minutes: Mapped[int] = mapped_column(Integer, default=10, nullable=False)
+    advance_notice_hours: Mapped[int] = mapped_column(Integer, default=2, nullable=False)
+    max_advance_booking_days: Mapped[int] = mapped_column(Integer, default=30, nullable=False)
+    weekly_working_hours_json: Mapped[str] = mapped_column(Text, default="[]", server_default="[]", nullable=False)
+    calendar_overrides_json: Mapped[str] = mapped_column(Text, default="[]", server_default="[]", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+
+class IdempotencyRecord(Base):
+    """Database-backed HTTP idempotency deduplication store."""
+
+    __tablename__ = "idempotency_records"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    scope: Mapped[str] = mapped_column(String(64), nullable=False)
+    idempotency_key: Mapped[str] = mapped_column(String(255), nullable=False)
+    actor_user_id: Mapped[Optional[uuid.UUID]] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    request_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    response_status: Mapped[int] = mapped_column(Integer, default=200, nullable=False)
+    response_payload: Mapped[str] = mapped_column(Text, nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+    __table_args__ = (
+        UniqueConstraint("scope", "idempotency_key", name="uq_idempotency_scope_key"),
+        Index("ix_idempotency_expires_at", "expires_at"),
+    )
+
+
 __all__ = [
     "SlotReservation",
     "Booking",
@@ -142,4 +185,6 @@ __all__ = [
     "MeetingParticipant",
     "RecordingConsent",
     "RecordingMetadata",
+    "AvailabilityRule",
+    "IdempotencyRecord",
 ]
