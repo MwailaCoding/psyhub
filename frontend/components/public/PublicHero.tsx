@@ -1,0 +1,178 @@
+import React from "react";
+import { Container } from "@/components/layout/Container";
+import { Heading, Text, type HeadingLevel } from "@/components/ui/Typography";
+import { cn } from "@/lib/utils/cn";
+
+export interface PublicEyebrowProps {
+  children: React.ReactNode;
+  tone?: "light" | "dark";
+  showRule?: boolean;
+  className?: string;
+}
+
+/**
+ * Section/Hero uppercase eyebrow paired with a decorative Soft Gold rule (`CONFLICT-06`).
+ */
+export function PublicEyebrow({
+  children,
+  tone = "light",
+  showRule = true,
+  className,
+}: PublicEyebrowProps) {
+  return (
+    <div className={cn("inline-flex items-center gap-3", className)}>
+      <span
+        className={cn(
+          "font-[family-name:var(--ph-font-body)] text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.12em]",
+          tone === "dark"
+            ? "text-[var(--ph-color-soft-gold)]"
+            : "text-[var(--ph-color-midnight-navy)]",
+        )}
+      >
+        {children}
+      </span>
+      {showRule && (
+        <span
+          aria-hidden="true"
+          className="h-[2px] w-9 rounded-full bg-[var(--ph-color-soft-gold)]"
+        />
+      )}
+    </div>
+  );
+}
+
+export interface PublicAccentPhraseProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Accessible emphasized hero headline phrase (`CONFLICT-06`).
+ * Uses Slate Blue (`#2F4E73`, 7.90:1 contrast on Pearl) paired with a decorative
+ * Soft Gold underline rule instead of low-contrast gold text on light backgrounds.
+ */
+export function PublicAccentPhrase({
+  children,
+  className,
+}: PublicAccentPhraseProps) {
+  return (
+    <span
+      className={cn(
+        "relative inline-block text-[var(--ph-color-slate-blue)]",
+        className,
+      )}
+    >
+      <span className="relative z-10">{children}</span>
+      <span
+        aria-hidden="true"
+        className="absolute right-0 bottom-0.5 left-0 z-0 h-[5px] rounded-full bg-[var(--ph-color-soft-gold)] opacity-75"
+      />
+    </span>
+  );
+}
+
+export interface PublicHeroProps {
+  eyebrow?: string;
+  title: React.ReactNode;
+  titleLevel?: Extract<HeadingLevel, "display" | "h1">;
+  description?: React.ReactNode;
+  tagline?: string;
+  meta?: React.ReactNode;
+  actions?: React.ReactNode;
+  searchBar?: React.ReactNode;
+  artwork?: React.ReactNode;
+  withWash?: boolean;
+  className?: string;
+}
+
+/**
+ * Reusable Public Website Hero supporting asymmetric split composition
+ * (copy left, bespoke botanical SVG right) and optional elevated search bar slot.
+ */
+export function PublicHero({
+  eyebrow,
+  title,
+  titleLevel = "h1",
+  description,
+  tagline,
+  meta,
+  actions,
+  searchBar,
+  artwork,
+  withWash = true,
+  className,
+}: PublicHeroProps) {
+  return (
+    <section
+      className={cn(
+        "relative w-full overflow-hidden bg-[var(--ph-color-pearl)] pt-8 pb-10 sm:pt-12 sm:pb-14",
+        withWash && "ph-hero-wash",
+        className,
+      )}
+    >
+      <Container>
+        <div
+          className={cn(
+            "grid items-center gap-8 lg:gap-10",
+            artwork ? "lg:grid-cols-12" : "grid-cols-1",
+          )}
+        >
+          <div
+            className={cn(
+              "flex flex-col items-start gap-4",
+              artwork ? "lg:col-span-7" : "max-w-3xl",
+            )}
+          >
+            {eyebrow && <PublicEyebrow>{eyebrow}</PublicEyebrow>}
+
+            <Heading level={titleLevel} tone="navy" className="max-w-2xl">
+              {title}
+            </Heading>
+
+            {description && (
+              <div className="max-w-xl">
+                {typeof description === "string" ? (
+                  <Text
+                    variant="body"
+                    tone="secondary"
+                    className="text-[16px] sm:text-[17px] leading-relaxed"
+                  >
+                    {description}
+                  </Text>
+                ) : (
+                  description
+                )}
+              </div>
+            )}
+
+            {tagline && (
+              <p className="inline-flex items-center gap-2 border-l-[3px] border-[var(--ph-color-soft-gold)] pl-3 text-[14px] font-semibold tracking-wide text-[var(--ph-color-slate-blue)]">
+                {tagline}
+              </p>
+            )}
+
+            {meta && (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[13px] font-medium text-[var(--ph-color-text-secondary)]">
+                {meta}
+              </div>
+            )}
+
+            {actions && (
+              <div className="mt-1 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+                {actions}
+              </div>
+            )}
+          </div>
+
+          {artwork && (
+            <div className="mx-auto w-full max-w-[240px] sm:max-w-[300px] lg:col-span-5 lg:max-w-[380px]">
+              {artwork}
+            </div>
+          )}
+        </div>
+
+        {searchBar && <div className="mt-7 sm:mt-9">{searchBar}</div>}
+      </Container>
+    </section>
+  );
+}

@@ -58,4 +58,25 @@
   --ph-breakpoint-lg: 1024px;
   --ph-breakpoint-xl: 1280px;
   --ph-breakpoint-2xl: 1536px;
+
+  /* Public Website Additive Tokens (PH-FE-002 — derived strictly from official 5-colour palette) */
+  --ph-ui-tint-slate-bg: color-mix(in srgb, var(--ph-color-slate-blue) 8%, var(--ph-color-surface-white));
+  --ph-ui-tint-slate-border: color-mix(in srgb, var(--ph-color-slate-blue) 18%, var(--ph-color-border));
+  --ph-ui-tint-gold-bg: color-mix(in srgb, var(--ph-color-soft-gold) 12%, var(--ph-color-surface-white));
+  --ph-ui-tint-gold-border: color-mix(in srgb, var(--ph-color-soft-gold) 30%, var(--ph-color-border));
+  --ph-ui-tint-pearl-elevated: color-mix(in srgb, var(--ph-color-pearl) 65%, var(--ph-color-surface-white));
+
+  /* Dark-Surface & Interactive Hover Tokens */
+  --ph-ui-navy-hover: color-mix(in srgb, var(--ph-color-midnight-navy) 86%, var(--ph-color-surface-white));
+  --ph-ui-navy-active: color-mix(in srgb, var(--ph-color-midnight-navy) 94%, black);
+  --ph-ui-slate-hover: color-mix(in srgb, var(--ph-color-slate-blue) 88%, black);
+  --ph-ui-gold-pill-bg: var(--ph-color-soft-gold);
+  --ph-ui-gold-pill-hover: color-mix(in srgb, var(--ph-color-soft-gold) 88%, var(--ph-color-midnight-navy));
+  --ph-ui-navy-divider: rgba(167, 183, 199, 0.25);
+  --ph-ui-navy-surface-subtle: rgba(255, 255, 255, 0.08);
+  --ph-ui-navy-backdrop: rgba(11, 31, 59, 0.55);
+
+  /* Soft Radial Hero Washes (official Slate Blue & Soft Gold low-opacity washes) */
+  --ph-ui-hero-wash-slate: radial-gradient(circle at 86% 32%, color-mix(in srgb, var(--ph-color-slate-blue) 13%, transparent) 0%, transparent 56%);
+  --ph-ui-hero-wash-gold: radial-gradient(circle at 72% 68%, color-mix(in srgb, var(--ph-color-soft-gold) 14%, transparent) 0%, transparent 50%);
 }
