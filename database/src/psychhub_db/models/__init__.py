@@ -54,6 +54,10 @@ from psychhub_db.models.engagements import (
     ConsentType,
     ConsentVersion,
     ConsentRecord,
+    EngagementObjective,
+    EngagementSessionSummary,
+    EngagementFollowUpActivity,
+    EngagementSharedResource,
 )
 
 # Domain 4 (cont): Bookings, Sessions & Video Conferencing
@@ -65,6 +69,8 @@ from psychhub_db.models.bookings import (
     MeetingParticipant,
     RecordingConsent,
     RecordingMetadata,
+    AvailabilityRule,
+    IdempotencyRecord,
 )
 
 # Domain 5: Payments, Subscriptions & Earnings
@@ -109,6 +115,7 @@ from psychhub_db.models.administration import (
     NotificationTemplateVersion,
     Notification,
     NotificationDelivery,
+    NotificationPreference,
     PlatformSetting,
     Announcement,
     AdministrativeAction,
@@ -171,6 +178,10 @@ __all__ = [
     "ConsentType",
     "ConsentVersion",
     "ConsentRecord",
+    "EngagementObjective",
+    "EngagementSessionSummary",
+    "EngagementFollowUpActivity",
+    "EngagementSharedResource",
     # Domain 4 (cont)
     "SlotReservation",
     "Booking",
@@ -179,6 +190,8 @@ __all__ = [
     "MeetingParticipant",
     "RecordingConsent",
     "RecordingMetadata",
+    "AvailabilityRule",
+    "IdempotencyRecord",
     # Domain 5
     "PaymentProvider",
     "Payment",
@@ -214,6 +227,7 @@ __all__ = [
     "NotificationTemplateVersion",
     "Notification",
     "NotificationDelivery",
+    "NotificationPreference",
     "PlatformSetting",
     "Announcement",
     "AdministrativeAction",

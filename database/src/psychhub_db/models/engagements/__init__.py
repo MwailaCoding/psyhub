@@ -125,6 +125,79 @@ class ConsentRecord(Base):
     user_agent: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
 
+class EngagementObjective(Base):
+    """Persisted collaborative goal within a therapeutic engagement relationship."""
+
+    __tablename__ = "engagement_objectives"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    relationship_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("client_professional_relationships.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    target_date: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    status: Mapped[str] = mapped_column(String(32), default="in_progress", server_default="in_progress", nullable=False)
+    milestones_json: Mapped[str] = mapped_column(Text, default="[]", server_default="[]", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+
+class EngagementSessionSummary(Base):
+    """Persisted non-EHR administrative session summary."""
+
+    __tablename__ = "engagement_session_summaries"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    relationship_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("client_professional_relationships.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("sessions.id", ondelete="CASCADE"), unique=True, nullable=False
+    )
+    attendance_status: Mapped[str] = mapped_column(String(32), nullable=False)
+    administrative_notes: Mapped[str] = mapped_column(Text, nullable=False)
+    action_items_json: Mapped[str] = mapped_column(Text, default="[]", server_default="[]", nullable=False)
+    recommended_next_interval_days: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+
+class EngagementFollowUpActivity(Base):
+    """Persisted non-EHR follow-up task assigned between sessions."""
+
+    __tablename__ = "engagement_follow_up_activities"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    relationship_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("client_professional_relationships.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    instructions: Mapped[str] = mapped_column(Text, nullable=False)
+    due_date: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    status: Mapped[str] = mapped_column(String(32), default="pending", server_default="pending", nullable=False)
+    client_reflections: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+
+class EngagementSharedResource(Base):
+    """Persisted resource allocation shared within a therapeutic relationship."""
+
+    __tablename__ = "engagement_shared_resources"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    relationship_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("client_professional_relationships.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    resource_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    shared_by_user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    therapist_note: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    shared_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+
 __all__ = [
     "ClientProfessionalRelationship",
     "IntakeForm",
@@ -134,4 +207,8 @@ __all__ = [
     "ConsentType",
     "ConsentVersion",
     "ConsentRecord",
+    "EngagementObjective",
+    "EngagementSessionSummary",
+    "EngagementFollowUpActivity",
+    "EngagementSharedResource",
 ]

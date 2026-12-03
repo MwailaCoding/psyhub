@@ -93,7 +93,7 @@ def test_alembic_check_command_clean_exit():
 def test_alembic_migration_chain_is_strictly_linear_single_root():
     """
     Verifies that the entire migration chain is strictly linear with a single base
-    and single head, with c3f20a6b1c03 as head revising b2e19f5a0b02.
+    and single head, with e5b21d8d3e05 as head revising d4a10c7c2d04 -> c3f20a6b1c03.
     """
     cfg = Config(str(ALEMBIC_INI_PATH))
     script_dir = ScriptDirectory.from_config(cfg)
@@ -101,9 +101,11 @@ def test_alembic_migration_chain_is_strictly_linear_single_root():
     bases = script_dir.get_bases()
     walk = [(r.revision, r.down_revision) for r in script_dir.walk_revisions()]
 
-    assert heads == ["c3f20a6b1c03"], f"Expected single head c3f20a6b1c03, got: {heads}"
+    assert heads == ["e5b21d8d3e05"], f"Expected single head e5b21d8d3e05, got: {heads}"
     assert bases == ["031e6e8c762e"], f"Expected single base 031e6e8c762e, got: {bases}"
     assert walk == [
+        ("e5b21d8d3e05", "d4a10c7c2d04"),
+        ("d4a10c7c2d04", "c3f20a6b1c03"),
         ("c3f20a6b1c03", "b2e19f5a0b02"),
         ("b2e19f5a0b02", "a1d08e4f9a01"),
         ("a1d08e4f9a01", "f2c06b2e8d00"),
