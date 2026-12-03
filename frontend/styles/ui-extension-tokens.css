@@ -1,0 +1,61 @@
+/*
+ * PsychHub Functional UI Extension Tokens
+ *
+ * GOVERNANCE NOTICE (PH-IMPL-001 / BRAND-DEC-06):
+ * - Core brand colours (--ph-color-*) live strictly in ./psychhub-tokens.css.
+ * - Tokens below are strictly functional UI/accessibility primitives (WCAG 2.2 AA
+ *   interactive input borders >= 3.0:1, semantic feedback alerts, restrained shadows,
+ *   and responsive typography clamp scales from Brand Guidelines §04).
+ * - They do NOT introduce additional brand palette colours and remain clearly
+ *   namespaced under --ph-ui-* for Lead Architect review (BRAND-DEC-06).
+ */
+
+:root {
+  /* Interactive Form Borders (WCAG 2.2 SC 1.4.11 >= 3.0:1 vs White & Pearl; see INC-08) */
+  --ph-ui-input-border: #5D6875;
+  --ph-ui-input-border-hover: #2F4E73;
+  --ph-ui-focus-ring: #2F4E73;
+  --ph-ui-focus-ring-offset: #FFFFFF;
+
+  /* Functional Semantic Status Tokens (Non-Brand Feedback States; WCAG 2.2 AA >= 4.5:1) */
+  --ph-ui-success-bg: #ECFDF3;
+  --ph-ui-success-border: #A6F4C5;
+  --ph-ui-success-text: #065F46;
+
+  --ph-ui-warning-bg: #FFFBEB;
+  --ph-ui-warning-border: #FDE68A;
+  --ph-ui-warning-text: #92400E;
+
+  --ph-ui-error-bg: #FEF2F2;
+  --ph-ui-error-border: #FECACA;
+  --ph-ui-error-text: #991B1B;
+
+  --ph-ui-destructive-bg: #B91C1C;
+  --ph-ui-destructive-hover: #991B1B;
+  --ph-ui-destructive-text: #FFFFFF;
+
+  --ph-ui-info-bg: #EFF6FF;
+  --ph-ui-info-border: #BFDBFE;
+  --ph-ui-info-text: #1E40AF;
+
+  /* Restrained Elevation Shadows (Guidelines §05) */
+  --ph-ui-shadow-sm: 0 1px 2px 0 rgba(11, 31, 59, 0.05);
+  --ph-ui-shadow-md: 0 4px 12px -2px rgba(11, 31, 59, 0.08), 0 2px 4px -2px rgba(11, 31, 59, 0.04);
+  --ph-ui-shadow-lg: 0 12px 28px -4px rgba(11, 31, 59, 0.12), 0 4px 10px -4px rgba(11, 31, 59, 0.06);
+
+  /* Responsive Type Scale (Brand Guidelines §04 ranges) */
+  --ph-type-display: clamp(3rem, 2.4rem + 1.8vw, 4rem);       /* 48px - 64px */
+  --ph-type-h1: clamp(2.25rem, 1.95rem + 0.9vw, 2.75rem);     /* 36px - 44px */
+  --ph-type-h2: clamp(1.75rem, 1.5rem + 0.75vw, 2.25rem);     /* 28px - 36px */
+  --ph-type-h3: clamp(1.375rem, 1.2rem + 0.5vw, 1.75rem);     /* 22px - 28px */
+  --ph-type-h4: clamp(1.125rem, 1.05rem + 0.25vw, 1.375rem);  /* 18px - 22px */
+  --ph-type-body: clamp(0.9375rem, 0.91rem + 0.12vw, 1.0625rem); /* 15px - 17px */
+  --ph-type-supporting: clamp(0.8125rem, 0.8rem + 0.06vw, 0.875rem); /* 13px - 14px */
+
+  /* Layout Breakpoint Reference Constants */
+  --ph-breakpoint-sm: 640px;
+  --ph-breakpoint-md: 768px;
+  --ph-breakpoint-lg: 1024px;
+  --ph-breakpoint-xl: 1280px;
+  --ph-breakpoint-2xl: 1536px;
+}

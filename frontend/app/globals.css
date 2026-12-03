@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "../styles/psychhub-tokens.css";
+@import "../styles/ui-extension-tokens.css";
+
+@theme inline {
+  /* Core Brand Colours (5-colour system) */
+  --color-brand-navy: var(--ph-color-midnight-navy);
+  --color-brand-slate: var(--ph-color-slate-blue);
+  --color-brand-gold: var(--ph-color-soft-gold);
+  --color-brand-pearl: var(--ph-color-pearl);
+  --color-brand-cool-grey: var(--ph-color-cool-grey);
+
+  /* Functional Interface Neutrals */
+  --color-text-primary: var(--ph-color-text-primary);
+  --color-text-secondary: var(--ph-color-text-secondary);
+  --color-surface-white: var(--ph-color-surface-white);
+  --color-surface-muted: var(--ph-color-surface-muted);
+  --color-border-default: var(--ph-color-border);
+  --color-border-input: var(--ph-ui-input-border);
+
+  /* Typography */
+  --font-display: var(--ph-font-display);
+  --font-sans: var(--ph-font-body);
+
+  /* Border Radii */
+  --radius-sm: var(--ph-radius-sm);
+  --radius-md: var(--ph-radius-md);
+  --radius-lg: var(--ph-radius-lg);
+  --radius-xl: var(--ph-radius-xl);
+}
+
+@layer base {
+  html {
+    background-color: var(--ph-color-pearl);
+    color: var(--ph-color-text-primary);
+    font-family: var(--ph-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ph-color-pearl);
+    color: var(--ph-color-text-primary);
+    font-family: var(--ph-font-body);
+    font-size: var(--ph-type-body);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--ph-font-display);
+    color: var(--ph-color-midnight-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ph-ui-focus-ring);
+    outline-offset: 2px;
+  }
+}

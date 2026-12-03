@@ -1,0 +1,45 @@
+{
+  "brand": "PsychHub",
+  "tagline": "Learn \u2022 Connect \u2022 Thrive",
+  "version": "1.0",
+  "palette": [
+    {
+      "name": "Midnight Navy",
+      "hex": "#0B1F3B",
+      "rgb": "11,31,59",
+      "role": "Primary"
+    },
+    {
+      "name": "Slate Blue",
+      "hex": "#2F4E73",
+      "rgb": "47,78,115",
+      "role": "Secondary"
+    },
+    {
+      "name": "Soft Gold",
+      "hex": "#D4A94F",
+      "rgb": "212,169,79",
+      "role": "Accent"
+    },
+    {
+      "name": "Pearl",
+      "hex": "#F8F6EF",
+      "rgb": "248,246,239",
+      "role": "Primary light surface"
+    },
+    {
+      "name": "Cool Grey",
+      "hex": "#A7B7C7",
+      "rgb": "167,183,199",
+      "role": "Supporting neutral"
+    }
+  ],
+  "typography": {
+    "display": "Manrope",
+    "body_and_ui": "Inter"
+  },
+  "appearance": "Hybrid: light customer experience with selective dark navy sections",
+  "gold_usage": "Accent only",
+  "photography": "Authentic, inclusive, natural and professional",
+  "status": "Approved direction; values to be verified against final master vector"
+}

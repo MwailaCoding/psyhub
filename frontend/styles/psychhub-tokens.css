@@ -1,0 +1,73 @@
+/*
+ * PsychHub Official Brand Design Tokens — Frontend CSS Foundation
+ * Source: PsychHub_Final_Brand_System_v1 (4).zip
+ *   - 04_Brand_Foundations/official_palette.json (v1.0)
+ *   - 05_Design_Tokens/design-tokens.json
+ *   - 05_Design_Tokens/psychhub-tokens.css (preserved verbatim at ./psychhub-tokens.source.css)
+ *   - 03_Brand_Guidelines/PsychHub_Brand_Guidelines_v1.0.pdf
+ *
+ * GOVERNANCE NOTICE:
+ * - Every value below is transcribed directly from the supplied v1.0 brand tokens.
+ * - No unapproved colors, status palettes, shadows, or breakpoints have been invented.
+ * - Working brand palette hex values remain subject to final verification against the
+ *   designer-approved master vector artwork before final public release (README.txt, §03, §12).
+ * - Do NOT use --ph-color-soft-gold or --ph-color-cool-grey for text on Pearl or White
+ *   surfaces (WCAG 2.2 AA contrast failure: 2.03:1 / 2.19:1 and 1.90:1).
+ */
+
+:root {
+  /* ========================================================================
+   * 1. Core Brand Palette (Source: official_palette.json, design-tokens.json, psychhub-tokens.css)
+   * ======================================================================== */
+  --ph-color-midnight-navy: #0B1F3B; /* Primary — rgb(11, 31, 59) */
+  --ph-color-slate-blue: #2F4E73;    /* Secondary — rgb(47, 78, 115) */
+  --ph-color-soft-gold: #D4A94F;     /* Accent only — rgb(212, 169, 79) */
+  --ph-color-pearl: #F8F6EF;         /* Primary light surface — rgb(248, 246, 239) */
+  --ph-color-cool-grey: #A7B7C7;     /* Supporting neutral — rgb(167, 183, 199) */
+
+  /* ========================================================================
+   * 2. Functional Interface Neutrals (Source: design-tokens.json, psychhub-tokens.css, Guidelines §03)
+   * ======================================================================== */
+  --ph-color-text-primary: #172335;
+  --ph-color-text-secondary: #5D6875;
+  --ph-color-surface-white: #FFFFFF;
+  --ph-color-surface-muted: #F1F3F5;
+  --ph-color-border: #E1E5EA;        /* Maps to design-tokens.json: color.border.default */
+
+  /* ========================================================================
+   * 3. Typography Families & Weights (Source: design-tokens.json, psychhub-tokens.css, Guidelines §04)
+   * Note: Manrope and Inter font binaries are NOT bundled in v1.0; load via next/font/google or self-hosted WOFF2.
+   * ======================================================================== */
+  --ph-font-display: 'Manrope', sans-serif;
+  --ph-font-body: 'Inter', sans-serif;
+
+  /* Manrope approved weights: 400, 500, 600, 700, 800 */
+  /* Inter approved weights:   400, 500, 600, 700 */
+  --ph-font-weight-regular: 400;
+  --ph-font-weight-medium: 500;
+  --ph-font-weight-semibold: 600;
+  --ph-font-weight-bold: 700;
+  --ph-font-weight-extrabold: 800; /* Display (Manrope) only */
+
+  /* ========================================================================
+   * 4. Spacing Scale (Source: design-tokens.json: spacing.*)
+   * ======================================================================== */
+  --ph-space-1: 4px;
+  --ph-space-2: 8px;
+  --ph-space-3: 12px;
+  --ph-space-4: 16px;
+  --ph-space-5: 20px;
+  --ph-space-6: 24px;
+  --ph-space-8: 32px;
+  --ph-space-10: 40px;
+  --ph-space-12: 48px;
+  --ph-space-16: 64px;
+
+  /* ========================================================================
+   * 5. Border Radius Scale (Source: design-tokens.json: radius.*)
+   * ======================================================================== */
+  --ph-radius-sm: 6px;
+  --ph-radius-md: 10px;
+  --ph-radius-lg: 16px;
+  --ph-radius-xl: 24px;
+}

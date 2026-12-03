@@ -1,0 +1,66 @@
+{
+  "color": {
+    "brand": {
+      "midnightNavy": "#0B1F3B",
+      "slateBlue": "#2F4E73",
+      "softGold": "#D4A94F",
+      "pearl": "#F8F6EF",
+      "coolGrey": "#A7B7C7"
+    },
+    "text": {
+      "primary": "#172335",
+      "secondary": "#5D6875"
+    },
+    "surface": {
+      "white": "#FFFFFF",
+      "muted": "#F1F3F5"
+    },
+    "border": {
+      "default": "#E1E5EA"
+    }
+  },
+  "typography": {
+    "display": {
+      "family": "Manrope",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ]
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  },
+  "spacing": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "16": "64px"
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "16px",
+    "xl": "24px"
+  },
+  "appearance": {
+    "mode": "hybrid",
+    "goldUsage": "accent",
+    "photography": "authentic"
+  }
+}

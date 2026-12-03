@@ -50,7 +50,7 @@ backups/
 uploads/
 brand_source/
 docs/references/
-frontend/
+!frontend/lib/
 
 # IDE & OS
 .idea/
