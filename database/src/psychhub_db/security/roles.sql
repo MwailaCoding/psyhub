@@ -154,14 +154,13 @@ DECLARE
     tbl text;
     sensitive_tables text[] := ARRAY[
         'safeguarding_cases',
-        'safeguarding_case_assignments',
+        'safeguarding_assignments',
         'safeguarding_events',
-        'safeguarding_evidence_references',
+        'safeguarding_evidence',
         'intake_submissions',
         'intake_responses',
         'auth_sessions',
         'email_verifications',
-        'password_resets',
         'security_events',
         'credential_documents'
     ];

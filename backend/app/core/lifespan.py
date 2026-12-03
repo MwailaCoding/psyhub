@@ -19,6 +19,7 @@ from backend.app.core.config import AppEnvironment, AppSettings, get_settings
 from backend.app.core.database import (
     init_engine_from_settings,
     register_pool_listeners,
+    set_backend_engine,
     verify_database_connection,
 )
 from backend.app.core.logging import setup_logging
@@ -84,8 +85,12 @@ async def app_lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
             fallback_engine = create_engine("sqlite:///:memory:")
             verify_database_connection(fallback_engine)
             register_pool_listeners(fallback_engine)
+            set_backend_engine(fallback_engine)
             app.state.db_engine = fallback_engine
-            app_logger.warning("Falling back to in-memory SQLite engine for local dev/test startup.")
+            app_logger.critical(
+                "DATABASE UNAVAILABLE: Falling back to ephemeral in-memory SQLite for %s startup.",
+                env_val,
+            )
     else:
         verify_database_connection(existing_engine)
 
