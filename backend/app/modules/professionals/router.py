@@ -113,6 +113,7 @@ async def get_credential_upload_url(
         file_name=payload.file_name,
         content_type=payload.mime_type,
         file_size_bytes=payload.file_size_bytes,
+        sha256_checksum=payload.sha256_checksum,
     )
     return PresignedUploadResponseDTO(**res)
 
@@ -502,9 +503,11 @@ def _build_profile_dto(db: Session, profile) -> ProfessionalProfileDTO:
     return ProfessionalProfileDTO(
         id=profile.id,
         user_id=profile.user_id,
+        slug=getattr(profile, "slug", None),
         professional_title=profile.professional_title,
         headline=profile.headline,
         bio=profile.bio,
+        avatar_url=getattr(profile, "avatar_url", None),
         consultation_duration_minutes=profile.consultation_duration_minutes,
         default_hourly_rate=profile.default_hourly_rate,
         currency=profile.currency,
@@ -543,12 +546,16 @@ def update_my_profile(
     db: Session = Depends(get_db),
 ):
     profile = ProfessionalServiceManager.get_or_create_profile(db, principal.id)
+    if payload.slug is not None:
+        profile.slug = payload.slug
     if payload.professional_title is not None:
         profile.professional_title = payload.professional_title
     if payload.headline is not None:
         profile.headline = payload.headline
     if payload.bio is not None:
         profile.bio = payload.bio
+    if payload.avatar_url is not None:
+        profile.avatar_url = payload.avatar_url
     if payload.consultation_duration_minutes is not None:
         profile.consultation_duration_minutes = payload.consultation_duration_minutes
     if payload.default_hourly_rate is not None:

@@ -8,6 +8,7 @@ Submodules:
 
 from __future__ import annotations
 
+from backend.app.core.storage.local import LocalDiskStorageProvider
 from backend.app.core.storage.mock import MockStorageProvider, get_storage_provider
 from backend.app.core.storage.provider import (
     ALLOWED_CREDENTIAL_MIME_TYPES,
@@ -37,6 +38,7 @@ __all__ = [
     "validate_credential_upload",
     "StorageProviderProtocol",
     "CloudflareR2StorageProvider",
+    "LocalDiskStorageProvider",
     "MockStorageProvider",
     "get_storage_provider",
 ]

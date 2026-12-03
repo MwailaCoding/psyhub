@@ -13,6 +13,7 @@ import logging
 from typing import Any, Callable, Dict, Optional
 from uuid import UUID
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.modules.communication.schemas import DeliveryStatusEnum, NotificationPriorityTier
@@ -20,6 +21,12 @@ from backend.app.modules.communication.service import (
     communication_service,
     compute_backoff_delay,
 )
+from backend.app.modules.communication.transports import (
+    get_email_transport,
+    get_sms_transport,
+)
+from psychhub_db.models.administration import Notification, NotificationDelivery
+from psychhub_db.models.identity import User
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +50,7 @@ async def task_dispatch_notification(
     attempt: int = 1,
     priority: NotificationPriorityTier = NotificationPriorityTier.HIGH,
 ) -> bool:
-    """Asynchronously delivers a notification via external gateway with simulated transport."""
+    """Asynchronously delivers a notification via configured Email/SMS transport."""
     max_attempts_map = {
         NotificationPriorityTier.CRITICAL: 5,
         NotificationPriorityTier.HIGH: 3,
@@ -52,31 +59,59 @@ async def task_dispatch_notification(
     }
     max_attempts = max_attempts_map.get(priority, 3)
 
-    logger.info(
-        "Executing delivery attempt %d/%d for notification %s via %s",
-        attempt,
-        max_attempts,
-        notification_id,
-        channel,
-    )
+    notif = db.get(Notification, notification_id)
+    if not notif:
+        logger.warning("Notification %s not found during delivery dispatch.", notification_id)
+        return False
+
+    user = db.get(User, notif.user_id)
+    delivery = db.execute(
+        select(NotificationDelivery).where(
+            NotificationDelivery.notification_id == notification_id,
+            NotificationDelivery.channel == channel,
+        )
+    ).scalar_one_or_none()
 
     try:
-        # Simulate gateway dispatch
-        await asyncio.sleep(0.01)
+        provider_ref: Optional[str] = None
+        if channel == "email" and user:
+            res = get_email_transport().send_email(
+                to_email=user.email,
+                subject=notif.title,
+                text_body=notif.body,
+            )
+            if not res.success:
+                raise RuntimeError(res.error_details or "Email delivery failed")
+            provider_ref = res.provider_reference
+        elif channel == "sms" and user and user.phone_number:
+            res = get_sms_transport().send_sms(
+                to_phone=user.phone_number,
+                message=notif.body,
+            )
+            if not res.success:
+                raise RuntimeError(res.error_details or "SMS delivery failed")
+            provider_ref = res.provider_reference
+
+        if delivery:
+            delivery.delivery_status = DeliveryStatusEnum.SENT.value
+            delivery.provider_reference = provider_ref
+            delivery.attempted_at = datetime.now(timezone.utc)
+            db.flush()
         return True
     except Exception as exc:
         logger.warning(
-            "Delivery attempt %d failed for notification %s via %s: %s",
+            "Delivery attempt %d/%d failed for notification %s via %s: %s",
             attempt,
+            max_attempts,
             notification_id,
             channel,
             exc,
         )
-        if attempt < max_attempts:
-            delay = compute_backoff_delay(attempt=attempt)
-            logger.info("Scheduling retry in %.2fs (backoff with jitter)", delay)
-        else:
-            logger.error("Exhausted all %d attempts for notification %s. Routing to DLQ.", max_attempts, notification_id)
+        if delivery:
+            delivery.delivery_status = DeliveryStatusEnum.FAILED.value
+            delivery.error_details = str(exc)[:500]
+            delivery.attempted_at = datetime.now(timezone.utc)
+            db.flush()
         return False
 
 

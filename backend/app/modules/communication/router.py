@@ -137,6 +137,20 @@ def mark_all_notifications_read(
     return action_response(message=f"Marked {updated_count} notifications as read.")
 
 
+@router.get(
+    "/preferences",
+    response_model=StandardResponse[List[dict]],
+    status_code=status.HTTP_200_OK,
+    summary="List persisted notification channel preferences for authenticated user",
+)
+def get_preferences(
+    db: Session = Depends(get_db),
+    principal: AuthenticatedPrincipal = Depends(require_active_principal),
+):
+    prefs = communication_service.get_notification_preferences(db=db, principal=principal)
+    return success_response(data=prefs)
+
+
 @router.put(
     "/preferences",
     response_model=StandardResponse[dict],
