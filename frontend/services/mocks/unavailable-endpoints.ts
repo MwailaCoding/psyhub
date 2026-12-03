@@ -10,9 +10,10 @@ import { assertDevMockAllowed } from "./guard";
  * Development-Only Mock Adapters for Unavailable / Unimplemented Backend Endpoints
  *
  * Documented in PH-IMPL-003 (BACKEND_AUDIT.md & FEATURE_CAPABILITY_MATRIX.md):
- * - GET /api/v1/professionals/categories (seeded in DB only; no router endpoint)
- * - GET /api/v1/administration/dashboard/kpis (admin KPI endpoints not yet built)
+ * - GET /api/v1/professionals/categories (seeded in DB only; no router endpoint -> 404)
+ * - GET /api/v1/administration/dashboard/kpis (admin KPI endpoints not yet built -> 404)
  * - GET /api/v1/communication/preferences (only PUT /preferences exists as a no-op stub)
+ * - POST /api/v1/public/contact & GET /api/v1/public/faqs (missing -> 404; see ./public-website.ts)
  *
  * Every response carries `source: "dev-mock"` so callers can visually badge it
  * and never mistake mock data for live PostgreSQL data.

@@ -113,3 +113,13 @@ export interface PaginatedApiResult<T> {
   meta?: ResponseMeta;
   source: "live" | "dev-mock";
 }
+
+export interface FilterCapabilityMetadata<
+  TSupported extends string = string,
+  TIgnored extends string = string,
+  TUnsupported extends string = string,
+> {
+  readonly supported: readonly TSupported[];
+  readonly ignoredByBackend: readonly TIgnored[];
+  readonly unsupportedByBackend: readonly TUnsupported[];
+}
