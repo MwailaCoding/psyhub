@@ -113,6 +113,41 @@ ROLE_PERMISSIONS_MAP = MappingProxyType({
         "payout:batch:approve",
         "finance:audit:read",
     }),
+    "finance_manager": frozenset({
+        "finance:ledger:read",
+        "payout:batch:create",
+        "payout:batch:approve",
+        "finance:audit:read",
+    }),
+    "content_moderator": frozenset({
+        "forum:read",
+        "forum:moderate",
+        "review:moderate",
+        "user_flag:review",
+        "moderation:case:manage",
+    }),
+    "operations_director": frozenset({
+        "admin:operations:read",
+        "audit:security_events:read",
+        "communication:template:manage",
+    }),
+    "communications_specialist": frozenset({
+        "communication:template:manage",
+        "communication:announcement:manage",
+    }),
+    "complaints_officer": frozenset({
+        "complaints:review",
+        "support_ticket:manage",
+    }),
+    "admin": frozenset({
+        "identity:read:all",
+        "identity:status:write",
+        "admin:all",
+    }),
+    "learner": frozenset({
+        "programme:enrol:self",
+        "programme:read:enrolled",
+    }),
     "platform_admin": frozenset({
         "identity:read:all",
         "identity:status:write",

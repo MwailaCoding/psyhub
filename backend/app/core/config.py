@@ -349,6 +349,21 @@ class SmsConfig(BaseModel):
     africastalking_from: str = Field(default="PSYCHHUB", description="Alphanumeric sender ID")
 
 
+class TelehealthConfig(BaseModel):
+    """Jitsi live teleconsultation JWT signing and room configuration."""
+
+    model_config = ConfigDict(frozen=True)
+
+    jitsi_domain: str = Field(default="meet.psychhub.co.ke")
+    jitsi_issuer: str = Field(default="psychhub-api-auth")
+    jitsi_audience: str = Field(default="psychhub-jitsi-cluster")
+    jitsi_jwt_secret: SecretStr = Field(
+        default=SecretStr("psychhub-dev-telehealth-jwt-secret-key-32chars"),
+        description="HS256 secret shared with Jitsi Meet deployment",
+    )
+    token_validity_seconds: int = Field(default=5400, ge=300, le=14400)
+
+
 class LoggingConfig(BaseModel):
     """Observability, telemetry, and structured logging configuration."""
 
@@ -420,6 +435,7 @@ class AppSettings(BaseSettings):
     mpesa: MpesaConfig = Field(default_factory=MpesaConfig)
     email: EmailConfig = Field(default_factory=EmailConfig)
     sms: SmsConfig = Field(default_factory=SmsConfig)
+    telehealth: TelehealthConfig = Field(default_factory=TelehealthConfig)
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
 
     @model_validator(mode="before")
@@ -677,6 +693,24 @@ class AppSettings(BaseSettings):
                 log_dict["sentry_dsn"] = sentry
             if log_dict:
                 data["logging"] = log_dict
+
+        # 10. Telehealth / Jitsi Slice
+        if "telehealth" not in data or not isinstance(data.get("telehealth"), dict):
+            th_dict: Dict[str, Any] = dict(data.get("telehealth")) if isinstance(data.get("telehealth"), dict) else {}
+            j_dom = _get_val("JITSI_DOMAIN")
+            if j_dom:
+                th_dict["jitsi_domain"] = j_dom
+            j_iss = _get_val("JITSI_ISSUER")
+            if j_iss:
+                th_dict["jitsi_issuer"] = j_iss
+            j_aud = _get_val("JITSI_AUDIENCE")
+            if j_aud:
+                th_dict["jitsi_audience"] = j_aud
+            j_sec = _get_val("JITSI_JWT_SECRET")
+            if j_sec:
+                th_dict["jitsi_jwt_secret"] = j_sec
+            if th_dict:
+                data["telehealth"] = th_dict
 
         return data
 

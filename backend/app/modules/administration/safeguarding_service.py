@@ -332,17 +332,27 @@ class SafeguardingService:
                     message=f"Safeguarding case '{case_id}' not found.",
                 )
 
-        if access_reason and len(access_reason.strip()) >= 10:
-            log_sensitive_access_event(
-                db=db,
-                accessor_user_id=principal.id,
-                accessor_role="safeguarding_lead" if is_lead else "safeguarding_officer",
-                target_data_domain="safeguarding",
-                target_record_id=case.id,
-                access_reason=access_reason,
-                ip_address=ip_address,
-                action_type="read",
+        if access_reason is not None and len(access_reason.strip()) < 10:
+            raise ValidationError(
+                code="ERR_ACCESS_REASON_REQUIRED",
+                message="Sensitive access justification must be at least 10 characters when supplied.",
             )
+
+        effective_reason = (
+            access_reason.strip()
+            if access_reason and len(access_reason.strip()) >= 10
+            else "Authorized safeguarding unit case detail inspection"
+        )
+        log_sensitive_access_event(
+            db=db,
+            accessor_user_id=principal.id,
+            accessor_role="safeguarding_lead" if is_lead else "safeguarding_officer",
+            target_data_domain="safeguarding",
+            target_record_id=case.id,
+            access_reason=effective_reason,
+            ip_address=ip_address,
+            action_type="read",
+        )
 
         return self._case_to_dto(db, case)
 

@@ -56,6 +56,8 @@ from psychhub_db.models.identity import User
 
 logger = logging.getLogger(__name__)
 
+from backend.app.core.config import AppEnvironment, get_settings
+
 # JWT Configuration Defaults
 JITSI_ISSUER = "psychhub-api-auth"
 JITSI_AUDIENCE = "psychhub-jitsi-cluster"
@@ -63,6 +65,24 @@ JITSI_DOMAIN = "meet.psychhub.co.ke"
 JWT_ALGORITHM = "HS256"
 JWT_SECRET = "psychhub-dev-telehealth-jwt-secret-key-32chars"
 TOKEN_VALIDITY_SECONDS = 5400  # 90 minutes
+
+
+def _resolve_jitsi_config():
+    settings = get_settings()
+    th = getattr(settings, "telehealth", None)
+    issuer = getattr(th, "jitsi_issuer", JITSI_ISSUER)
+    audience = getattr(th, "jitsi_audience", JITSI_AUDIENCE)
+    domain = getattr(th, "jitsi_domain", JITSI_DOMAIN)
+    validity = getattr(th, "token_validity_seconds", TOKEN_VALIDITY_SECONDS)
+    secret_obj = getattr(th, "jitsi_jwt_secret", None)
+    secret = secret_obj.get_secret_value() if secret_obj else JWT_SECRET
+    if settings.app_env in (AppEnvironment.STAGING, AppEnvironment.PRODUCTION) and (
+        not secret or secret == JWT_SECRET or len(secret) < 32
+    ):
+        raise PermissionDeniedError(
+            "Live telehealth JWT secret is not securely configured for staging/production."
+        )
+    return issuer, audience, domain, secret, validity
 
 
 # =============================================================================
@@ -199,10 +219,11 @@ class LiveSessionService:
         is_moderator = (principal.id == session_obj.professional_user_id)
         participant_role = "host" if is_moderator else "participant"
 
+        issuer, audience, domain, secret, validity = _resolve_jitsi_config()
         now = datetime.now(timezone.utc)
         iat = int(now.timestamp())
         nbf = iat - 60
-        exp = iat + TOKEN_VALIDITY_SECONDS
+        exp = iat + validity
         expires_at = datetime.fromtimestamp(exp, tz=timezone.utc)
 
         # Record participant telemetry
@@ -225,9 +246,9 @@ class LiveSessionService:
 
         # Construct Jitsi JWT Claims per BE-WS09 §4.2
         claims = {
-            "iss": JITSI_ISSUER,
-            "aud": JITSI_AUDIENCE,
-            "sub": JITSI_DOMAIN,
+            "iss": issuer,
+            "aud": audience,
+            "sub": domain,
             "room": meeting.room_name,
             "iat": iat,
             "nbf": nbf,
@@ -248,12 +269,12 @@ class LiveSessionService:
             "moderator": is_moderator,
         }
 
-        token = jwt.encode(claims, JWT_SECRET, algorithm=JWT_ALGORITHM)
+        token = jwt.encode(claims, secret, algorithm=JWT_ALGORITHM)
 
         return JoinTokenResponseDTO(
             session_id=session_obj.id,
             room_name=meeting.room_name,
-            jitsi_domain=JITSI_DOMAIN,
+            jitsi_domain=domain,
             jwt_token=token,
             expires_at=expires_at,
             participant_role=participant_role,

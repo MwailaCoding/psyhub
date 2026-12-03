@@ -101,6 +101,9 @@ OPERATIONAL_STAFF_ROLES = {
     "safeguarding_lead",
     "safeguarding_officer",
     "financial_controller",
+    "finance_manager",
+    "operations_director",
+    "communications_specialist",
 }
 
 
@@ -1705,6 +1708,17 @@ class AdministrationService(IAdministrationDomainService):
         principal: AuthenticatedPrincipal,
     ) -> ComplaintDTO:
         """Ingests a formal grievance against a platform participant."""
+        is_staff = (
+            principal.has_role("platform_admin")
+            or principal.has_role("complaints_officer")
+            or principal.has_role("compliance_officer")
+            or principal.has_role("support_agent")
+        )
+        if payload.complainant_user_id and payload.complainant_user_id != principal.id and not is_staff:
+            raise AuthorizationError(
+                code="FORBIDDEN",
+                message="Non-staff callers cannot file complaints on behalf of another user.",
+            )
         complainant_id = payload.complainant_user_id or principal.id
         if complainant_id == payload.respondent_user_id:
             raise ValidationError(
