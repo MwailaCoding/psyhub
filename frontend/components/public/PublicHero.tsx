@@ -58,14 +58,14 @@ export function PublicAccentPhrase({
   return (
     <span
       className={cn(
-        "relative inline-block text-[var(--ph-color-slate-blue)]",
+        "relative inline-block pb-1.5 text-[var(--ph-color-slate-blue)]",
         className,
       )}
     >
       <span className="relative z-10">{children}</span>
       <span
         aria-hidden="true"
-        className="absolute right-0 bottom-0.5 left-0 z-0 h-[5px] rounded-full bg-[var(--ph-color-soft-gold)] opacity-75"
+        className="absolute right-0 bottom-0 left-0 z-0 h-[4px] rounded-full bg-[var(--ph-color-soft-gold)] opacity-85"
       />
     </span>
   );
