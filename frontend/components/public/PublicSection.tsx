@@ -19,21 +19,21 @@ export interface PublicSectionProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const SURFACE_CLASSES: Record<PublicSectionSurface, string> = {
-  pearl: "bg-[var(--ph-color-pearl)] text-[var(--ph-color-text-primary)]",
+  pearl: "bg-[var(--ph-color-pearl)] text-[var(--ph-color-text-primary)] ph-page-aura",
   white:
     "bg-[var(--ph-color-surface-white)] text-[var(--ph-color-text-primary)]",
   navy: "bg-[var(--ph-color-midnight-navy)] text-[var(--ph-color-surface-white)]",
   "gold-tint":
-    "bg-[var(--ph-ui-tint-gold-bg)] text-[var(--ph-color-text-primary)]",
+    "ph-glass-gold text-[var(--ph-color-text-primary)]",
   "slate-tint":
-    "bg-[var(--ph-ui-tint-slate-bg)] text-[var(--ph-color-text-primary)]",
+    "ph-glass-slate text-[var(--ph-color-text-primary)]",
 };
 
 const SPACING_CLASSES: Record<PublicSectionSpacing, string> = {
   none: "py-0",
-  sm: "py-6 sm:py-8",
-  md: "py-10 sm:py-12",
-  lg: "py-12 sm:py-16",
+  sm: "py-4 sm:py-5",
+  md: "py-5 sm:py-7",
+  lg: "py-7 sm:py-10",
 };
 
 /**

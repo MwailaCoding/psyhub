@@ -61,7 +61,7 @@ export function PublicSearchBar({
       role="search"
       onSubmit={handleFormSubmit}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-[var(--ph-radius-xl)] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-2 shadow-[var(--ph-ui-shadow-md)] sm:flex-row sm:items-center sm:rounded-full sm:pl-4",
+        "ph-glass-pill flex w-full flex-col gap-2 rounded-[var(--ph-radius-xl)] p-2 transition-shadow focus-within:border-[var(--ph-color-slate-blue)] focus-within:shadow-lg sm:flex-row sm:items-center sm:rounded-full sm:pl-4",
         className,
       )}
     >

@@ -104,10 +104,10 @@ export function PublicAccordion({
           <div
             key={item.id}
             className={cn(
-              "rounded-[var(--ph-radius-lg)] border bg-[var(--ph-color-surface-white)] transition-colors",
+              "ph-glass-card rounded-[var(--ph-radius-lg)] transition-all duration-200",
               isOpen
-                ? "border-[var(--ph-ui-tint-slate-border)] shadow-[var(--ph-ui-shadow-sm)]"
-                : "border-[var(--ph-color-border)]",
+                ? "border-[var(--ph-ui-tint-slate-border)] shadow-[var(--ph-ui-shadow-md)]"
+                : "hover:border-[var(--ph-color-slate-blue)]/40",
             )}
           >
             <h3 className="m-0">

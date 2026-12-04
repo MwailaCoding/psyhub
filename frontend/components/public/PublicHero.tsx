@@ -105,21 +105,33 @@ export function PublicHero({
   return (
     <section
       className={cn(
-        "relative w-full overflow-hidden bg-[var(--ph-color-pearl)] pt-8 pb-10 sm:pt-12 sm:pb-14",
+        "relative w-full overflow-hidden bg-[var(--ph-color-pearl)] pt-5 pb-6 sm:pt-7 sm:pb-8",
         withWash && "ph-hero-wash",
         className,
       )}
     >
-      <Container>
+      {withWash && (
+        <>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 right-[8%] h-72 w-72 rounded-full bg-[var(--ph-color-slate-blue)]/14 blur-3xl"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 right-[22%] h-64 w-64 rounded-full bg-[var(--ph-color-soft-gold)]/18 blur-3xl"
+          />
+        </>
+      )}
+      <Container className="relative z-10">
         <div
           className={cn(
-            "grid items-center gap-8 lg:gap-10",
+            "grid items-center gap-6 lg:gap-8",
             artwork ? "lg:grid-cols-12" : "grid-cols-1",
           )}
         >
           <div
             className={cn(
-              "flex flex-col items-start gap-4",
+              "flex flex-col items-start gap-3",
               artwork ? "lg:col-span-7" : "max-w-3xl",
             )}
           >
@@ -135,7 +147,7 @@ export function PublicHero({
                   <Text
                     variant="body"
                     tone="secondary"
-                    className="text-[16px] sm:text-[17px] leading-relaxed"
+                    className="text-[15px] sm:text-[16px] leading-relaxed"
                   >
                     {description}
                   </Text>
@@ -152,7 +164,7 @@ export function PublicHero({
             )}
 
             {meta && (
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[13px] font-medium text-[var(--ph-color-text-secondary)]">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 text-[13px] font-medium text-[var(--ph-color-text-secondary)]">
                 {meta}
               </div>
             )}
@@ -165,13 +177,13 @@ export function PublicHero({
           </div>
 
           {artwork && (
-            <div className="mx-auto w-full max-w-[240px] sm:max-w-[300px] lg:col-span-5 lg:max-w-[380px]">
+            <div className="mx-auto w-full max-w-[220px] sm:max-w-[260px] lg:col-span-5 lg:max-w-[330px]">
               {artwork}
             </div>
           )}
         </div>
 
-        {searchBar && <div className="mt-7 sm:mt-9">{searchBar}</div>}
+        {searchBar && <div className="mt-5 sm:mt-6">{searchBar}</div>}
       </Container>
     </section>
   );

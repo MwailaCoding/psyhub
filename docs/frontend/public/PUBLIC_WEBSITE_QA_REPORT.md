@@ -41,4 +41,8 @@
 1. **`next/font/google` build crash**: Fixed by migrating `frontend/app/layout.tsx` to self-hosted `@fontsource/manrope` and `@fontsource/inter`.
 2. **Hero underline descender overlap (Gate C)**: Fixed via bottom padding (`pb-1.5`) on `PublicAccentPhrase` (`g`, `p`, `y` clear the gold rule cleanly).
 3. **`brand-quarantine.test.ts` static prose scan**: Replaced literal `localStorage`/`sessionStorage` tokens in `PrivacyPageView` prose with `"browser web storage"`.
-4. **Test integration timeout under parallel suite contention**: Confirmed `backend-connection.test.ts` passes cleanly in `279ms`–`367ms` with adequate timeout (`--testTimeout=15000`).
+4. **Test integration timeout under parallel suite contention**: Confirmed `backend-connection.test.ts` passes cleanly in `127ms`–`367ms` with adequate timeout (`--testTimeout=15000`).
+5. **Glassmorphism & Editorial Spacing Pass (`v2`)**:
+   - Defined missing `--ph-ui-tint-*-subtle`, `--ph-shadow-card`, and `--ph-ui-gold-hover` tokens alongside translucent frosted glass classes (`.ph-glass-card`, `.ph-glass-slate`, `.ph-glass-gold`, `.ph-glass-pill`, `.ph-interactive-card`) over enriched Slate/Gold aura washes in `ui-extension-tokens.css` & `globals.css`.
+   - Tightened vertical rhythm in `PublicHeader` (`68px`), `PublicHero`, and `PublicSection` to eliminate compounding vertical whitespace.
+   - Added interactive pathway switcher tabs (`Services`), stateful section tabs (`Programme Detail`), active left gold border fix (`FAQs`), and an `isDevMockEnabled()`-guarded 1-click **"Preview Sample Data (Dev Only)"** action inside `PUB-04`–`PUB-07` error banners (`13/13` files, `53/53` tests, `0` TS/lint errors, `next build` exit 0, and `v2_*` desktop/mobile browser QA verified).

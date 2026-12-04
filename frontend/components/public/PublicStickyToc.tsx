@@ -113,7 +113,7 @@ export function PublicStickyToc({
 
       {/* Desktop Sticky TOC Card */}
       <div className="hidden lg:block lg:sticky lg:top-24">
-        <Card surface="white" padding="md">
+        <div className="ph-glass-card rounded-[var(--ph-radius-xl)] p-5">
           <h2 className="mb-3 font-[family-name:var(--ph-font-display)] text-[16px] font-bold text-[var(--ph-color-midnight-navy)]">
             {title}
           </h2>
@@ -132,7 +132,7 @@ export function PublicStickyToc({
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]",
                         isActive
                           ? "border-[var(--ph-color-soft-gold)] bg-[var(--ph-ui-tint-slate-bg)] font-semibold text-[var(--ph-color-midnight-navy)]"
-                          : "border-transparent font-medium text-[var(--ph-color-text-secondary)] hover:bg-[var(--ph-color-pearl)] hover:text-[var(--ph-color-midnight-navy)]",
+                          : "border-transparent font-medium text-[var(--ph-color-text-secondary)] hover:bg-[var(--ph-color-pearl)]/70 hover:text-[var(--ph-color-midnight-navy)]",
                       )}
                     >
                       {item.label}
@@ -142,7 +142,7 @@ export function PublicStickyToc({
               })}
             </ul>
           </nav>
-        </Card>
+        </div>
       </div>
     </div>
   );

@@ -187,7 +187,7 @@ export function HomePageView() {
       />
 
       {/* Band 2: What is PsychHub? (2-Column Pillar Cards) */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <div className="mx-auto max-w-3xl text-center">
           <div className="flex items-center justify-center gap-4">
             <span
@@ -205,7 +205,7 @@ export function HomePageView() {
           <Text
             variant="body"
             tone="secondary"
-            className="mt-3 text-[15px] sm:text-[16px]"
+            className="mt-2.5 text-[15px] sm:text-[16px]"
           >
             A digital mental wellness platform that brings together professional support and
             practical learning, so you can get the care you need and build everyday wellbeing, all
@@ -213,17 +213,17 @@ export function HomePageView() {
           </Text>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
           {/* Pillar 1: Professional Support */}
-          <div className="relative overflow-hidden rounded-[var(--ph-radius-xl)] border border-[var(--ph-ui-tint-slate-border)] bg-[var(--ph-ui-tint-slate-bg)] p-6 sm:p-8 shadow-[var(--ph-ui-shadow-sm)]">
+          <div className="ph-glass-slate ph-interactive-card relative overflow-hidden rounded-[var(--ph-radius-xl)] p-5 sm:p-6">
             <div className="pointer-events-none absolute right-0 bottom-0 w-44 opacity-80">
               <PublicArtwork variant="corner-wave" tone="slate" />
             </div>
             <div className="relative z-10 flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--ph-radius-md)] bg-[var(--ph-color-surface-white)] text-[var(--ph-color-midnight-navy)] border border-[var(--ph-color-border)]">
+              <div className="ph-glass-pill flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--ph-radius-md)] text-[var(--ph-color-midnight-navy)]">
                 <Users className="h-6 w-6" aria-hidden="true" />
               </div>
-              <div className="flex flex-col items-start gap-2.5">
+              <div className="flex flex-col items-start gap-2">
                 <Heading level="h3" tone="navy">
                   Professional Support
                 </Heading>
@@ -231,7 +231,7 @@ export function HomePageView() {
                   Connect with verified mental wellness professionals for counselling, therapy and
                   guidance.
                 </Text>
-                <div className="pt-2">
+                <div className="pt-1.5">
                   <PublicPillLink
                     href="/professionals"
                     variant="navy"
@@ -246,15 +246,15 @@ export function HomePageView() {
           </div>
 
           {/* Pillar 2: Learning Programmes */}
-          <div className="relative overflow-hidden rounded-[var(--ph-radius-xl)] border border-[var(--ph-ui-tint-gold-border)] bg-[var(--ph-ui-tint-gold-bg)] p-6 sm:p-8 shadow-[var(--ph-ui-shadow-sm)]">
+          <div className="ph-glass-gold ph-interactive-card relative overflow-hidden rounded-[var(--ph-radius-xl)] p-5 sm:p-6">
             <div className="pointer-events-none absolute right-0 bottom-0 w-44 opacity-80">
               <PublicArtwork variant="corner-wave" tone="gold" />
             </div>
             <div className="relative z-10 flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--ph-radius-md)] bg-[var(--ph-color-surface-white)] text-[var(--ph-color-midnight-navy)] border border-[var(--ph-ui-tint-gold-border)]">
+              <div className="ph-glass-pill flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--ph-radius-md)] text-[var(--ph-color-midnight-navy)]">
                 <BookOpen className="h-6 w-6" aria-hidden="true" />
               </div>
-              <div className="flex flex-col items-start gap-2.5">
+              <div className="flex flex-col items-start gap-2">
                 <Heading level="h3" tone="navy">
                   Learning Programmes
                 </Heading>
@@ -262,7 +262,7 @@ export function HomePageView() {
                   Explore self-paced and guided programmes to build skills, improve wellbeing and
                   support your growth.
                 </Text>
-                <div className="pt-2">
+                <div className="pt-1.5">
                   <PublicPillLink
                     href="/programmes"
                     variant="navy"
@@ -279,25 +279,25 @@ export function HomePageView() {
       </PublicSection>
 
       {/* Band 3: How PsychHub Works (2-Column 3-Step Visual Strips) */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <div className="mx-auto max-w-2xl text-center">
           <Heading level="h2" tone="navy">
             How PsychHub Works
           </Heading>
-          <Text variant="body" tone="secondary" className="mt-2">
+          <Text variant="body" tone="secondary" className="mt-1.5">
             Get support or learn at your own pace in a few simple steps.
           </Text>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {/* Get Professional Support Steps */}
-          <div className="rounded-[var(--ph-radius-xl)] border border-[var(--ph-ui-tint-slate-border)] bg-[var(--ph-ui-tint-slate-bg)] px-5 pb-6 pt-5 shadow-[var(--ph-ui-shadow-sm)]">
+          <div className="ph-glass-slate ph-interactive-card rounded-[var(--ph-radius-xl)] px-5 py-5">
             <div className="flex justify-center">
               <span className="inline-flex items-center rounded-full bg-[var(--ph-color-slate-blue)] px-5 py-1.5 text-[13px] font-semibold text-[var(--ph-color-surface-white)]">
                 Get Professional Support
               </span>
             </div>
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {PROFESSIONAL_STEPS.map((step, idx) => {
                 const Icon = step.icon;
                 return (
@@ -305,10 +305,10 @@ export function HomePageView() {
                     key={step.text}
                     className="relative flex flex-col items-center text-center"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ph-color-surface-white)] text-[var(--ph-color-midnight-navy)] border border-[var(--ph-color-border)]">
+                    <div className="ph-glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[var(--ph-color-midnight-navy)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <p className="mt-3 text-[13px] font-medium leading-snug text-[var(--ph-color-text-primary)]">
+                    <p className="mt-2.5 text-[13px] font-medium leading-snug text-[var(--ph-color-text-primary)]">
                       {step.text}
                     </p>
                     {idx < PROFESSIONAL_STEPS.length - 1 && (
@@ -324,13 +324,13 @@ export function HomePageView() {
           </div>
 
           {/* Explore Programmes Steps */}
-          <div className="rounded-[var(--ph-radius-xl)] border border-[var(--ph-ui-tint-gold-border)] bg-[var(--ph-ui-tint-gold-bg)] px-5 pb-6 pt-5 shadow-[var(--ph-ui-shadow-sm)]">
+          <div className="ph-glass-gold ph-interactive-card rounded-[var(--ph-radius-xl)] px-5 py-5">
             <div className="flex justify-center">
               <span className="inline-flex items-center rounded-full bg-[var(--ph-color-soft-gold)] px-5 py-1.5 text-[13px] font-semibold text-[var(--ph-color-midnight-navy)]">
                 Explore Programmes
               </span>
             </div>
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {PROGRAMME_STEPS.map((step, idx) => {
                 const Icon = step.icon;
                 return (
@@ -338,10 +338,10 @@ export function HomePageView() {
                     key={step.text}
                     className="relative flex flex-col items-center text-center"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ph-color-surface-white)] text-[var(--ph-color-midnight-navy)] border border-[var(--ph-ui-tint-gold-border)]">
+                    <div className="ph-glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[var(--ph-color-midnight-navy)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <p className="mt-3 text-[13px] font-medium leading-snug text-[var(--ph-color-text-primary)]">
+                    <p className="mt-2.5 text-[13px] font-medium leading-snug text-[var(--ph-color-text-primary)]">
                       {step.text}
                     </p>
                     {idx < PROGRAMME_STEPS.length - 1 && (
@@ -360,18 +360,18 @@ export function HomePageView() {
 
       {/* Band 4: Trust Strip (A safe and trusted space) */}
       <PublicSection surface="pearl" spacing="sm">
-        <div className="rounded-[var(--ph-radius-lg)] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] px-6 py-6 shadow-[var(--ph-ui-shadow-sm)]">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+        <div className="ph-glass-card rounded-[var(--ph-radius-lg)] px-6 py-5">
+          <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
             <div className="lg:col-span-3 lg:border-r lg:border-[var(--ph-color-soft-gold)] lg:pr-5">
               <Heading level="h3" tone="navy" className="text-[22px]">
                 A safe and trusted space
               </Heading>
             </div>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
               {TRUST_PILLARS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="flex flex-col items-start gap-1.5">
+                  <div key={item.title} className="flex flex-col items-start gap-1">
                     <Icon
                       className="h-5 w-5 text-[var(--ph-color-midnight-navy)]"
                       aria-hidden="true"
@@ -391,23 +391,23 @@ export function HomePageView() {
       </PublicSection>
 
       {/* Band 5: FAQ Preview (Asymmetric 2-Column) */}
-      <PublicSection surface="pearl" spacing="md">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+      <PublicSection surface="pearl" spacing="sm">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           <div className="relative lg:col-span-5">
             <Heading level="h2" tone="navy">
               Frequently Asked Questions
             </Heading>
-            <Text variant="body" tone="secondary" className="mt-2.5 max-w-sm">
+            <Text variant="body" tone="secondary" className="mt-2 max-w-sm">
               Quick answers to common questions about PsychHub.
             </Text>
             <Link
               href="/faqs"
-              className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ph-color-midnight-navy)] hover:text-[var(--ph-color-slate-blue)] hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ph-color-midnight-navy)] hover:text-[var(--ph-color-slate-blue)] hover:underline"
             >
               <span>View all FAQs</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <div className="pointer-events-none mt-4 hidden w-36 opacity-70 lg:block">
+            <div className="pointer-events-none mt-3 hidden w-32 opacity-75 lg:block">
               <PublicArtwork variant="leaf-cluster" />
             </div>
           </div>
@@ -423,7 +423,7 @@ export function HomePageView() {
       </PublicSection>
 
       {/* Band 6: Join PsychHub as a Professional Dark Navy Banner */}
-      <section className="pb-14 pt-2 sm:pb-16">
+      <section className="ph-page-aura pb-9 pt-3 sm:pb-10">
         <Container>
           <PublicCtaBanner
             variant="navy"

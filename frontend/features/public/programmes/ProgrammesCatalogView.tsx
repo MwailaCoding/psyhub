@@ -85,9 +85,14 @@ export function ProgrammesCatalogView({
     };
   }, [searchParams]);
 
+  const [devPreviewActive, setDevPreviewActive] = useState(false);
+
   const devPreviewQueryFlag =
     searchParams.get("devMock") === "1" && isDevMockEnabled();
-  const allowDevMockFallback = useDevMockOnServerError || devPreviewQueryFlag;
+  const allowDevMockFallback =
+    useDevMockOnServerError ||
+    devPreviewQueryFlag ||
+    (devPreviewActive && isDevMockEnabled());
 
   const {
     items,
@@ -268,16 +273,30 @@ export function ProgrammesCatalogView({
       />
 
       {/* 2. Catalogue 2-Column Workspace */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         {source === "dev-mock" && (
-          <Alert variant="warning" title="Development preview catalogue active" className="mb-6">
-            Showing isolated development-only fixtures because the live database-backed
-            programmes endpoint returned a server error. Staging and production always use live
-            API responses.
+          <Alert variant="warning" title="Development preview catalogue active" className="mb-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>
+                Showing isolated development-only fixtures because the live database-backed
+                programmes endpoint returned a server error. Staging and production always use live
+                API responses.
+              </span>
+              {devPreviewActive && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setDevPreviewActive(false)}
+                >
+                  Return to Live Error
+                </Button>
+              )}
+            </div>
           </Alert>
         )}
 
-        <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+        <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
           {/* Desktop Sidebar */}
           <div className="hidden lg:block">
             <PublicFilterSidebar
@@ -292,9 +311,9 @@ export function ProgrammesCatalogView({
           </div>
 
           {/* Main Catalogue Grid */}
-          <div className="min-w-0 space-y-6">
+          <div className="min-w-0 space-y-5">
             {/* Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] px-5 py-4 shadow-xs">
+            <div className="ph-glass-card flex flex-wrap items-center justify-between gap-4 rounded-[16px] px-5 py-3.5">
               <div className="flex items-center gap-3">
                 <PublicMobileFilterDrawer
                   title="Filter Programmes"
@@ -389,6 +408,18 @@ export function ProgrammesCatalogView({
                 correlationId={correlationId ?? undefined}
                 onRetry={() => void refetch(query)}
                 retryLabel="Try Again"
+                action={
+                  error.isServerError && isDevMockEnabled() ? (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setDevPreviewActive(true)}
+                    >
+                      Preview Sample Data (Dev Only)
+                    </Button>
+                  ) : undefined
+                }
               />
             )}
 
@@ -408,9 +439,13 @@ export function ProgrammesCatalogView({
             )}
 
             {!loading && !error && items.length > 0 && (
-              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {items.map((programme) => (
-                  <ProgrammeCatalogCard key={programme.id} programme={programme} />
+                  <ProgrammeCatalogCard
+                    key={programme.id}
+                    programme={programme}
+                    devMock={source === "dev-mock"}
+                  />
                 ))}
               </div>
             )}
@@ -433,7 +468,7 @@ export function ProgrammesCatalogView({
       </PublicSection>
 
       {/* 3. Professional Publish CTA Banner */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <PublicCtaBanner
           variant="navy"
           contained={false}
@@ -458,8 +493,10 @@ export function ProgrammesCatalogView({
 
 function ProgrammeCatalogCard({
   programme,
+  devMock = false,
 }: {
   programme: PublicProgrammeSummaryDTO;
+  devMock?: boolean;
 }) {
   const { displayName: creatorName } = parseProfessionalDisplay(
     programme.creator?.professional_title,
@@ -468,11 +505,14 @@ function ProgrammeCatalogCard({
     programme.pricing_type === "free"
       ? "Free"
       : formatMoney(programme.price, programme.currency) ?? "Paid";
+  const detailHref = devMock
+    ? `/programmes/${encodeURIComponent(programme.slug)}?devMock=1`
+    : `/programmes/${encodeURIComponent(programme.slug)}`;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-[18px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] shadow-[var(--ph-shadow-card)] transition-shadow hover:shadow-md">
+    <article className="ph-glass-card ph-interactive-card flex flex-col overflow-hidden rounded-[18px]">
       <Link
-        href={`/programmes/${encodeURIComponent(programme.slug)}`}
+        href={detailHref}
         className="block aspect-[16/9] w-full overflow-hidden border-b border-[var(--ph-color-border)] bg-[var(--ph-color-pearl)]"
       >
         <PublicArtwork variant="programme-cover" coverSeed={programme.slug} />
@@ -492,7 +532,7 @@ function ProgrammeCatalogCard({
 
           <Heading level="h3" tone="navy" className="mt-2.5 text-[18px] leading-snug">
             <Link
-              href={`/programmes/${encodeURIComponent(programme.slug)}`}
+              href={detailHref}
               className="hover:text-[var(--ph-color-slate-blue)] hover:underline underline-offset-4"
             >
               {programme.title}
@@ -528,7 +568,7 @@ function ProgrammeCatalogCard({
             </span>
 
             <Link
-              href={`/programmes/${encodeURIComponent(programme.slug)}`}
+              href={detailHref}
               className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ph-color-slate-blue)] transition-colors hover:text-[var(--ph-color-midnight-navy)]"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />

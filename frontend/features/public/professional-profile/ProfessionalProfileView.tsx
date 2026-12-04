@@ -57,9 +57,14 @@ export function ProfessionalProfileView({
   const searchParams = useSearchParams();
   const { status: authStatus } = useSessionContext();
 
+  const [devPreviewActive, setDevPreviewActive] = useState(false);
+
   const devPreviewQueryFlag =
     searchParams.get("devMock") === "1" && isDevMockEnabled();
-  const allowDevMockFallback = useDevMockOnServerError || devPreviewQueryFlag;
+  const allowDevMockFallback =
+    useDevMockOnServerError ||
+    devPreviewQueryFlag ||
+    (devPreviewActive && isDevMockEnabled());
 
   const {
     professional,
@@ -142,7 +147,7 @@ export function ProfessionalProfileView({
             { label: "Professional Profile" },
           ]}
         />
-        <PublicSection surface="pearl" spacing="md">
+        <PublicSection surface="pearl" spacing="sm">
           <PublicStateBanner
             status="error"
             title="Unable to load professional profile"
@@ -151,6 +156,18 @@ export function ProfessionalProfileView({
             correlationId={correlationId ?? undefined}
             onRetry={() => void refetch()}
             retryLabel="Retry"
+            action={
+              error?.isServerError && isDevMockEnabled() ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setDevPreviewActive(true)}
+                >
+                  Preview Sample Data (Dev Only)
+                </Button>
+              ) : undefined
+            }
           />
         </PublicSection>
       </PublicPageShell>
@@ -174,15 +191,15 @@ export function ProfessionalProfileView({
       />
 
       {/* 1. Profile Hero Card */}
-      <PublicSection surface="pearl" spacing="md" className="ph-hero-wash">
+      <PublicSection surface="pearl" spacing="sm" className="ph-hero-wash">
         {source === "dev-mock" && (
-          <Alert variant="warning" title="Development preview profile" className="mb-6">
+          <Alert variant="warning" title="Development preview profile" className="mb-5">
             Displayed via isolated dev-only fixtures because the live database-backed
             endpoint returned a server error.
           </Alert>
         )}
 
-        <div className="relative overflow-hidden rounded-[24px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 sm:p-10 shadow-[var(--ph-shadow-card)]">
+        <div className="ph-glass-card relative overflow-hidden rounded-[24px] p-6 sm:p-8">
           <div className="pointer-events-none absolute -right-12 -bottom-10 hidden h-56 w-56 opacity-25 lg:block">
             <PublicArtwork variant="leaf-cluster" tone="mixed" />
           </div>
@@ -287,13 +304,13 @@ export function ProfessionalProfileView({
       </PublicSection>
 
       {/* 2. About & Consultation Overview */}
-      <PublicSection surface="white" spacing="md">
-        <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
-          <div className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-pearl)] p-6 sm:p-8">
+      <PublicSection surface="pearl" spacing="sm">
+        <div className="grid items-start gap-5 lg:grid-cols-[2fr_1fr]">
+          <div className="ph-glass-card rounded-[20px] p-6 sm:p-7">
             <Heading level="h2" tone="navy" className="text-[24px]">
               About {parsed.displayName}
             </Heading>
-            <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-[var(--ph-color-text-secondary)]">
+            <div className="mt-3.5 space-y-3 text-[15px] leading-relaxed text-[var(--ph-color-text-secondary)]">
               {professional.bio ? (
                 professional.bio.split(/\n+/).map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
@@ -307,7 +324,7 @@ export function ProfessionalProfileView({
             </div>
           </div>
 
-          <aside className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 shadow-xs">
+          <aside className="ph-glass-slate rounded-[20px] p-6">
             <Heading level="h3" tone="navy" className="text-[18px]">
               Practice Summary
             </Heading>
@@ -344,13 +361,13 @@ export function ProfessionalProfileView({
       </PublicSection>
 
       {/* 3. Services Offered (`#services`) */}
-      <PublicSection surface="pearl" spacing="md">
-        <div id="services" className="scroll-mt-24 space-y-6">
+      <PublicSection surface="pearl" spacing="sm">
+        <div id="services" className="scroll-mt-24 space-y-5">
           <div>
             <Heading level="h2" tone="navy">
               Services Offered
             </Heading>
-            <Text tone="secondary" className="mt-2">
+            <Text tone="secondary" className="mt-1.5">
               Select a listed consultation option to view details or proceed when ready.
             </Text>
           </div>
@@ -362,7 +379,7 @@ export function ProfessionalProfileView({
               message="This practitioner has not published bookable consultation services yet."
             />
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {activeServices.map((service) => {
                 const feeLabel = formatMoney(service.price, service.currency) ?? "Price on request";
                 const chooseHref =
@@ -373,10 +390,10 @@ export function ProfessionalProfileView({
                 return (
                   <article
                     key={service.id}
-                    className="flex flex-col justify-between rounded-[18px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 shadow-[var(--ph-shadow-card)]"
+                    className="ph-glass-card ph-interactive-card flex flex-col justify-between rounded-[18px] p-5 sm:p-6"
                   >
                     <div>
-                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--ph-ui-tint-slate-subtle)] text-[var(--ph-color-slate-blue)]">
+                      <div className="ph-glass-slate inline-flex h-10 w-10 items-center justify-center rounded-xl text-[var(--ph-color-slate-blue)]">
                         <Calendar className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <Heading level="h3" tone="navy" className="mt-4 text-[19px]">
@@ -437,8 +454,8 @@ export function ProfessionalProfileView({
       </PublicSection>
 
       {/* 4. Programmes by Professional (Fixes `CONFLICT-09` typo `"apnessional"` -> `"professional"`) */}
-      <PublicSection surface="white" spacing="sm">
-        <div className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-ui-tint-gold-subtle)] p-6 sm:p-8">
+      <PublicSection surface="pearl" spacing="sm">
+        <div className="ph-glass-gold rounded-[20px] p-6 sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--ph-color-slate-blue)]">
@@ -453,8 +470,8 @@ export function ProfessionalProfileView({
               </Text>
             </div>
             <Link
-              href="/programmes"
-              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--ph-color-midnight-navy)] bg-white px-5 py-2 text-[14px] font-semibold text-[var(--ph-color-midnight-navy)] transition-colors hover:bg-[var(--ph-color-pearl)]"
+              href={source === "dev-mock" ? "/programmes?devMock=1" : "/programmes"}
+              className="ph-glass-pill inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--ph-color-midnight-navy)] px-5 py-2 text-[14px] font-semibold text-[var(--ph-color-midnight-navy)] transition-colors hover:bg-white"
             >
               <span>Browse Programmes</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -465,11 +482,11 @@ export function ProfessionalProfileView({
 
       {/* 5. How Booking Works Strip */}
       <PublicSection surface="pearl" spacing="sm">
-        <div className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-ui-tint-slate-subtle)] p-6 sm:p-8">
+        <div className="ph-glass-slate rounded-[20px] p-6 sm:p-7">
           <Heading level="h3" tone="navy" className="text-[18px]">
             How booking works
           </Heading>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
             {[
               "1. Choose a listed service that fits your goal.",
               "2. Review duration, session format, and fee details.",
@@ -477,7 +494,7 @@ export function ProfessionalProfileView({
             ].map((step) => (
               <div
                 key={step}
-                className="rounded-xl border border-[var(--ph-color-border)] bg-white px-4 py-3 text-[14px] font-medium text-[var(--ph-color-midnight-navy)]"
+                className="ph-glass-card rounded-xl px-4 py-3 text-[14px] font-medium text-[var(--ph-color-midnight-navy)]"
               >
                 {step}
               </div>

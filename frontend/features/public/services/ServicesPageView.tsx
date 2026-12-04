@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeftRight,
@@ -124,6 +126,10 @@ const PROGRAMME_ACCESS_STEPS = [
  * (`CONFLICT-08`, `CONFLICT-13`).
  */
 export function ServicesPageView() {
+  const [activePathway, setActivePathway] = useState<
+    "all" | "professionals" | "programmes"
+  >("all");
+
   return (
     <PublicPageShell surface="pearl">
       {/* 1. Split Hero */}
@@ -168,11 +174,11 @@ export function ServicesPageView() {
         <section
           id="professional-support"
           aria-labelledby="pillar-professional-heading"
-          className="scroll-mt-24 rounded-[24px] border border-[var(--ph-color-border)] bg-[var(--ph-ui-tint-slate-subtle)] p-6 sm:p-10 lg:p-12"
+          className="ph-glass-slate scroll-mt-24 rounded-[24px] p-6 sm:p-8 lg:p-10"
         >
-          <div className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:gap-12">
-            <div className="space-y-4">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--ph-color-surface-white)] text-[var(--ph-color-slate-blue)] shadow-xs">
+          <div className="grid items-start gap-7 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
+            <div className="space-y-3.5">
+              <div className="ph-glass-pill inline-flex h-12 w-12 items-center justify-center rounded-2xl text-[var(--ph-color-slate-blue)]">
                 <Users className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
@@ -189,7 +195,7 @@ export function ServicesPageView() {
                 Availability varies by practitioner. Browsing the directory does not create a
                 clinical relationship.
               </Text>
-              <div className="pt-2">
+              <div className="pt-1.5">
                 <PublicPillLink
                   href="/professionals"
                   variant="navy"
@@ -206,15 +212,15 @@ export function ServicesPageView() {
                 return (
                   <div
                     key={card.title}
-                    className="rounded-[18px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-5 shadow-xs"
+                    className="ph-glass-card ph-interactive-card rounded-[18px] p-5"
                   >
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--ph-ui-tint-slate-subtle)] text-[var(--ph-color-slate-blue)]">
+                    <div className="ph-glass-slate inline-flex h-10 w-10 items-center justify-center rounded-xl text-[var(--ph-color-slate-blue)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <Heading level="h4" tone="navy" className="mt-4">
+                    <Heading level="h4" tone="navy" className="mt-3.5">
                       {card.title}
                     </Heading>
-                    <Text variant="supporting" tone="secondary" className="mt-1.5">
+                    <Text variant="supporting" tone="secondary" className="mt-1">
                       {card.description}
                     </Text>
                   </div>
@@ -230,9 +236,9 @@ export function ServicesPageView() {
         <section
           id="learning-growth"
           aria-labelledby="pillar-learning-heading"
-          className="scroll-mt-24 rounded-[24px] border border-[var(--ph-color-border)] bg-[var(--ph-ui-tint-gold-subtle)] p-6 sm:p-10 lg:p-12"
+          className="ph-glass-gold scroll-mt-24 rounded-[24px] p-6 sm:p-8 lg:p-10"
         >
-          <div className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:gap-12">
+          <div className="grid items-start gap-7 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
             <div className="space-y-4">
               <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--ph-color-surface-white)] text-[var(--ph-color-midnight-navy)] shadow-xs">
                 <BookOpen className="h-6 w-6" aria-hidden="true" />
@@ -268,15 +274,15 @@ export function ServicesPageView() {
                 return (
                   <div
                     key={card.title}
-                    className="rounded-[18px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-5 shadow-xs"
+                    className="ph-glass-card ph-interactive-card rounded-[18px] p-5"
                   >
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--ph-ui-tint-gold-subtle)] text-[var(--ph-color-midnight-navy)]">
+                    <div className="ph-glass-gold inline-flex h-10 w-10 items-center justify-center rounded-xl text-[var(--ph-color-midnight-navy)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <Heading level="h4" tone="navy" className="mt-4">
+                    <Heading level="h4" tone="navy" className="mt-3.5">
                       {card.title}
                     </Heading>
-                    <Text variant="supporting" tone="secondary" className="mt-1.5">
+                    <Text variant="supporting" tone="secondary" className="mt-1">
                       {card.description}
                     </Text>
                   </div>
@@ -331,79 +337,121 @@ export function ServicesPageView() {
         </div>
       </PublicSection>
 
-      {/* 5. How You Access Each Pathway */}
-      <PublicSection surface="pearl" spacing="md">
+      {/* 5. How You Access Each Pathway (with interactive pathway focus toggle) */}
+      <PublicSection surface="pearl" spacing="sm">
         <div className="mx-auto max-w-2xl text-center">
           <Heading level="h2" tone="navy">
             How you access each pathway
           </Heading>
-          <Text tone="secondary" className="mt-3">
+          <Text tone="secondary" className="mt-2">
             Clear steps whether you are choosing direct practitioner support or enrolling in a
             programme.
           </Text>
+
+          <div
+            role="tablist"
+            aria-label="Filter pathway steps"
+            className="ph-glass-pill mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full p-1.5"
+          >
+            {[
+              { id: "all", label: "Both Pathways" },
+              { id: "professionals", label: "Professional Services" },
+              { id: "programmes", label: "Learning Programmes" },
+            ].map((tab) => {
+              const selected = activePathway === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() =>
+                    setActivePathway(tab.id as "all" | "professionals" | "programmes")
+                  }
+                  className={
+                    selected
+                      ? "rounded-full bg-[var(--ph-color-midnight-navy)] px-4 py-1.5 text-[13px] font-semibold text-white transition-colors cursor-pointer"
+                      : "rounded-full px-4 py-1.5 text-[13px] font-medium text-[var(--ph-color-text-secondary)] hover:text-[var(--ph-color-midnight-navy)] transition-colors cursor-pointer"
+                  }
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 sm:p-8 shadow-[var(--ph-shadow-card)]">
-            <div className="flex items-center justify-between border-b border-[var(--ph-color-border)] pb-4">
-              <Heading level="h3" tone="navy">
-                Professional Services
-              </Heading>
-              <span className="rounded-full bg-[var(--ph-ui-tint-slate-subtle)] px-3 py-1 text-[12px] font-semibold text-[var(--ph-color-slate-blue)]">
-                1-to-1 Support
-              </span>
+        <div
+          className={
+            activePathway === "all"
+              ? "mt-6 grid gap-5 lg:grid-cols-2"
+              : "mx-auto mt-6 grid max-w-2xl gap-5 grid-cols-1"
+          }
+        >
+          {(activePathway === "all" || activePathway === "professionals") && (
+            <div className="ph-glass-card ph-interactive-card rounded-[20px] p-6 sm:p-7">
+              <div className="flex items-center justify-between border-b border-[var(--ph-color-border)] pb-3.5">
+                <Heading level="h3" tone="navy">
+                  Professional Services
+                </Heading>
+                <span className="ph-glass-slate rounded-full px-3 py-1 text-[12px] font-semibold text-[var(--ph-color-slate-blue)]">
+                  1-to-1 Support
+                </span>
+              </div>
+              <ol className="mt-5 space-y-4">
+                {PROFESSIONAL_ACCESS_STEPS.map((step) => (
+                  <li key={step.number} className="flex items-start gap-4">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ph-color-slate-blue)] text-[12px] font-bold text-white">
+                      {step.number}
+                    </span>
+                    <div>
+                      <p className="font-[family-name:var(--ph-font-display)] text-[16px] font-bold text-[var(--ph-color-midnight-navy)]">
+                        {step.title}
+                      </p>
+                      <Text variant="supporting" tone="secondary" className="mt-0.5">
+                        {step.description}
+                      </Text>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="mt-6 space-y-5">
-              {PROFESSIONAL_ACCESS_STEPS.map((step) => (
-                <li key={step.number} className="flex items-start gap-4">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ph-color-slate-blue)] text-[12px] font-bold text-white">
-                    {step.number}
-                  </span>
-                  <div>
-                    <p className="font-[family-name:var(--ph-font-display)] text-[16px] font-bold text-[var(--ph-color-midnight-navy)]">
-                      {step.title}
-                    </p>
-                    <Text variant="supporting" tone="secondary" className="mt-1">
-                      {step.description}
-                    </Text>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          )}
 
-          <div className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 sm:p-8 shadow-[var(--ph-shadow-card)]">
-            <div className="flex items-center justify-between border-b border-[var(--ph-color-border)] pb-4">
-              <Heading level="h3" tone="navy">
-                Learning Programmes
-              </Heading>
-              <span className="rounded-full bg-[var(--ph-ui-tint-gold-subtle)] px-3 py-1 text-[12px] font-semibold text-[var(--ph-color-midnight-navy)]">
-                Self-Paced
-              </span>
+          {(activePathway === "all" || activePathway === "programmes") && (
+            <div className="ph-glass-card ph-interactive-card rounded-[20px] p-6 sm:p-7">
+              <div className="flex items-center justify-between border-b border-[var(--ph-color-border)] pb-3.5">
+                <Heading level="h3" tone="navy">
+                  Learning Programmes
+                </Heading>
+                <span className="ph-glass-gold rounded-full px-3 py-1 text-[12px] font-semibold text-[var(--ph-color-midnight-navy)]">
+                  Self-Paced
+                </span>
+              </div>
+              <ol className="mt-5 space-y-4">
+                {PROGRAMME_ACCESS_STEPS.map((step) => (
+                  <li key={step.number} className="flex items-start gap-4">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ph-color-soft-gold)] text-[12px] font-bold text-[var(--ph-color-midnight-navy)]">
+                      {step.number}
+                    </span>
+                    <div>
+                      <p className="font-[family-name:var(--ph-font-display)] text-[16px] font-bold text-[var(--ph-color-midnight-navy)]">
+                        {step.title}
+                      </p>
+                      <Text variant="supporting" tone="secondary" className="mt-0.5">
+                        {step.description}
+                      </Text>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="mt-6 space-y-5">
-              {PROGRAMME_ACCESS_STEPS.map((step) => (
-                <li key={step.number} className="flex items-start gap-4">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ph-color-soft-gold)] text-[12px] font-bold text-[var(--ph-color-midnight-navy)]">
-                    {step.number}
-                  </span>
-                  <div>
-                    <p className="font-[family-name:var(--ph-font-display)] text-[16px] font-bold text-[var(--ph-color-midnight-navy)]">
-                      {step.title}
-                    </p>
-                    <Text variant="supporting" tone="secondary" className="mt-1">
-                      {step.description}
-                    </Text>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          )}
         </div>
       </PublicSection>
 
       {/* 6. Bottom Dark CTA Banner */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <PublicCtaBanner
           variant="navy"
           contained={false}

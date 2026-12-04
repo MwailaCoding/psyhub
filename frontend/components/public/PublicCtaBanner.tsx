@@ -81,11 +81,11 @@ export interface PublicCtaBannerProps {
 }
 
 const BANNER_SURFACE_CLASSES: Record<PublicCtaBannerVariant, string> = {
-  navy: "bg-[var(--ph-color-midnight-navy)] text-[var(--ph-color-surface-white)] border border-transparent",
+  navy: "bg-[var(--ph-color-midnight-navy)] text-[var(--ph-color-surface-white)] border border-white/10 shadow-[var(--ph-ui-shadow-lg)]",
   "gold-tint":
-    "bg-[var(--ph-ui-tint-gold-bg)] text-[var(--ph-color-text-primary)] border border-[var(--ph-ui-tint-gold-border)]",
+    "ph-glass-gold text-[var(--ph-color-text-primary)]",
   "slate-tint":
-    "bg-[var(--ph-ui-tint-slate-bg)] text-[var(--ph-color-text-primary)] border border-[var(--ph-ui-tint-slate-border)]",
+    "ph-glass-slate text-[var(--ph-color-text-primary)]",
 };
 
 /**

@@ -169,6 +169,11 @@ describe("Public Programmes Pages (PUB-06, PUB-07)", () => {
     // Typo guard (CONFLICT-09)
     expect(screen.queryByText(/individualsls/i)).not.toBeInTheDocument();
 
+    // Stateful section jump tab switches active highlight
+    const curriculumLink = screen.getByRole("link", { name: "Curriculum" });
+    fireEvent.click(curriculumLink);
+    expect(curriculumLink).toHaveAttribute("aria-current", "true");
+
     // Preview Lesson modal opens for previewable lessons
     fireEvent.click(screen.getByRole("button", { name: /Preview Lesson/i }));
     await waitFor(() => {

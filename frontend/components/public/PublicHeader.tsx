@@ -127,14 +127,14 @@ export function PublicHeader({
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 w-full border-b border-[var(--ph-color-border)] backdrop-blur-sm",
+          "sticky top-0 z-40 w-full border-b border-[var(--ph-color-border)]/75 backdrop-blur-xl transition-colors",
           surface === "pearl"
-            ? "bg-[var(--ph-color-pearl)]/95"
-            : "bg-[var(--ph-color-surface-white)]/95",
+            ? "bg-[var(--ph-ui-glass-pearl)]"
+            : "bg-[var(--ph-ui-glass-white)]",
           className,
         )}
       >
-        <Container className="flex h-[76px] items-center justify-between gap-3">
+        <Container className="flex h-[68px] items-center justify-between gap-3">
           <Link
             href="/"
             aria-label="PsychHub Home"
@@ -198,7 +198,7 @@ export function PublicHeader({
                           id={servicesMenuId}
                           role="menu"
                           aria-label="Services submenu"
-                          className="absolute left-0 top-full mt-2 w-72 rounded-[var(--ph-radius-lg)] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-2 shadow-[var(--ph-ui-shadow-lg)]"
+                          className="ph-glass-card absolute left-0 top-full mt-2 w-72 rounded-[var(--ph-radius-lg)] p-2"
                         >
                           {subItems.map((sub, idx) => (
                             <Link

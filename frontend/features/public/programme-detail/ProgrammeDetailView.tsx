@@ -63,9 +63,17 @@ export function ProgrammeDetailView({
   const searchParams = useSearchParams();
   const { status: authStatus } = useSessionContext();
 
+  const [devPreviewActive, setDevPreviewActive] = useState(false);
+  const [activeTab, setActiveTab] = useState<"overview" | "curriculum" | "creator">(
+    "overview",
+  );
+
   const devPreviewQueryFlag =
     searchParams.get("devMock") === "1" && isDevMockEnabled();
-  const allowDevMockFallback = useDevMockOnServerError || devPreviewQueryFlag;
+  const allowDevMockFallback =
+    useDevMockOnServerError ||
+    devPreviewQueryFlag ||
+    (devPreviewActive && isDevMockEnabled());
 
   const {
     programme,
@@ -305,7 +313,7 @@ export function ProgrammeDetailView({
             { label: "Programme Detail" },
           ]}
         />
-        <PublicSection surface="pearl" spacing="md">
+        <PublicSection surface="pearl" spacing="sm">
           <PublicStateBanner
             status="error"
             title="Unable to load programme"
@@ -314,6 +322,18 @@ export function ProgrammeDetailView({
             correlationId={correlationId ?? undefined}
             onRetry={() => void refetch()}
             retryLabel="Retry"
+            action={
+              error?.isServerError && isDevMockEnabled() ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setDevPreviewActive(true)}
+                >
+                  Preview Sample Data (Dev Only)
+                </Button>
+              ) : undefined
+            }
           />
         </PublicSection>
       </PublicPageShell>
@@ -337,17 +357,17 @@ export function ProgrammeDetailView({
       />
 
       {/* 1. Detail Hero Grid + Sticky Dark Navy Enrolment Card */}
-      <PublicSection surface="pearl" spacing="md" className="ph-hero-wash">
+      <PublicSection surface="pearl" spacing="sm" className="ph-hero-wash">
         {source === "dev-mock" && (
-          <Alert variant="warning" title="Development preview programme" className="mb-6">
+          <Alert variant="warning" title="Development preview programme" className="mb-5">
             Displayed via isolated dev-only fixtures because the live database-backed
             endpoint returned a server error.
           </Alert>
         )}
 
-        <div className="grid items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
+        <div className="grid items-start gap-6 lg:grid-cols-[1.65fr_1fr]">
           {/* Left Hero Summary */}
-          <div className="rounded-[24px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 sm:p-8 shadow-[var(--ph-shadow-card)]">
+          <div className="ph-glass-card rounded-[24px] p-6 sm:p-7">
             <div className="grid items-start gap-6 sm:grid-cols-[190px_1fr]">
               <div className="aspect-square w-full max-w-[200px] overflow-hidden rounded-[18px] border border-[var(--ph-color-border)] bg-[var(--ph-color-pearl)]">
                 <PublicArtwork
@@ -393,25 +413,32 @@ export function ProgrammeDetailView({
             {/* Jump Pills */}
             <nav
               aria-label="Programme sections"
-              className="mt-6 flex flex-wrap gap-2 border-t border-[var(--ph-color-border)] pt-5"
+              className="mt-5 flex flex-wrap gap-2 border-t border-[var(--ph-color-border)] pt-4"
             >
-              {[
-                { href: "#overview", label: "Overview" },
-                { href: "#curriculum", label: "Curriculum" },
-                { href: "#creator", label: "About the Creator" },
-              ].map((tab, idx) => (
-                <a
-                  key={tab.href}
-                  href={tab.href}
-                  className={
-                    idx === 0
-                      ? "rounded-full bg-[var(--ph-color-midnight-navy)] px-4 py-2 text-[13px] font-semibold text-white"
-                      : "rounded-full border border-[var(--ph-color-border)] bg-[var(--ph-color-pearl)] px-4 py-2 text-[13px] font-semibold text-[var(--ph-color-midnight-navy)] hover:border-[var(--ph-color-slate-blue)]"
-                  }
-                >
-                  {tab.label}
-                </a>
-              ))}
+              {(
+                [
+                  { id: "overview", href: "#overview", label: "Overview" },
+                  { id: "curriculum", href: "#curriculum", label: "Curriculum" },
+                  { id: "creator", href: "#creator", label: "About the Creator" },
+                ] as const
+              ).map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <a
+                    key={tab.href}
+                    href={tab.href}
+                    aria-current={isActive ? "true" : undefined}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={
+                      isActive
+                        ? "rounded-full bg-[var(--ph-color-midnight-navy)] px-4 py-2 text-[13px] font-semibold text-white transition-colors"
+                        : "ph-glass-pill rounded-full px-4 py-2 text-[13px] font-semibold text-[var(--ph-color-midnight-navy)] transition-colors hover:border-[var(--ph-color-slate-blue)]"
+                    }
+                  >
+                    {tab.label}
+                  </a>
+                );
+              })}
             </nav>
           </div>
 
@@ -474,13 +501,13 @@ export function ProgrammeDetailView({
       </PublicSection>
 
       {/* 2. Body 2-Column Content */}
-      <PublicSection surface="white" spacing="md">
-        <div className="grid items-start gap-8 lg:grid-cols-[1.65fr_1fr]">
+      <PublicSection surface="pearl" spacing="sm">
+        <div className="grid items-start gap-6 lg:grid-cols-[1.65fr_1fr]">
           {/* Left Column: Overview & Curriculum */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             <section
               id="overview"
-              className="scroll-mt-24 rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-pearl)] p-6 sm:p-8"
+              className="ph-glass-card scroll-mt-24 rounded-[20px] p-6 sm:p-7"
             >
               <Heading level="h2" tone="navy" className="text-[24px]">
                 Programme overview
@@ -548,11 +575,11 @@ export function ProgrammeDetailView({
           </div>
 
           {/* Right Column: Creator & At a Glance */}
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Creator Card (Uses `creator.profile_id` and fixes typo `"individualsls"` -> `"individuals"`) */}
             <section
               id="creator"
-              className="scroll-mt-24 rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 shadow-[var(--ph-shadow-card)]"
+              className="ph-glass-card scroll-mt-24 rounded-[20px] p-6"
             >
               <Heading level="h3" tone="navy" className="text-[18px]">
                 Programme Creator
@@ -580,7 +607,11 @@ export function ProgrammeDetailView({
               {programme.creator?.profile_id && (
                 <div className="mt-5">
                   <Link
-                    href={`/professionals/${encodeURIComponent(programme.creator.profile_id)}`}
+                    href={
+                      source === "dev-mock"
+                        ? `/professionals/${encodeURIComponent(programme.creator.profile_id)}?devMock=1`
+                        : `/professionals/${encodeURIComponent(programme.creator.profile_id)}`
+                    }
                     className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[var(--ph-color-slate-blue)] hover:text-[var(--ph-color-midnight-navy)] hover:underline underline-offset-4"
                   >
                     <span>View Professional Profile</span>
@@ -591,7 +622,7 @@ export function ProgrammeDetailView({
             </section>
 
             {/* At a glance */}
-            <aside className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-pearl)] p-6">
+            <aside className="ph-glass-slate rounded-[20px] p-6">
               <Heading level="h3" tone="navy" className="text-[18px]">
                 Programme at a glance
               </Heading>

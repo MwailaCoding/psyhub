@@ -1,6 +1,6 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { PublicFooter, PublicHeader } from "@/components/public";
 import { AboutPageView } from "@/features/public/about/AboutPageView";
 import { ServicesPageView } from "@/features/public/services/ServicesPageView";
@@ -54,6 +54,15 @@ describe("Public Editorial Pages (PUB-02, PUB-03, PUB-08)", () => {
     expect(
       screen.getByRole("link", { name: /Browse Programmes/i }),
     ).toHaveAttribute("href", "/programmes");
+
+    // Interactive pathway filter tab switcher
+    fireEvent.click(screen.getByRole("tab", { name: "Learning Programmes" }));
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Professional Services" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Learning Programmes" }),
+    ).toBeInTheDocument();
   });
 
   it("renders PUB-08 How It Works minimalist pathways with canonical shell and age eligibility baseline", () => {

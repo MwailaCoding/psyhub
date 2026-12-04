@@ -157,17 +157,17 @@ export function ContactPageView({ useDevMock = false }: ContactPageViewProps) {
 
   return (
     <PublicPageShell surface="pearl">
-      <PublicSection surface="pearl" spacing="lg" className="ph-hero-wash">
-        <div className="relative grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+      <PublicSection surface="pearl" spacing="md" className="ph-hero-wash">
+        <div className="relative grid items-start gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           {/* Left Intro Column */}
-          <div className="space-y-6">
+          <div className="space-y-5">
             <PublicEyebrow>CONTACT US</PublicEyebrow>
 
-            <Heading level="h1" tone="navy" className="text-[38px] sm:text-[46px]">
+            <Heading level="h1" tone="navy" className="text-[36px] sm:text-[44px]">
               Get in <PublicAccentPhrase>touch.</PublicAccentPhrase>
             </Heading>
 
-            <Text tone="secondary" className="max-w-lg text-[16px] sm:text-[17px] leading-relaxed">
+            <Text tone="secondary" className="max-w-lg text-[15px] sm:text-[16px] leading-relaxed">
               Have a question, feedback or a specific enquiry? Send us a message and
               we&apos;ll direct it to the right team.
             </Text>
@@ -182,7 +182,7 @@ export function ContactPageView({ useDevMock = false }: ContactPageViewProps) {
               clinical details, passwords, or payment details.
             </Alert>
 
-            <div className="pt-1">
+            <div className="pt-0.5">
               <Link
                 href="/faqs"
                 className="inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--ph-color-slate-blue)] underline underline-offset-4 transition-colors hover:text-[var(--ph-color-midnight-navy)]"
@@ -193,13 +193,13 @@ export function ContactPageView({ useDevMock = false }: ContactPageViewProps) {
               </Link>
             </div>
 
-            <div className="hidden pt-4 lg:block max-w-[260px] opacity-85">
+            <div className="hidden pt-2 lg:block max-w-[240px] opacity-85">
               <PublicArtwork variant="leaf-cluster" tone="mixed" />
             </div>
           </div>
 
           {/* Right Elevated Form Card */}
-          <div className="rounded-[24px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 sm:p-8 lg:p-10 shadow-md">
+          <div className="ph-glass-card rounded-[24px] p-6 sm:p-8">
             {submittedReceipt ? (
               <div className="space-y-5">
                 <Alert variant="success" title="Enquiry received">

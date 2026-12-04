@@ -10,6 +10,7 @@ export interface ErrorStateProps {
   correlationId?: string;
   onRetry?: () => void;
   retryLabel?: string;
+  secondaryAction?: React.ReactNode;
   className?: string;
 }
 
@@ -20,13 +21,14 @@ export function ErrorState({
   correlationId,
   onRetry,
   retryLabel = "Try again",
+  secondaryAction,
   className,
 }: ErrorStateProps) {
   return (
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-start gap-3 rounded-[var(--ph-radius-lg)] border border-[var(--ph-ui-error-border)] bg-[var(--ph-ui-error-bg)] p-6 text-[var(--ph-ui-error-text)]",
+        "flex flex-col items-start gap-3 rounded-[var(--ph-radius-lg)] border border-[var(--ph-ui-error-border)] bg-[var(--ph-ui-error-bg)]/95 p-6 text-[var(--ph-ui-error-text)] backdrop-blur-sm",
         className,
       )}
     >
@@ -55,15 +57,20 @@ export function ErrorState({
         </div>
       </div>
 
-      {onRetry && (
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={onRetry}
-          leftIcon={<RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />}
-        >
-          {retryLabel}
-        </Button>
+      {(onRetry || secondaryAction) && (
+        <div className="flex flex-wrap items-center gap-3">
+          {onRetry && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onRetry}
+              leftIcon={<RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />}
+            >
+              {retryLabel}
+            </Button>
+          )}
+          {secondaryAction}
+        </div>
       )}
     </div>
   );

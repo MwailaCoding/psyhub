@@ -62,6 +62,7 @@ export function PublicStateBanner({
         correlationId={correlationId}
         onRetry={onRetry}
         retryLabel={retryLabel}
+        secondaryAction={action}
         className={className}
       />
     );

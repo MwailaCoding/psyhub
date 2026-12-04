@@ -41,15 +41,15 @@ export function HowItWorksPageView() {
       />
 
       {/* 2. Minimalist 2-Column Pathway Cards */}
-      <PublicSection surface="pearl" spacing="md">
-        <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+      <PublicSection surface="pearl" spacing="sm">
+        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
           {/* Pathway 1: Professionals */}
-          <article className="relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-ui-tint-slate-subtle)] p-7 sm:p-9 shadow-[var(--ph-shadow-card)]">
-            <div className="pointer-events-none absolute right-2 bottom-2 h-28 w-28 opacity-45">
+          <article className="ph-glass-slate ph-interactive-card relative flex flex-col justify-between overflow-hidden rounded-[20px] p-6 sm:p-8">
+            <div className="pointer-events-none absolute right-2 bottom-2 h-28 w-28 opacity-55">
               <PublicArtwork variant="corner-wave" tone="slate" />
             </div>
-            <div className="relative z-10 space-y-4">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--ph-color-surface-white)] text-[var(--ph-color-slate-blue)] shadow-xs">
+            <div className="relative z-10 space-y-3">
+              <div className="ph-glass-pill inline-flex h-12 w-12 items-center justify-center rounded-2xl text-[var(--ph-color-slate-blue)]">
                 <Users className="h-6 w-6" aria-hidden="true" />
               </div>
               <Heading level="h2" tone="navy">
@@ -59,7 +59,7 @@ export function HowItWorksPageView() {
                 Connect with verified mental wellness professionals and book a service.
               </Text>
             </div>
-            <div className="relative z-10 mt-8">
+            <div className="relative z-10 mt-6">
               <PublicPillLink
                 href="/professionals"
                 variant="navy"
@@ -71,12 +71,12 @@ export function HowItWorksPageView() {
           </article>
 
           {/* Pathway 2: Programmes */}
-          <article className="relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-ui-tint-gold-subtle)] p-7 sm:p-9 shadow-[var(--ph-shadow-card)]">
-            <div className="pointer-events-none absolute right-2 bottom-2 h-28 w-28 opacity-50">
+          <article className="ph-glass-gold ph-interactive-card relative flex flex-col justify-between overflow-hidden rounded-[20px] p-6 sm:p-8">
+            <div className="pointer-events-none absolute right-2 bottom-2 h-28 w-28 opacity-60">
               <PublicArtwork variant="corner-wave" tone="gold" />
             </div>
-            <div className="relative z-10 space-y-4">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--ph-color-surface-white)] text-[var(--ph-color-midnight-navy)] shadow-xs">
+            <div className="relative z-10 space-y-3">
+              <div className="ph-glass-pill inline-flex h-12 w-12 items-center justify-center rounded-2xl text-[var(--ph-color-midnight-navy)]">
                 <Layers className="h-6 w-6" aria-hidden="true" />
               </div>
               <Heading level="h2" tone="navy">
@@ -86,7 +86,7 @@ export function HowItWorksPageView() {
                 Discover self-paced mental wellness programmes and start learning.
               </Text>
             </div>
-            <div className="relative z-10 mt-8">
+            <div className="relative z-10 mt-6">
               <PublicPillLink
                 href="/programmes"
                 variant="navy"
@@ -99,7 +99,7 @@ export function HowItWorksPageView() {
         </div>
 
         {/* 3. Concise Age & Eligibility Baseline Note (CONFLICT-10) */}
-        <div className="mt-8 flex flex-col gap-3 rounded-[16px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="ph-glass-card mt-5 flex flex-col gap-3 rounded-[16px] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <ShieldCheck
               className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ph-color-slate-blue)]"

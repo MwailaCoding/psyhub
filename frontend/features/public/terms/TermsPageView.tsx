@@ -251,11 +251,11 @@ export function TermsPageView() {
       />
 
       {/* 2. 2-Column Sticky Legal Reader */}
-      <PublicSection surface="pearl" spacing="md">
-        <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+      <PublicSection surface="pearl" spacing="sm">
+        <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
           <PublicStickyToc title="On this page" items={TOC_ITEMS} observeSections />
 
-          <article className="rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 sm:p-10 shadow-[var(--ph-shadow-card)]">
+          <article className="ph-glass-card rounded-[20px] p-6 sm:p-8 lg:p-9">
             <div className="ph-prose-legal space-y-6">
               <div>
                 <Heading level="h2" tone="navy" className="text-[28px]">

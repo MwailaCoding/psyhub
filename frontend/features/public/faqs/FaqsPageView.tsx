@@ -240,14 +240,14 @@ export function FaqsPageView() {
       />
 
       {/* 2. 2-Column FAQ Workspace */}
-      <PublicSection surface="pearl" spacing="md">
-        <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+      <PublicSection surface="pearl" spacing="sm">
+        <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
           {/* Desktop Category Sidebar */}
-          <aside className="hidden lg:block rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-5 shadow-[var(--ph-shadow-card)]">
+          <aside className="ph-glass-card hidden lg:block rounded-[20px] p-5">
             <Heading level="h3" tone="navy" className="text-[16px] px-2">
               Browse by category
             </Heading>
-            <nav aria-label="FAQ categories" className="mt-4 space-y-1.5">
+            <nav aria-label="FAQ categories" className="mt-3.5 space-y-1">
               {FAQ_CATEGORIES.map((category) => {
                 const Icon = category.icon;
                 const active = !isSearching && selectedCategory === category.slug;
@@ -260,10 +260,10 @@ export function FaqsPageView() {
                       setSelectedCategory(category.slug);
                     }}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-[14px] font-medium transition-colors",
+                      "flex w-full items-center gap-3 rounded-[var(--ph-radius-sm)] border-l-[3px] px-3 py-2.5 text-left text-[14px] font-medium transition-colors cursor-pointer",
                       active
-                        ? "border-l-[3px] border-[var(--ph-color-soft-gold)] bg-[var(--ph-ui-tint-slate-subtle)] font-semibold text-[var(--ph-color-midnight-navy)]"
-                        : "text-[var(--ph-color-text-secondary)] hover:bg-[var(--ph-color-pearl)] hover:text-[var(--ph-color-midnight-navy)]",
+                        ? "border-[var(--ph-color-soft-gold)] bg-[var(--ph-ui-tint-slate-bg)] font-semibold text-[var(--ph-color-midnight-navy)]"
+                        : "border-transparent text-[var(--ph-color-text-secondary)] hover:bg-[var(--ph-color-pearl)]/70 hover:text-[var(--ph-color-midnight-navy)]",
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />

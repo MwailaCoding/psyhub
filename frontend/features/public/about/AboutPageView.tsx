@@ -137,30 +137,30 @@ export function AboutPageView() {
       </PublicSection>
 
       {/* 3. Different needs. One platform. (2 Pillar Cards) */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <div className="mx-auto max-w-2xl text-center">
           <Heading level="h2" tone="navy">
             Different needs. One platform.
           </Heading>
-          <Text tone="secondary" className="mt-3">
+          <Text tone="secondary" className="mt-2">
             Two clearly defined ways to engage, depending on what fits you right now.
           </Text>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="relative overflow-hidden rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-7 sm:p-8 shadow-[var(--ph-shadow-card)]">
-            <div className="pointer-events-none absolute right-0 bottom-0 h-28 w-28 opacity-45">
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <div className="ph-glass-slate ph-interactive-card relative overflow-hidden rounded-[20px] p-6 sm:p-7">
+            <div className="pointer-events-none absolute right-0 bottom-0 h-28 w-28 opacity-55">
               <PublicArtwork variant="corner-wave" tone="slate" />
             </div>
-            <div className="relative z-10 flex h-full flex-col justify-between gap-6">
+            <div className="relative z-10 flex h-full flex-col justify-between gap-5">
               <div>
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ph-ui-tint-slate-subtle)] text-[var(--ph-color-slate-blue)]">
+                <div className="ph-glass-pill inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--ph-color-slate-blue)]">
                   <Users className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <Heading level="h3" tone="navy" className="mt-5">
+                <Heading level="h3" tone="navy" className="mt-4">
                   Professional Support
                 </Heading>
-                <Text tone="secondary" className="mt-3">
+                <Text tone="secondary" className="mt-2">
                   Explore practitioner profiles, review consultation services, and connect with a
                   verified mental wellness professional suited to your goals.
                 </Text>
@@ -177,19 +177,19 @@ export function AboutPageView() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-7 sm:p-8 shadow-[var(--ph-shadow-card)]">
-            <div className="pointer-events-none absolute right-0 bottom-0 h-28 w-28 opacity-50">
+          <div className="ph-glass-gold ph-interactive-card relative overflow-hidden rounded-[20px] p-6 sm:p-7">
+            <div className="pointer-events-none absolute right-0 bottom-0 h-28 w-28 opacity-60">
               <PublicArtwork variant="corner-wave" tone="gold" />
             </div>
-            <div className="relative z-10 flex h-full flex-col justify-between gap-6">
+            <div className="relative z-10 flex h-full flex-col justify-between gap-5">
               <div>
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ph-ui-tint-gold-subtle)] text-[var(--ph-color-midnight-navy)]">
+                <div className="ph-glass-pill inline-flex h-11 w-11 items-center justify-center rounded-xl text-[var(--ph-color-midnight-navy)]">
                   <BookOpen className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <Heading level="h3" tone="navy" className="mt-5">
+                <Heading level="h3" tone="navy" className="mt-4">
                   Learning Programmes
                 </Heading>
-                <Text tone="secondary" className="mt-3">
+                <Text tone="secondary" className="mt-2">
                   Browse structured, self-paced mental wellness programmes created by practitioners
                   to build practical understanding and everyday skills.
                 </Text>
@@ -209,42 +209,42 @@ export function AboutPageView() {
       </PublicSection>
 
       {/* 4. Different ways to access support and learning. */}
-      <PublicSection surface="white" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <div className="mx-auto max-w-2xl text-center">
           <Heading level="h2" tone="navy">
             Different ways to access support and learning.
           </Heading>
-          <Text tone="secondary" className="mt-3">
+          <Text tone="secondary" className="mt-2">
             A calm, transparent flow from initial discovery to ongoing engagement.
           </Text>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {JOURNEY_STEPS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="relative rounded-[18px] border border-[var(--ph-color-border)] bg-[var(--ph-color-pearl)] p-6"
+                className="ph-glass-card ph-interactive-card relative rounded-[18px] p-5"
               >
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--ph-color-surface-white)] text-[var(--ph-color-slate-blue)] shadow-xs">
+                  <div className="ph-glass-pill inline-flex h-10 w-10 items-center justify-center rounded-xl text-[var(--ph-color-slate-blue)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <span className="font-[family-name:var(--ph-font-display)] text-[13px] font-bold tracking-[0.08em] text-[var(--ph-color-slate-blue)]">
                     {item.step}
                   </span>
                 </div>
-                <Heading level="h4" tone="navy" className="mt-4">
+                <Heading level="h4" tone="navy" className="mt-3.5">
                   {item.title}
                 </Heading>
-                <Text variant="supporting" tone="secondary" className="mt-2">
+                <Text variant="supporting" tone="secondary" className="mt-1.5">
                   {item.description}
                 </Text>
                 {idx < JOURNEY_STEPS.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 -right-3.5 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] text-[var(--ph-color-slate-blue)] lg:inline-flex"
+                    className="ph-glass-pill pointer-events-none absolute top-1/2 -right-3.5 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--ph-color-slate-blue)] lg:inline-flex"
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
@@ -256,29 +256,29 @@ export function AboutPageView() {
       </PublicSection>
 
       {/* 5. Our Approach */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <div className="mx-auto max-w-2xl text-center">
           <Heading level="h2" tone="navy">
             Our Approach
           </Heading>
-          <Text tone="secondary" className="mt-3">
+          <Text tone="secondary" className="mt-2">
             Guided by clear principles around safety, clarity, and user respect.
           </Text>
         </div>
 
-        <div className="mt-10 rounded-[20px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-6 sm:p-8 shadow-[var(--ph-shadow-card)]">
+        <div className="ph-glass-card mt-6 rounded-[20px] p-6 sm:p-7">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[var(--ph-color-soft-gold)]/45">
             {APPROACH_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
                 <div key={pillar.title} className="lg:px-6 first:lg:pl-0 last:lg:pr-0">
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--ph-ui-tint-slate-subtle)] text-[var(--ph-color-slate-blue)]">
+                  <div className="ph-glass-slate inline-flex h-10 w-10 items-center justify-center rounded-xl text-[var(--ph-color-slate-blue)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <Heading level="h4" tone="navy" className="mt-4">
+                  <Heading level="h4" tone="navy" className="mt-3.5">
                     {pillar.title}
                   </Heading>
-                  <Text variant="supporting" tone="secondary" className="mt-2">
+                  <Text variant="supporting" tone="secondary" className="mt-1.5">
                     {pillar.description}
                   </Text>
                 </div>
@@ -289,7 +289,7 @@ export function AboutPageView() {
       </PublicSection>
 
       {/* 6. Bottom Dark CTA Banner */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         <PublicCtaBanner
           variant="navy"
           contained={false}

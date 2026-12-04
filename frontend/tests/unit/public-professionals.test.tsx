@@ -62,6 +62,30 @@ describe("Public Professionals Pages (PUB-04, PUB-05)", () => {
       ).toBeInTheDocument();
     });
     expect(screen.getByText(/corr-dir-500/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", {
+        name: /Preview Sample Data \(Dev Only\)/i,
+      }),
+    ).not.toBeInTheDocument();
+
+    // When explicit dev mock flag is enabled, the 1-click preview toggle becomes available
+    const prevFlag = process.env.NEXT_PUBLIC_ENABLE_MOCK_FALLBACKS;
+    process.env.NEXT_PUBLIC_ENABLE_MOCK_FALLBACKS = "true";
+    try {
+      fireEvent.click(screen.getByRole("button", { name: /Try Again/i }));
+      const previewBtn = await screen.findByRole("button", {
+        name: /Preview Sample Data \(Dev Only\)/i,
+      });
+      fireEvent.click(previewBtn);
+      await waitFor(() => {
+        expect(screen.getByText("Dr. Grace Mwangi")).toBeInTheDocument();
+      });
+      expect(
+        screen.getByText(/Development preview data active/i),
+      ).toBeInTheDocument();
+    } finally {
+      process.env.NEXT_PUBLIC_ENABLE_MOCK_FALLBACKS = prevFlag;
+    }
   });
 
   it("PUB-04 renders isolated populated directory cards, keyword search, and honest unsupported filter notes", async () => {

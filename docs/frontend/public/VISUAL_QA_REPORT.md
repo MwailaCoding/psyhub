@@ -23,6 +23,7 @@
 
 ## 2. Captured Reference Screenshots (`docs/frontend/public/screenshots/`)
 
+### Initial Production QA (`next start`)
 - `PUB-01_desktop.png` / `PUB-01_home_desktop.png` / `PUB-01_tablet.png` / `PUB-01_mobile.png`
 - `PUB-02_about_desktop.png`
 - `PUB-03_services_desktop.png`
@@ -36,3 +37,14 @@
 - `PUB-11_privacy_desktop.png`
 - `PUB-12_terms_desktop.png`
 - `PUB-13_404_desktop.png`
+
+### v2 Glassmorphism, Tight Spacing & Populated Dev-Preview QA (`next dev`)
+- `v2_PUB-01_home_desktop.png` / `v2_PUB-01_home_mobile.png`
+- `v2_PUB-02_about_desktop.png`
+- `v2_PUB-03_services_desktop.png`
+- `v2_PUB-04_directory_populated_desktop.png` (verified via 1-click Dev Preview on `500`)
+- `v2_PUB-05_profile_populated_desktop.png`
+- `v2_PUB-06_programmes_populated_desktop.png` (verified via 1-click Dev Preview on `500`)
+- `v2_PUB-07_detail_populated_desktop.png`
+- `v2_PUB-08_how_it_works_desktop.png`
+- `v2_PUB-09_faqs_desktop.png`

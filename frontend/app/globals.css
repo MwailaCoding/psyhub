@@ -59,7 +59,60 @@
 
 /* Additive Public Website Utilities (PH-FE-002) */
 .ph-hero-wash {
-  background-image: var(--ph-ui-hero-wash-slate), var(--ph-ui-hero-wash-gold);
+  background-image:
+    var(--ph-ui-hero-wash-slate),
+    var(--ph-ui-hero-wash-gold),
+    var(--ph-ui-page-wash-left);
+}
+
+.ph-page-aura {
+  background-image: var(--ph-ui-page-wash-left), var(--ph-ui-page-wash-right);
+}
+
+.ph-glass-card {
+  background-color: var(--ph-ui-glass-white);
+  border: 1px solid var(--ph-color-border);
+  box-shadow: var(--ph-ui-glass-shadow);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.ph-glass-slate {
+  background-color: var(--ph-ui-glass-slate);
+  border: 1px solid var(--ph-ui-tint-slate-border);
+  box-shadow: var(--ph-ui-glass-shadow);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.ph-glass-gold {
+  background-color: var(--ph-ui-glass-gold);
+  border: 1px solid var(--ph-ui-tint-gold-border);
+  box-shadow: var(--ph-ui-glass-shadow);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.ph-glass-pill {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--ph-ui-glass-border);
+  box-shadow: var(--ph-ui-shadow-md);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.ph-interactive-card {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.ph-interactive-card:hover {
+  box-shadow: 0 14px 32px -10px rgba(11, 31, 59, 0.14),
+    0 2px 6px rgba(11, 31, 59, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-color: color-mix(in srgb, var(--ph-color-slate-blue) 30%, var(--ph-color-border));
 }
 
 .ph-prose-legal {
@@ -69,5 +122,9 @@
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .ph-interactive-card:hover {
+    transform: translateY(-2px);
   }
 }

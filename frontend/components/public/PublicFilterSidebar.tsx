@@ -3,7 +3,6 @@
 import React, { useId, useState } from "react";
 import { ChevronDown, ChevronUp, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { RadioGroup, type RadioOption } from "@/components/ui/RadioGroup";
 import { Select, type SelectOption } from "@/components/ui/Select";
@@ -263,8 +262,8 @@ export function PublicFilterSidebar({
   }
 
   return (
-    <Card surface="white" padding="md" elevated={false}>
+    <div className="ph-glass-card rounded-[var(--ph-radius-xl)] p-5">
       {inner}
-    </Card>
+    </div>
   );
 }

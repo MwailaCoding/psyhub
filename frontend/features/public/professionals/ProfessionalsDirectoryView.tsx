@@ -85,9 +85,14 @@ export function ProfessionalsDirectoryView({
     };
   }, [searchParams]);
 
+  const [devPreviewActive, setDevPreviewActive] = useState(false);
+
   const devPreviewQueryFlag =
     searchParams.get("devMock") === "1" && isDevMockEnabled();
-  const allowDevMockFallback = useDevMockOnServerError || devPreviewQueryFlag;
+  const allowDevMockFallback =
+    useDevMockOnServerError ||
+    devPreviewQueryFlag ||
+    (devPreviewActive && isDevMockEnabled());
 
   const {
     items,
@@ -274,16 +279,30 @@ export function ProfessionalsDirectoryView({
       />
 
       {/* 2. Main 2-Column Workspace */}
-      <PublicSection surface="pearl" spacing="md">
+      <PublicSection surface="pearl" spacing="sm">
         {source === "dev-mock" && (
-          <Alert variant="warning" title="Development preview data active" className="mb-6">
-            Showing isolated development-only fixtures because the live database-backed
-            directory returned a server error. Staging and production always display live API
-            responses.
+          <Alert variant="warning" title="Development preview data active" className="mb-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>
+                Showing isolated development-only fixtures because the live database-backed
+                directory returned a server error. Staging and production always display live API
+                responses.
+              </span>
+              {devPreviewActive && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setDevPreviewActive(false)}
+                >
+                  Return to Live Error
+                </Button>
+              )}
+            </div>
           </Alert>
         )}
 
-        <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr]">
+        <div className="grid items-start gap-6 lg:grid-cols-[280px_1fr]">
           {/* Left Desktop Sidebar */}
           <div className="hidden lg:block">
             <PublicFilterSidebar
@@ -298,9 +317,9 @@ export function ProfessionalsDirectoryView({
           </div>
 
           {/* Main Results Column */}
-          <div className="min-w-0 space-y-6">
+          <div className="min-w-0 space-y-5">
             {/* Toolbar & Live Count */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] px-5 py-4 shadow-xs">
+            <div className="ph-glass-card flex flex-wrap items-center justify-between gap-4 rounded-[16px] px-5 py-3.5">
               <div className="flex items-center gap-3">
                 <PublicMobileFilterDrawer
                   title="Filter Professionals"
@@ -379,6 +398,18 @@ export function ProfessionalsDirectoryView({
                 correlationId={correlationId ?? undefined}
                 onRetry={() => void refetch(query)}
                 retryLabel="Try Again"
+                action={
+                  error.isServerError && isDevMockEnabled() ? (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setDevPreviewActive(true)}
+                    >
+                      Preview Sample Data (Dev Only)
+                    </Button>
+                  ) : undefined
+                }
               />
             )}
 
@@ -400,7 +431,11 @@ export function ProfessionalsDirectoryView({
             {!loading && !error && items.length > 0 && (
               <div className="space-y-4">
                 {items.map((item) => (
-                  <ProfessionalDirectoryCard key={item.id} item={item} />
+                  <ProfessionalDirectoryCard
+                    key={item.id}
+                    item={item}
+                    devMock={source === "dev-mock"}
+                  />
                 ))}
               </div>
             )}
@@ -425,15 +460,24 @@ export function ProfessionalsDirectoryView({
   );
 }
 
-function ProfessionalDirectoryCard({ item }: { item: PublicProfessionalItemDTO }) {
+function ProfessionalDirectoryCard({
+  item,
+  devMock = false,
+}: {
+  item: PublicProfessionalItemDTO;
+  devMock?: boolean;
+}) {
   const { displayName, roleSubtitle } = parseProfessionalDisplay(
     item.professional_title,
   );
   const formattedRate = formatMoney(item.default_hourly_rate, item.currency);
   const profileSlugOrId = item.slug || item.id;
+  const profileHref = devMock
+    ? `/professionals/${encodeURIComponent(profileSlugOrId)}?devMock=1`
+    : `/professionals/${encodeURIComponent(profileSlugOrId)}`;
 
   return (
-    <article className="rounded-[18px] border border-[var(--ph-color-border)] bg-[var(--ph-color-surface-white)] p-5 sm:p-6 shadow-[var(--ph-shadow-card)] transition-shadow hover:shadow-md">
+    <article className="ph-glass-card ph-interactive-card rounded-[18px] p-5 sm:p-6">
       <div className="grid items-start gap-5 md:grid-cols-[auto_1fr_auto]">
         {/* Portrait Avatar or Monogram */}
         <PublicPortraitAvatar
@@ -448,7 +492,7 @@ function ProfessionalDirectoryCard({ item }: { item: PublicProfessionalItemDTO }
           <div className="flex flex-wrap items-center gap-2">
             <Heading level="h3" tone="navy" className="text-[20px]">
               <Link
-                href={`/professionals/${encodeURIComponent(profileSlugOrId)}`}
+                href={profileHref}
                 className="hover:text-[var(--ph-color-slate-blue)] hover:underline underline-offset-4"
               >
                 {displayName}
@@ -499,7 +543,7 @@ function ProfessionalDirectoryCard({ item }: { item: PublicProfessionalItemDTO }
             </p>
           </div>
           <Link
-            href={`/professionals/${encodeURIComponent(profileSlugOrId)}`}
+            href={profileHref}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[var(--ph-color-midnight-navy)] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-[var(--ph-ui-navy-hover)]"
           >
             <span>View Profile</span>
