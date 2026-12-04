@@ -11,9 +11,9 @@ export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
 
 const LEVEL_CLASSES: Record<HeadingLevel, string> = {
   display:
-    "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-display)] font-extrabold leading-[1.12] tracking-[-0.02em]",
-  h1: "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-h1)] font-bold leading-[1.18] tracking-[-0.015em]",
-  h2: "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-h2)] font-bold leading-[1.24] tracking-[-0.01em]",
+    "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-display)] font-semibold leading-[1.14] tracking-[-0.015em]",
+  h1: "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-h1)] font-semibold leading-[1.18] tracking-[-0.012em]",
+  h2: "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-h2)] font-semibold leading-[1.24] tracking-[-0.008em]",
   h3: "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-h3)] font-semibold leading-[1.3]",
   h4: "font-[family-name:var(--ph-font-display)] text-[length:var(--ph-type-h4)] font-semibold leading-[1.35]",
 };

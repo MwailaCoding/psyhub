@@ -25,10 +25,10 @@ describe("Public Editorial Pages (PUB-02, PUB-03, PUB-08)", () => {
   it("renders PUB-02 About sections, purpose banner, approach pillars, and safe copy", () => {
     render(<AboutPageView />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /A little more about PsychHub\./i,
+      /A calmer way to begin\./i,
     );
     expect(
-      screen.getByText(/Mental wellness support and learning, brought together\./i),
+      screen.getByText(/Care and learning, side by side\./i),
     ).toBeInTheDocument();
     expect(screen.getByText("Our Approach")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Explore Services/i })).toHaveAttribute(
@@ -44,7 +44,7 @@ describe("Public Editorial Pages (PUB-02, PUB-03, PUB-08)", () => {
   it("renders PUB-03 Services two pillars with matching header dropdown anchor IDs", () => {
     const { container } = render(<ServicesPageView />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Support and learning, in one place\./i,
+      /Two paths to support your wellbeing\./i,
     );
     expect(container.querySelector("#professional-support")).toBeInTheDocument();
     expect(container.querySelector("#learning-growth")).toBeInTheDocument();
@@ -85,7 +85,15 @@ describe("Public Editorial Pages (PUB-02, PUB-03, PUB-08)", () => {
     // Age eligibility baseline (`CONFLICT-10`)
     expect(screen.getByText(/Age & eligibility baseline:/i)).toBeInTheDocument();
     expect(screen.getByText(/under 13 are ineligible/i)).toBeInTheDocument();
-    // Canonical header/footer includes "How It Works"
-    expect(screen.getAllByRole("link", { name: "How It Works" }).length).toBeGreaterThanOrEqual(2);
+    // Footer exposes How It Works & header Services menu offers How It Works
+    expect(screen.getByRole("link", { name: "How It Works" })).toHaveAttribute(
+      "href",
+      "/how-it-works",
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Services/i }));
+    expect(screen.getByRole("menuitem", { name: /How It Works/i })).toHaveAttribute(
+      "href",
+      "/how-it-works",
+    );
   });
 });

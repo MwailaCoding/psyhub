@@ -8,7 +8,6 @@ import { PublicAccentPhrase, PublicHero } from "@/components/public/PublicHero";
 import { PublicPageShell } from "@/components/public/PublicPageShell";
 import { PublicSection } from "@/components/public/PublicSection";
 import { PublicStickyToc, type PublicTocItem } from "@/components/public/PublicStickyToc";
-import { Alert } from "@/components/ui/Alert";
 import { Heading, Text } from "@/components/ui/Typography";
 import { publicService } from "@/services";
 import type { PublicPrivacyNoticeStatusDTO } from "@/types/domain";
@@ -190,14 +189,14 @@ export function PrivacyPageView() {
               <Calendar className="h-4 w-4 text-[var(--ph-color-slate-blue)]" aria-hidden="true" />
               {liveNotice
                 ? `Effective: ${liveNotice.effective_date}`
-                : "Status: v0.1 planning baseline"}
+                : "Website Edition"}
             </span>
             <span className="hidden sm:inline text-[var(--ph-color-border)]">|</span>
             <span className="inline-flex items-center gap-1.5">
               <RefreshCw className="h-4 w-4 text-[var(--ph-color-slate-blue)]" aria-hidden="true" />
               {liveNotice
                 ? `Version: ${liveNotice.version_label}`
-                : "Pending final legal publication sign-off"}
+                : "Published for public reading"}
             </span>
           </div>
         }
@@ -222,18 +221,10 @@ export function PrivacyPageView() {
                   Privacy Notice
                 </Heading>
                 <Text tone="secondary" className="mt-2">
-                  This document explains PsychHub&apos;s privacy safeguards for public
-                  website visitors, clients, and learners. Website reading format.
+                  This notice sets out PsychHub&apos;s privacy safeguards for website
+                  visitors, clients, and learners.
                 </Text>
               </div>
-
-              {!liveNotice && (
-                <Alert variant="info" title="Baseline public reading notice">
-                  Displaying the v0.1 public website baseline notice while live
-                  privacy-version administration remains restricted to signed-in
-                  sessions.
-                </Alert>
-              )}
 
               {liveNotice ? (
                 <div className="whitespace-pre-line border-t border-[var(--ph-color-border)] pt-6 text-[15px] leading-relaxed text-[var(--ph-color-text-secondary)]">

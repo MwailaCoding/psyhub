@@ -150,7 +150,7 @@ export function HomePageView() {
             <PublicAccentPhrase>deserves space.</PublicAccentPhrase>
           </>
         }
-        description="Discover professional support and learning experiences that help you navigate life, understand yourself and grow."
+        description="Connect with qualified practitioners for private online sessions, or follow practical mental health courses at your own pace."
         actions={
           <div className="flex w-full flex-col items-start gap-3">
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">

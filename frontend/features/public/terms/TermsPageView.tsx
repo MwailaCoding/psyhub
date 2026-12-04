@@ -6,7 +6,6 @@ import { PublicAccentPhrase, PublicHero } from "@/components/public/PublicHero";
 import { PublicPageShell } from "@/components/public/PublicPageShell";
 import { PublicSection } from "@/components/public/PublicSection";
 import { PublicStickyToc, type PublicTocItem } from "@/components/public/PublicStickyToc";
-import { Alert } from "@/components/ui/Alert";
 import { Heading, Text } from "@/components/ui/Typography";
 
 interface TermsSection {
@@ -232,12 +231,12 @@ export function TermsPageView() {
           <div className="flex flex-wrap items-center gap-4 pt-1 text-[13px] font-medium text-[var(--ph-color-text-secondary)]">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-[var(--ph-color-slate-blue)]" aria-hidden="true" />
-              Version: v0.1 planning baseline
+              Website Edition
             </span>
             <span className="hidden sm:inline text-[var(--ph-color-border)]">|</span>
             <span className="inline-flex items-center gap-1.5">
               <RefreshCw className="h-4 w-4 text-[var(--ph-color-slate-blue)]" aria-hidden="true" />
-              Status: Pending final legal ratification
+              Published for public reading
             </span>
           </div>
         }
@@ -266,11 +265,6 @@ export function TermsPageView() {
                   professional services, programmes and related features on the platform.
                 </Text>
               </div>
-
-              <Alert variant="info" title="v0.1 Public Baseline">
-                Presented for website reading. Final corporate legal details and
-                ratified commercial terms remain subject to formal client sign-off.
-              </Alert>
 
               <div className="divide-y divide-[var(--ph-color-border)] border-t border-[var(--ph-color-border)]">
                 {TERMS_SECTIONS.map((section) => (

@@ -3,6 +3,10 @@ import { cn } from "@/lib/utils/cn";
 
 export type PublicArtworkVariant =
   | "hero-profile"
+  | "hero-horizon"
+  | "hero-compass"
+  | "hero-directory"
+  | "hero-learning"
   | "leaf-cluster"
   | "corner-wave"
   | "signpost-404"
@@ -148,6 +152,168 @@ export function PublicArtwork({
           strokeOpacity="0.55"
           strokeWidth="1.5"
           strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (variant === "hero-horizon") {
+    return (
+      <svg
+        viewBox="0 0 440 320"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={cn("h-auto w-full select-none", className)}
+        data-artwork-variant="hero-horizon"
+        {...a11yProps}
+      >
+        <circle cx="220" cy="148" r="116" fill="var(--ph-color-soft-gold)" fillOpacity="0.16" />
+        <circle
+          cx="220"
+          cy="148"
+          r="94"
+          stroke="var(--ph-color-soft-gold)"
+          strokeOpacity="0.45"
+          strokeWidth="1.5"
+          strokeDasharray="6 6"
+        />
+        <circle cx="220" cy="138" r="48" fill="var(--ph-color-soft-gold)" fillOpacity="0.82" />
+        <path
+          d="M64 236C128 188 198 182 274 214C320 233 360 236 392 224V276H64V236Z"
+          fill="var(--ph-color-slate-blue)"
+          fillOpacity="0.85"
+        />
+        <path
+          d="M48 256C126 226 196 228 268 248C324 264 366 254 404 242V284H48V256Z"
+          fill="var(--ph-color-midnight-navy)"
+        />
+        <path
+          d="M196 194C198 156 206 122 222 92"
+          stroke="var(--ph-color-midnight-navy)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M206 164C182 148 174 126 184 108C204 114 214 134 206 164Z"
+          fill="var(--ph-color-slate-blue)"
+        />
+      </svg>
+    );
+  }
+
+  if (variant === "hero-compass") {
+    return (
+      <svg
+        viewBox="0 0 420 320"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={cn("h-auto w-full select-none", className)}
+        data-artwork-variant="hero-compass"
+        {...a11yProps}
+      >
+        <ellipse cx="164" cy="164" rx="112" ry="112" fill="var(--ph-color-slate-blue)" fillOpacity="0.1" />
+        <ellipse cx="268" cy="156" rx="108" ry="108" fill="var(--ph-color-soft-gold)" fillOpacity="0.16" />
+        <circle
+          cx="216"
+          cy="160"
+          r="98"
+          stroke="var(--ph-color-midnight-navy)"
+          strokeOpacity="0.18"
+          strokeWidth="1.5"
+        />
+        {/* Balanced twin pathways */}
+        <path
+          d="M126 238C152 178 182 142 216 142C250 142 280 178 306 238"
+          stroke="var(--ph-color-slate-blue)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <circle cx="154" cy="156" r="24" fill="var(--ph-color-slate-blue)" fillOpacity="0.9" />
+        <circle cx="278" cy="156" r="24" fill="var(--ph-color-soft-gold)" />
+        <circle cx="216" cy="108" r="14" fill="var(--ph-color-midnight-navy)" />
+        <path
+          d="M154 156H278"
+          stroke="var(--ph-color-midnight-navy)"
+          strokeOpacity="0.45"
+          strokeWidth="1.5"
+          strokeDasharray="4 4"
+        />
+      </svg>
+    );
+  }
+
+  if (variant === "hero-directory") {
+    return (
+      <svg
+        viewBox="0 0 420 320"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={cn("h-auto w-full select-none", className)}
+        data-artwork-variant="hero-directory"
+        {...a11yProps}
+      >
+        <circle cx="210" cy="160" r="118" fill="var(--ph-color-slate-blue)" fillOpacity="0.12" />
+        <rect
+          x="104"
+          y="88"
+          width="212"
+          height="144"
+          rx="22"
+          fill="var(--ph-color-surface-white)"
+          fillOpacity="0.88"
+          stroke="var(--ph-color-border)"
+          strokeWidth="1.5"
+        />
+        <circle cx="154" cy="144" r="24" fill="var(--ph-color-slate-blue)" />
+        <path
+          d="M126 198C128 182 140 172 154 172C168 172 180 182 182 198"
+          stroke="var(--ph-color-midnight-navy)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <rect x="200" y="124" width="90" height="12" rx="6" fill="var(--ph-color-midnight-navy)" />
+        <rect x="200" y="148" width="68" height="9" rx="4.5" fill="var(--ph-color-slate-blue)" fillOpacity="0.65" />
+        <rect x="200" y="168" width="80" height="9" rx="4.5" fill="var(--ph-color-cool-grey)" fillOpacity="0.7" />
+        <rect x="200" y="190" width="52" height="16" rx="8" fill="var(--ph-color-soft-gold)" />
+      </svg>
+    );
+  }
+
+  if (variant === "hero-learning") {
+    return (
+      <svg
+        viewBox="0 0 420 320"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={cn("h-auto w-full select-none", className)}
+        data-artwork-variant="hero-learning"
+        {...a11yProps}
+      >
+        <circle cx="210" cy="160" r="116" fill="var(--ph-color-soft-gold)" fillOpacity="0.16" />
+        <path
+          d="M96 106C136 96 176 104 210 124C244 104 284 96 324 106V224C284 214 244 222 210 242C176 222 136 214 96 224V106Z"
+          fill="var(--ph-color-surface-white)"
+          fillOpacity="0.92"
+          stroke="var(--ph-color-midnight-navy)"
+          strokeOpacity="0.35"
+          strokeWidth="1.75"
+        />
+        <path
+          d="M210 124V242"
+          stroke="var(--ph-color-soft-gold)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <rect x="122" y="136" width="66" height="8" rx="4" fill="var(--ph-color-slate-blue)" fillOpacity="0.7" />
+        <rect x="122" y="154" width="54" height="7" rx="3.5" fill="var(--ph-color-cool-grey)" />
+        <rect x="122" y="172" width="60" height="7" rx="3.5" fill="var(--ph-color-cool-grey)" />
+        <path
+          d="M266 196C252 172 254 146 270 128C284 146 284 172 268 196"
+          fill="var(--ph-color-soft-gold)"
+        />
+        <path
+          d="M262 198C240 188 228 172 230 154C248 158 258 174 264 196"
+          fill="var(--ph-color-slate-blue)"
         />
       </svg>
     );

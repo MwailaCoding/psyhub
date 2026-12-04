@@ -217,7 +217,7 @@ export function FaqsPageView() {
             <PublicAccentPhrase>We&apos;ve got answers.</PublicAccentPhrase>
           </>
         }
-        description="Explore clear answers about finding a professional, enrolling in self-paced programmes, account eligibility, and privacy."
+        description="Clear answers on booking an online session, learning at your own pace, age eligibility, and how we protect your privacy."
         artwork={
           <PublicArtwork
             variant="leaf-cluster"

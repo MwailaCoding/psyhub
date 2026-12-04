@@ -138,11 +138,11 @@ export function ServicesPageView() {
         titleLevel="h1"
         title={
           <>
-            Support and learning,{" "}
-            <PublicAccentPhrase>in one place.</PublicAccentPhrase>
+            Two paths to support your{" "}
+            <PublicAccentPhrase>wellbeing.</PublicAccentPhrase>
           </>
         }
-        description="Explore two complementary pathways — connecting with verified mental wellness professionals and learning through structured self-paced programmes."
+        description="Work one-to-one with a qualified practitioner, learn through self-paced courses, or combine both at your own rhythm."
         actions={
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <PublicPillLink
@@ -163,8 +163,8 @@ export function ServicesPageView() {
         }
         artwork={
           <PublicArtwork
-            variant="hero-profile"
-            alt="PsychHub services pathway illustration"
+            variant="hero-compass"
+            alt="PsychHub two-pathway balance illustration"
           />
         }
       />

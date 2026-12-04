@@ -43,30 +43,34 @@ export function PublicEyebrow({
 
 export interface PublicAccentPhraseProps {
   children: React.ReactNode;
+  underline?: boolean;
   className?: string;
 }
 
 /**
- * Accessible emphasized hero headline phrase (`CONFLICT-06`).
- * Uses Slate Blue (`#2F4E73`, 7.90:1 contrast on Pearl) paired with a decorative
- * Soft Gold underline rule instead of low-contrast gold text on light backgrounds.
+ * Calm editorial emphasis phrase using Lora italic in WCAG-safe Slate Blue
+ * paired with a hairline Soft Gold underline.
  */
 export function PublicAccentPhrase({
   children,
+  underline = true,
   className,
 }: PublicAccentPhraseProps) {
   return (
     <span
       className={cn(
-        "relative inline-block pb-1.5 text-[var(--ph-color-slate-blue)]",
+        "relative inline-block italic font-medium text-[var(--ph-color-slate-blue)]",
+        underline && "pb-1",
         className,
       )}
     >
       <span className="relative z-10">{children}</span>
-      <span
-        aria-hidden="true"
-        className="absolute right-0 bottom-0 left-0 z-0 h-[4px] rounded-full bg-[var(--ph-color-soft-gold)] opacity-85"
-      />
+      {underline && (
+        <span
+          aria-hidden="true"
+          className="absolute right-0 bottom-0 left-0 z-0 h-[2.5px] rounded-full bg-[var(--ph-color-soft-gold)] opacity-85"
+        />
+      )}
     </span>
   );
 }

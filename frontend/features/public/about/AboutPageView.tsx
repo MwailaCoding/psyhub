@@ -92,23 +92,23 @@ export function AboutPageView() {
         titleLevel="h1"
         title={
           <>
-            A little more{" "}
-            <PublicAccentPhrase>about PsychHub.</PublicAccentPhrase>
+            A calmer way{" "}
+            <PublicAccentPhrase>to begin.</PublicAccentPhrase>
           </>
         }
-        description="PsychHub brings together qualified mental wellness professionals and structured self-guided learning programmes in one calm, welcoming platform."
+        description="PsychHub brings independent mental health practitioners and guided self-learning together so finding support feels clear from day one."
         tagline="Learn • Connect • Thrive"
         artwork={
           <PublicArtwork
-            variant="hero-profile"
-            alt="PsychHub botanical profile illustration"
+            variant="hero-horizon"
+            alt="PsychHub dawn horizon botanical artwork"
           />
         }
       />
 
       {/* 2. Our Purpose Dark Banner */}
       <PublicSection surface="pearl" spacing="sm">
-        <div className="relative overflow-hidden rounded-[24px] bg-[var(--ph-color-midnight-navy)] px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14">
+        <div className="relative overflow-hidden rounded-[24px] bg-[var(--ph-color-midnight-navy)] px-6 py-9 text-white sm:px-10 sm:py-10 lg:px-14">
           <div className="pointer-events-none absolute -right-10 bottom-0 h-56 w-56 opacity-25 sm:h-72 sm:w-72">
             <PublicArtwork variant="leaf-cluster" tone="mixed" />
           </div>
@@ -116,12 +116,12 @@ export function AboutPageView() {
             <div className="max-w-2xl space-y-4">
               <PublicEyebrow tone="dark">OUR PURPOSE</PublicEyebrow>
               <Heading level="h2" tone="inverse">
-                Mental wellness support and learning, brought together.
+                Care and learning, side by side.
               </Heading>
               <Text tone="cool-grey" className="leading-relaxed">
-                Finding trustworthy mental wellness information and support can feel fragmented.
-                PsychHub was designed to make it easier to explore verified professionals alongside
-                structured, self-paced educational programmes in one clear place.
+                Searching for psychological support often means sorting through scattered sites and
+                unclear directories. PsychHub places qualified practitioners alongside practical
+                courses so you can choose what suits your week.
               </Text>
               <p className="pt-1 font-[family-name:var(--ph-font-display)] text-[15px] font-semibold tracking-[0.01em] text-[var(--ph-color-soft-gold)]">
                 A space to discover support. A space to learn. A space to grow.

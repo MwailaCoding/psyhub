@@ -5,12 +5,16 @@ import { FaqsPageView } from "@/features/public/faqs/FaqsPageView";
 import { ContactPageView } from "@/features/public/contact/ContactPageView";
 import { PrivacyPageView } from "@/features/public/privacy/PrivacyPageView";
 import { TermsPageView } from "@/features/public/terms/TermsPageView";
+import { PortalAccessNoticeView } from "@/features/public/auth-preview/PortalAccessNoticeView";
 import { PublicUnavailableState } from "@/components/public/PublicUnavailableState";
 import { ApiClientError } from "@/lib/api";
 import { publicService } from "@/services";
 
+let mockSearchParams = new URLSearchParams();
+
 vi.mock("next/navigation", () => ({
   usePathname: () => "/faqs",
+  useSearchParams: () => mockSearchParams,
 }));
 
 vi.mock("@/features/auth/SessionProvider", () => ({
@@ -27,6 +31,7 @@ vi.mock("@/features/auth/SessionProvider", () => ({
 describe("Public Support, Legal & 404 Pages (PUB-09 to PUB-13)", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    mockSearchParams = new URLSearchParams();
   });
 
   it("PUB-09 supports global search across all categories and single-open FAQ accordion", () => {
@@ -102,7 +107,7 @@ describe("Public Support, Legal & 404 Pages (PUB-09 to PUB-13)", () => {
     expect(screen.queryByText(/Enquiry received/i)).not.toBeInTheDocument();
   });
 
-  it("PUB-11 handles 401 cleanly and renders all 10 baseline sections without PDF downloads", async () => {
+  it("PUB-11 handles 401 cleanly and renders all 10 sections without internal baseline wording or PDF downloads", async () => {
     vi.spyOn(publicService, "getActivePrivacyNotice").mockResolvedValue({
       data: {
         available: false,
@@ -121,13 +126,14 @@ describe("Public Support, Legal & 404 Pages (PUB-09 to PUB-13)", () => {
     render(<PrivacyPageView />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Baseline public reading notice/i)).toBeInTheDocument();
+      expect(screen.getByText(/Published for public reading/i)).toBeInTheDocument();
     });
+    expect(screen.queryByText(/v0\.1 planning baseline/i)).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /10\. Privacy Contact & Updates/i })).toBeInTheDocument();
     expect(screen.queryByText(/Download PDF/i)).not.toBeInTheDocument();
   });
 
-  it("PUB-12 renders all 16 Terms & Policies sections upholding platform boundaries", () => {
+  it("PUB-12 renders all 16 Terms & Policies sections without internal draft wording", () => {
     render(<TermsPageView />);
 
     expect(
@@ -139,6 +145,7 @@ describe("Public Support, Legal & 404 Pages (PUB-09 to PUB-13)", () => {
     expect(
       screen.getByText(/Enrolling in a programme does not create a clinical relationship/i),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/v0\.1/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Download PDF/i)).not.toBeInTheDocument();
   });
 
@@ -149,6 +156,18 @@ describe("Public Support, Legal & 404 Pages (PUB-09 to PUB-13)", () => {
       screen.getByRole("heading", { level: 1, name: /We couldn.t find that page\./i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Return Home/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /Contact PsychHub/i })).toHaveAttribute(
+      "href",
+      "/contact",
+    );
+  });
+
+  it("Pre-portal /login and /register gateway handles intent query cleanly without faking auth", () => {
+    mockSearchParams = new URLSearchParams("intent=professional");
+    render(<PortalAccessNoticeView mode="register" />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Practitioner onboarding is opening soon\./i }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Contact PsychHub/i })).toHaveAttribute(
       "href",
       "/contact",

@@ -32,9 +32,26 @@ export function PublicMobileNav({
   returnFocusRef,
 }: PublicMobileNavProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const [servicesExpanded, setServicesExpanded] = useState(
-    currentPath.startsWith("/services"),
+  const [expandedIds, setExpandedIds] = useState<string[]>(() =>
+    PUBLIC_NAV_ITEMS.filter(
+      (item) =>
+        item.subItems &&
+        isPublicNavItemActive(
+          currentPath,
+          item.href,
+          item.matchPrefix,
+          item.extraMatchPrefixes,
+        ),
+    ).map((item) => item.id),
   );
+
+  const toggleSection = (sectionId: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(sectionId)
+        ? prev.filter((idItem) => idItem !== sectionId)
+        : [...prev, sectionId],
+    );
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -106,16 +123,19 @@ export function PublicMobileNav({
                 currentPath,
                 item.href,
                 item.matchPrefix,
+                item.extraMatchPrefixes,
               );
 
               if (item.subItems) {
+                const isExpanded = expandedIds.includes(item.id);
+                const submenuId = `${id}-${item.id}-submenu`;
                 return (
                   <li key={item.id} className="flex flex-col">
                     <button
                       type="button"
-                      aria-expanded={servicesExpanded}
-                      aria-controls={`${id}-services-submenu`}
-                      onClick={() => setServicesExpanded((prev) => !prev)}
+                      aria-expanded={isExpanded}
+                      aria-controls={submenuId}
+                      onClick={() => toggleSection(item.id)}
                       className={cn(
                         "flex min-h-[44px] w-full items-center justify-between rounded-[var(--ph-radius-md)] border-l-[3px] px-3.5 py-2.5 text-left text-[15px] transition-colors cursor-pointer",
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]",
@@ -128,15 +148,15 @@ export function PublicMobileNav({
                       <ChevronDown
                         className={cn(
                           "h-4 w-4 transition-transform duration-150",
-                          servicesExpanded && "rotate-180",
+                          isExpanded && "rotate-180",
                         )}
                         aria-hidden="true"
                       />
                     </button>
 
-                    {servicesExpanded && (
+                    {isExpanded && (
                       <ul
-                        id={`${id}-services-submenu`}
+                        id={submenuId}
                         className="mt-1 ml-4 flex flex-col gap-1 border-l border-[var(--ph-color-border)] pl-3"
                       >
                         {item.subItems.map((sub) => (

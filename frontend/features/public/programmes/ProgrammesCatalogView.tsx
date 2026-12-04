@@ -243,19 +243,19 @@ export function ProgrammesCatalogView({
     <PublicPageShell surface="pearl">
       {/* 1. Hero + Search Bar */}
       <PublicHero
-        eyebrow="PSYCHHUB LEARNING"
+        eyebrow="SELF-PACED LEARNING"
         titleLevel="h1"
         title={
           <>
-            Explore programmes for your{" "}
-            <PublicAccentPhrase>mental wellness journey.</PublicAccentPhrase>
+            Practical courses for{" "}
+            <PublicAccentPhrase>everyday wellbeing.</PublicAccentPhrase>
           </>
         }
-        description="Structured, self-paced learning programmes created by verified mental wellness professionals."
+        description="Short, self-guided courses created by practitioners to help you reflect, build skills, and move at your own pace."
         artwork={
           <PublicArtwork
-            variant="hero-profile"
-            alt="PsychHub self-paced learning programmes illustration"
+            variant="hero-learning"
+            alt="PsychHub self-paced learning journal illustration"
           />
         }
         searchBar={

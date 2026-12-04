@@ -35,14 +35,14 @@
   --ph-color-border: #E1E5EA;        /* Maps to design-tokens.json: color.border.default */
 
   /* ========================================================================
-   * 3. Typography Families & Weights (Source: design-tokens.json, psychhub-tokens.css, Guidelines §04)
-   * Note: Manrope and Inter font binaries are NOT bundled in v1.0; load via next/font/google or self-hosted WOFF2.
+   * 3. Typography Families & Weights (Warm Therapeutic Editorial Pairing)
+   *    Self-hosted locally via @fontsource/lora and @fontsource/plus-jakarta-sans
    * ======================================================================== */
-  --ph-font-display: 'Manrope', sans-serif;
-  --ph-font-body: 'Inter', sans-serif;
+  --ph-font-display: 'Lora', Georgia, serif;
+  --ph-font-body: 'Plus Jakarta Sans', sans-serif;
 
-  /* Manrope approved weights: 400, 500, 600, 700, 800 */
-  /* Inter approved weights:   400, 500, 600, 700 */
+  /* Lora editorial weights: 400, 500, 600, 700 (+ italic emphasis) */
+  /* Plus Jakarta Sans weights: 400, 500, 600, 700 */
   --ph-font-weight-regular: 400;
   --ph-font-weight-medium: 500;
   --ph-font-weight-semibold: 600;

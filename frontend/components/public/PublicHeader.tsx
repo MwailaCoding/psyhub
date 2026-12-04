@@ -23,11 +23,11 @@ export interface PublicHeaderProps {
 }
 
 /**
- * Canonical PsychHub Public Website Header (`PUB-01`–`PUB-13`).
- * - Enforces BrandLogo >= 240px with 1344:443 locked aspect ratio (`CONFLICT-05`).
- * - Canonical 8-link desktop nav + keyboard-accessible Services dropdown (`CONFLICT-13`).
- * - Midnight Navy bold active text + Soft Gold bottom accent (`CONFLICT-06`).
- * - Responsive mobile drawer < 1024px leaving clean room at 375px (`CONFLICT-02`).
+ * Minimalist 4-Item PsychHub Public Website Header (`PUB-01`–`PUB-13`).
+ * - BrandLogo (`>= 240px`) anchored left, linking cleanly to `/`.
+ * - Streamlined 4 primary entries (`Professionals`, `Programmes`, `Services v`, `Support v`)
+ *   with shared keyboard-accessible dropdown handling.
+ * - `Sign In` + `Get Started` CTAs right, mobile drawer `< 1024px`.
  */
 export function PublicHeader({
   surface = "white",
@@ -37,38 +37,37 @@ export function PublicHeader({
   const routerPathname = usePathname();
   const pathname = currentPath ?? routerPathname ?? "/";
 
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const servicesContainerRef = useRef<HTMLLIElement>(null);
-  const servicesButtonRef = useRef<HTMLButtonElement>(null);
-  const menuItemRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+  const dropdownContainersRef = useRef<Record<string, HTMLLIElement | null>>({});
+  const dropdownButtonsRef = useRef<Record<string, HTMLButtonElement | null>>({});
+  const menuItemRefs = useRef<Record<string, Array<HTMLAnchorElement | null>>>({});
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
 
-  const servicesMenuId = useId();
-  const mobileNavId = useId();
+  const baseId = useId();
+  const mobileNavId = `${baseId}-mobile-nav`;
 
   useEffect(() => {
-    setServicesOpen(false);
+    setOpenMenuId(null);
     setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!servicesOpen) return;
+    if (!openMenuId) return;
 
     const handlePointerDown = (event: MouseEvent | TouchEvent) => {
-      if (
-        servicesContainerRef.current &&
-        !servicesContainerRef.current.contains(event.target as Node)
-      ) {
-        setServicesOpen(false);
+      const container = dropdownContainersRef.current[openMenuId];
+      if (container && !container.contains(event.target as Node)) {
+        setOpenMenuId(null);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setServicesOpen(false);
-        servicesButtonRef.current?.focus();
+        const closingId = openMenuId;
+        setOpenMenuId(null);
+        dropdownButtonsRef.current[closingId]?.focus();
       }
     };
 
@@ -80,46 +79,49 @@ export function PublicHeader({
       document.removeEventListener("touchstart", handlePointerDown);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [servicesOpen]);
+  }, [openMenuId]);
 
-  const handleServicesTriggerKeyDown = (
+  const handleDropdownTriggerKeyDown = (
+    itemId: string,
     event: React.KeyboardEvent<HTMLButtonElement>,
   ) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setServicesOpen(true);
+      setOpenMenuId(itemId);
       requestAnimationFrame(() => {
-        menuItemRefs.current[0]?.focus();
+        menuItemRefs.current[itemId]?.[0]?.focus();
       });
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      setServicesOpen(true);
+      setOpenMenuId(itemId);
       requestAnimationFrame(() => {
-        const lastIndex = menuItemRefs.current.length - 1;
-        menuItemRefs.current[lastIndex]?.focus();
+        const items = menuItemRefs.current[itemId] ?? [];
+        items[items.length - 1]?.focus();
       });
     }
   };
 
   const handleMenuItemKeyDown = (
+    itemId: string,
     index: number,
     total: number,
     event: React.KeyboardEvent<HTMLAnchorElement>,
   ) => {
+    const items = menuItemRefs.current[itemId] ?? [];
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      menuItemRefs.current[(index + 1) % total]?.focus();
+      items[(index + 1) % total]?.focus();
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      menuItemRefs.current[(index - 1 + total) % total]?.focus();
+      items[(index - 1 + total) % total]?.focus();
     } else if (event.key === "Home") {
       event.preventDefault();
-      menuItemRefs.current[0]?.focus();
+      items[0]?.focus();
     } else if (event.key === "End") {
       event.preventDefault();
-      menuItemRefs.current[total - 1]?.focus();
+      items[total - 1]?.focus();
     } else if (event.key === "Tab") {
-      setServicesOpen(false);
+      setOpenMenuId(null);
     }
   };
 
@@ -134,7 +136,7 @@ export function PublicHeader({
           className,
         )}
       >
-        <Container className="flex h-[68px] items-center justify-between gap-3">
+        <Container className="flex h-[68px] items-center justify-between gap-4">
           <Link
             href="/"
             aria-label="PsychHub Home"
@@ -149,32 +151,46 @@ export function PublicHeader({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center"
+            className="hidden lg:flex items-center justify-center"
           >
-            <ul className="flex items-center gap-4 xl:gap-5">
+            <ul className="flex items-center gap-7 xl:gap-9">
               {PUBLIC_NAV_ITEMS.map((item) => {
                 const active = isPublicNavItemActive(
                   pathname,
                   item.href,
                   item.matchPrefix,
+                  item.extraMatchPrefixes,
                 );
 
                 if (item.subItems) {
                   const subItems = item.subItems;
+                  const isOpen = openMenuId === item.id;
+                  const menuId = `${baseId}-menu-${item.id}`;
+
                   return (
                     <li
                       key={item.id}
-                      ref={servicesContainerRef}
+                      ref={(el) => {
+                        dropdownContainersRef.current[item.id] = el;
+                      }}
                       className="relative"
                     >
                       <button
-                        ref={servicesButtonRef}
+                        ref={(el) => {
+                          dropdownButtonsRef.current[item.id] = el;
+                        }}
                         type="button"
-                        aria-expanded={servicesOpen}
+                        aria-expanded={isOpen}
                         aria-haspopup="menu"
-                        aria-controls={servicesMenuId}
-                        onClick={() => setServicesOpen((prev) => !prev)}
-                        onKeyDown={handleServicesTriggerKeyDown}
+                        aria-controls={menuId}
+                        onClick={() =>
+                          setOpenMenuId((prev) =>
+                            prev === item.id ? null : item.id,
+                          )
+                        }
+                        onKeyDown={(e) =>
+                          handleDropdownTriggerKeyDown(item.id, e)
+                        }
                         className={cn(
                           "inline-flex items-center gap-1 whitespace-nowrap border-b-2 py-2 text-[14px] transition-colors cursor-pointer",
                           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]",
@@ -187,30 +203,38 @@ export function PublicHeader({
                         <ChevronDown
                           className={cn(
                             "h-3.5 w-3.5 transition-transform duration-150",
-                            servicesOpen && "rotate-180",
+                            isOpen && "rotate-180",
                           )}
                           aria-hidden="true"
                         />
                       </button>
 
-                      {servicesOpen && (
+                      {isOpen && (
                         <div
-                          id={servicesMenuId}
+                          id={menuId}
                           role="menu"
-                          aria-label="Services submenu"
+                          aria-label={`${item.label} submenu`}
                           className="ph-glass-card absolute left-0 top-full mt-2 w-72 rounded-[var(--ph-radius-lg)] p-2"
                         >
                           {subItems.map((sub, idx) => (
                             <Link
                               key={sub.href}
                               ref={(el) => {
-                                menuItemRefs.current[idx] = el;
+                                if (!menuItemRefs.current[item.id]) {
+                                  menuItemRefs.current[item.id] = [];
+                                }
+                                menuItemRefs.current[item.id][idx] = el;
                               }}
                               href={sub.href}
                               role="menuitem"
-                              onClick={() => setServicesOpen(false)}
+                              onClick={() => setOpenMenuId(null)}
                               onKeyDown={(e) =>
-                                handleMenuItemKeyDown(idx, subItems.length, e)
+                                handleMenuItemKeyDown(
+                                  item.id,
+                                  idx,
+                                  subItems.length,
+                                  e,
+                                )
                               }
                               className="flex flex-col rounded-[var(--ph-radius-md)] px-3 py-2.5 transition-colors hover:bg-[var(--ph-color-pearl)] focus:bg-[var(--ph-color-pearl)] focus-visible:outline-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"
                             >
@@ -254,13 +278,13 @@ export function PublicHeader({
           <div className="hidden lg:flex shrink-0 items-center gap-2.5">
             <Link
               href={PUBLIC_AUTH_LINKS.signIn.href}
-              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full border border-[var(--ph-ui-input-border)] bg-[var(--ph-color-surface-white)] px-4 text-[14px] font-semibold text-[var(--ph-color-midnight-navy)] transition-colors hover:bg-[var(--ph-color-pearl)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"
+              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-[var(--ph-color-midnight-navy)] transition-colors hover:bg-[var(--ph-color-pearl)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"
             >
               {PUBLIC_AUTH_LINKS.signIn.label}
             </Link>
             <Link
               href={PUBLIC_AUTH_LINKS.createAccount.href}
-              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full bg-[var(--ph-color-midnight-navy)] px-4 text-[14px] font-semibold text-[var(--ph-color-surface-white)] transition-colors hover:bg-[var(--ph-ui-navy-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"
+              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full bg-[var(--ph-color-midnight-navy)] px-5 text-[14px] font-semibold text-[var(--ph-color-surface-white)] transition-colors hover:bg-[var(--ph-ui-navy-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"
             >
               {PUBLIC_AUTH_LINKS.createAccount.label}
             </Link>

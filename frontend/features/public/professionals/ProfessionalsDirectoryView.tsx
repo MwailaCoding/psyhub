@@ -253,15 +253,15 @@ export function ProfessionalsDirectoryView({
         titleLevel="h1"
         title={
           <>
-            Find a mental wellness{" "}
-            <PublicAccentPhrase>professional.</PublicAccentPhrase>
+            Meet practitioners who{" "}
+            <PublicAccentPhrase>fit your needs.</PublicAccentPhrase>
           </>
         }
-        description="Explore verified practitioners, review the support services they offer, and view consultation options."
+        description="Browse practitioner profiles, read about their approach, and compare consultation options before choosing."
         artwork={
           <PublicArtwork
-            variant="hero-profile"
-            alt="PsychHub practitioner directory illustration"
+            variant="hero-directory"
+            alt="PsychHub practitioner profile directory illustration"
           />
         }
         searchBar={

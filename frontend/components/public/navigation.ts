@@ -9,6 +9,7 @@ export interface PublicNavItem {
   label: string;
   href: string;
   matchPrefix?: boolean;
+  extraMatchPrefixes?: readonly string[];
   subItems?: readonly PublicNavSubItem[];
 }
 
@@ -23,37 +24,14 @@ export interface PublicFooterColumn {
 }
 
 /**
- * Canonical 8-link Public Website Header Navigation (PUBLIC_WEBSITE_ROUTE_MAP.md §3.1).
+ * Minimalist 4-item Public Website Header Navigation.
+ * Groups secondary editorial and support routes cleanly under `Services` and `Support`
+ * while keeping full navigation in `PUBLIC_FOOTER_COLUMNS`.
  */
 export const PUBLIC_NAV_ITEMS: readonly PublicNavItem[] = [
-  { id: "home", label: "Home", href: "/", matchPrefix: false },
-  { id: "about", label: "About", href: "/about", matchPrefix: true },
-  {
-    id: "services",
-    label: "Services",
-    href: "/services",
-    matchPrefix: true,
-    subItems: [
-      {
-        label: "Services Overview",
-        href: "/services",
-        description: "Explore how PsychHub connects support and learning.",
-      },
-      {
-        label: "Professional Support",
-        href: "/services#professional-support",
-        description: "Connect with verified mental wellness professionals.",
-      },
-      {
-        label: "Learning & Growth",
-        href: "/services#learning-growth",
-        description: "Self-paced mental wellness programmes and resources.",
-      },
-    ],
-  },
   {
     id: "professionals",
-    label: "Find a Professional",
+    label: "Professionals",
     href: "/professionals",
     matchPrefix: true,
   },
@@ -64,23 +42,67 @@ export const PUBLIC_NAV_ITEMS: readonly PublicNavItem[] = [
     matchPrefix: true,
   },
   {
-    id: "how-it-works",
-    label: "How It Works",
-    href: "/how-it-works",
+    id: "services",
+    label: "Services",
+    href: "/services",
     matchPrefix: true,
+    extraMatchPrefixes: ["/about", "/how-it-works"],
+    subItems: [
+      {
+        label: "Services Overview",
+        href: "/services",
+        description: "See both support and learning pathways together.",
+      },
+      {
+        label: "One-to-One Care",
+        href: "/services#professional-support",
+        description: "Find and book private online sessions with practitioners.",
+      },
+      {
+        label: "Self-Guided Programmes",
+        href: "/services#learning-growth",
+        description: "Explore self-paced learning modules built for everyday life.",
+      },
+      {
+        label: "About PsychHub",
+        href: "/about",
+        description: "Our purpose and approach to privacy, clarity, and care.",
+      },
+      {
+        label: "How It Works",
+        href: "/how-it-works",
+        description: "Quick overview of pathways and age eligibility.",
+      },
+    ],
   },
-  { id: "faqs", label: "FAQs", href: "/faqs", matchPrefix: true },
-  { id: "contact", label: "Contact", href: "/contact", matchPrefix: true },
+  {
+    id: "support",
+    label: "Support",
+    href: "/faqs",
+    matchPrefix: true,
+    extraMatchPrefixes: ["/contact"],
+    subItems: [
+      {
+        label: "Frequently Asked Questions",
+        href: "/faqs",
+        description: "Search answers on sessions, programmes, and privacy.",
+      },
+      {
+        label: "Contact Us",
+        href: "/contact",
+        description: "Send a general question or feedback to our team.",
+      },
+    ],
+  },
 ] as const;
 
 export const PUBLIC_AUTH_LINKS = {
   signIn: { label: "Sign In", href: "/login" },
-  createAccount: { label: "Create Account", href: "/register" },
+  createAccount: { label: "Get Started", href: "/register" },
 } as const;
 
 /**
- * Canonical 4-column Public Footer Navigation (PUBLIC_WEBSITE_ROUTE_MAP.md §3.3, CONFLICT-12).
- * Zero dead social icons, zero dead Help Centre links.
+ * Complete 4-column Public Footer Navigation (`Explore | Platform | Support | Legal`).
  */
 export const PUBLIC_FOOTER_COLUMNS: readonly PublicFooterColumn[] = [
   {
@@ -98,7 +120,7 @@ export const PUBLIC_FOOTER_COLUMNS: readonly PublicFooterColumn[] = [
     links: [
       { label: "How It Works", href: "/how-it-works" },
       { label: "FAQs", href: "/faqs" },
-      { label: "Create Account", href: "/register" },
+      { label: "Get Started", href: "/register" },
       { label: "Sign In", href: "/login" },
     ],
   },
@@ -122,13 +144,18 @@ export function isPublicNavItemActive(
   pathname: string,
   href: string,
   matchPrefix = true,
+  extraMatchPrefixes: readonly string[] = [],
 ): boolean {
   const normalizedPath = pathname === "" ? "/" : pathname;
-  if (href === "/") {
-    return normalizedPath === "/";
-  }
-  if (!matchPrefix) {
-    return normalizedPath === href;
-  }
-  return normalizedPath === href || normalizedPath.startsWith(`${href}/`);
+  const targets = [href, ...extraMatchPrefixes];
+
+  return targets.some((target) => {
+    if (target === "/") {
+      return normalizedPath === "/";
+    }
+    if (!matchPrefix) {
+      return normalizedPath === target;
+    }
+    return normalizedPath === target || normalizedPath.startsWith(`${target}/`);
+  });
 }

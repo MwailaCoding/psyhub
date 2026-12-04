@@ -26,7 +26,7 @@ import {
 import PublicShellLayout from "@/app/(public)/layout";
 
 describe("PH-FE-002 Public Shared Shell & Components", () => {
-  it("renders PublicHeader with BrandLogo >=240px, 8 canonical nav links, auth CTAs, and active indicator", () => {
+  it("renders minimalist 4-item PublicHeader with BrandLogo >=240px, auth CTAs, and active Services highlight on /how-it-works", () => {
     render(<PublicHeader currentPath="/how-it-works" />);
 
     const logo = screen.getByRole("img", { name: /PsychHub/i });
@@ -38,36 +38,28 @@ describe("PH-FE-002 Public Shared Shell & Components", () => {
     );
 
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
-    expect(within(nav).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    expect(within(nav).getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
-    expect(within(nav).getByRole("button", { name: /Services/i })).toBeInTheDocument();
     expect(
-      within(nav).getByRole("link", { name: "Find a Professional" }),
+      within(nav).getByRole("link", { name: "Professionals" }),
     ).toHaveAttribute("href", "/professionals");
     expect(within(nav).getByRole("link", { name: "Programmes" })).toHaveAttribute(
       "href",
       "/programmes",
     );
 
-    const activeLink = within(nav).getByRole("link", { name: "How It Works" });
-    expect(activeLink).toHaveAttribute("aria-current", "page");
-    expect(activeLink.className).toContain("--ph-color-soft-gold");
-    expect(activeLink.className).toContain("--ph-color-midnight-navy");
+    const servicesButton = within(nav).getByRole("button", { name: /Services/i });
+    expect(servicesButton.className).toContain("--ph-color-soft-gold");
+    expect(servicesButton.className).toContain("--ph-color-midnight-navy");
 
-    expect(within(nav).getByRole("link", { name: "FAQs" })).toHaveAttribute("href", "/faqs");
-    expect(within(nav).getByRole("link", { name: "Contact" })).toHaveAttribute(
-      "href",
-      "/contact",
-    );
+    expect(within(nav).getByRole("button", { name: /Support/i })).toBeInTheDocument();
 
     expect(screen.getByRole("link", { name: "Sign In" })).toHaveAttribute("href", "/login");
-    expect(screen.getByRole("link", { name: "Create Account" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Get Started" })).toHaveAttribute(
       "href",
       "/register",
     );
   });
 
-  it("supports keyboard-accessible Services dropdown with Escape and outside-click dismissal", () => {
+  it("supports keyboard-accessible Services and Support dropdowns with Escape and outside-click dismissal", () => {
     render(
       <div>
         <PublicHeader currentPath="/services" />
@@ -86,19 +78,23 @@ describe("PH-FE-002 Public Shared Shell & Components", () => {
     const overview = within(menu).getByRole("menuitem", {
       name: /Services Overview/i,
     });
-    const support = within(menu).getByRole("menuitem", {
-      name: /Professional Support/i,
+    const care = within(menu).getByRole("menuitem", {
+      name: /One-to-One Care/i,
     });
     const learning = within(menu).getByRole("menuitem", {
-      name: /Learning & Growth/i,
+      name: /Self-Guided Programmes/i,
+    });
+    const howItWorks = within(menu).getByRole("menuitem", {
+      name: /How It Works/i,
     });
 
     expect(overview).toHaveAttribute("href", "/services");
-    expect(support).toHaveAttribute("href", "/services#professional-support");
+    expect(care).toHaveAttribute("href", "/services#professional-support");
     expect(learning).toHaveAttribute("href", "/services#learning-growth");
+    expect(howItWorks).toHaveAttribute("href", "/how-it-works");
 
     fireEvent.keyDown(overview, { key: "ArrowDown" });
-    expect(document.activeElement).toBe(support);
+    expect(document.activeElement).toBe(care);
 
     fireEvent.keyDown(window, { key: "Escape" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -109,9 +105,18 @@ describe("PH-FE-002 Public Shared Shell & Components", () => {
 
     fireEvent.mouseDown(screen.getByRole("button", { name: "Outside Target" }));
     expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+    // Verify Support dropdown opens cleanly
+    const supportTrigger = screen.getByRole("button", { name: /Support/i });
+    fireEvent.click(supportTrigger);
+    const supportMenu = screen.getByRole("menu", { name: "Support submenu" });
+    expect(within(supportMenu).getByRole("menuitem", { name: /Contact Us/i })).toHaveAttribute(
+      "href",
+      "/contact",
+    );
   });
 
-  it("opens and closes PublicMobileNav with expandable Services sub-links", () => {
+  it("opens and closes PublicMobileNav with expandable Services and Support sub-links", () => {
     render(<PublicHeader currentPath="/professionals" />);
 
     const openBtn = screen.getByRole("button", { name: "Open navigation menu" });
@@ -123,7 +128,7 @@ describe("PH-FE-002 Public Shared Shell & Components", () => {
     const servicesToggle = within(dialog).getByRole("button", { name: /Services/i });
     fireEvent.click(servicesToggle);
     expect(
-      within(dialog).getByRole("link", { name: /Professional Support/i }),
+      within(dialog).getByRole("link", { name: /One-to-One Care/i }),
     ).toHaveAttribute("href", "/services#professional-support");
 
     fireEvent.keyDown(window, { key: "Escape" });

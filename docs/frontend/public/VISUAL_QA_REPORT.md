@@ -48,3 +48,10 @@
 - `v2_PUB-07_detail_populated_desktop.png`
 - `v2_PUB-08_how_it_works_desktop.png`
 - `v2_PUB-09_faqs_desktop.png`
+
+### v3 Minimalist Navbar, Therapeutic Typography & Pre-Portal QA (`next dev`)
+- `v3_PUB-01_home_desktop.png` / `v3_PUB-01_home_mobile.png`
+- `v3_PUB-02_about_desktop.png`
+- `v3_PUB-04_directory_desktop.png`
+- `v3_PUB-06_programmes_desktop.png`
+- `v3_register_desktop.png`
