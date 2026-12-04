@@ -79,37 +79,47 @@ export interface PublicHeroProps {
   eyebrow?: string;
   title: React.ReactNode;
   titleLevel?: Extract<HeadingLevel, "display" | "h1">;
+  titleClassName?: string;
   description?: React.ReactNode;
   tagline?: string;
   meta?: React.ReactNode;
   actions?: React.ReactNode;
   searchBar?: React.ReactNode;
   artwork?: React.ReactNode;
+  mediaLayout?: "compact" | "showcase";
   withWash?: boolean;
   className?: string;
 }
 
 /**
  * Reusable Public Website Hero supporting asymmetric split composition
- * (copy left, bespoke botanical SVG right) and optional elevated search bar slot.
+ * (copy left, bespoke botanical SVG or editorial lifestyle photograph right)
+ * and optional elevated search bar slot.
  */
 export function PublicHero({
   eyebrow,
   title,
   titleLevel = "h1",
+  titleClassName,
   description,
   tagline,
   meta,
   actions,
   searchBar,
   artwork,
+  mediaLayout = "compact",
   withWash = true,
   className,
 }: PublicHeroProps) {
+  const isShowcase = mediaLayout === "showcase";
+
   return (
     <section
       className={cn(
-        "relative w-full overflow-hidden bg-[var(--ph-color-pearl)] pt-5 pb-6 sm:pt-7 sm:pb-8",
+        "relative w-full overflow-hidden bg-[var(--ph-color-pearl)]",
+        isShowcase
+          ? "pt-6 pb-6 sm:pt-8 sm:pb-8 lg:pt-9 lg:pb-8"
+          : "pt-5 pb-6 sm:pt-7 sm:pb-8",
         withWash && "ph-hero-wash",
         className,
       )}
@@ -124,24 +134,39 @@ export function PublicHero({
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-24 right-[22%] h-64 w-64 rounded-full bg-[var(--ph-color-soft-gold)]/18 blur-3xl"
           />
+          {isShowcase && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--ph-color-pearl)]"
+            />
+          )}
         </>
       )}
       <Container className="relative z-10">
         <div
           className={cn(
-            "grid items-center gap-6 lg:gap-8",
+            "grid items-center gap-7 lg:gap-10",
             artwork ? "lg:grid-cols-12" : "grid-cols-1",
           )}
         >
           <div
             className={cn(
-              "flex flex-col items-start gap-3",
-              artwork ? "lg:col-span-7" : "max-w-3xl",
+              "flex flex-col items-start",
+              isShowcase ? "gap-4" : "gap-3",
+              artwork
+                ? isShowcase
+                  ? "lg:col-span-6"
+                  : "lg:col-span-7"
+                : "max-w-3xl",
             )}
           >
             {eyebrow && <PublicEyebrow>{eyebrow}</PublicEyebrow>}
 
-            <Heading level={titleLevel} tone="navy" className="max-w-2xl">
+            <Heading
+              level={titleLevel}
+              tone="navy"
+              className={cn("max-w-2xl", titleClassName)}
+            >
               {title}
             </Heading>
 
@@ -181,7 +206,14 @@ export function PublicHero({
           </div>
 
           {artwork && (
-            <div className="mx-auto w-full max-w-[220px] sm:max-w-[260px] lg:col-span-5 lg:max-w-[330px]">
+            <div
+              className={cn(
+                "mx-auto w-full",
+                isShowcase
+                  ? "max-w-[540px] lg:col-span-6 lg:max-w-[660px]"
+                  : "max-w-[220px] sm:max-w-[260px] lg:col-span-5 lg:max-w-[330px]",
+              )}
+            >
               {artwork}
             </div>
           )}

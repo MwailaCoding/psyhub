@@ -129,18 +129,18 @@ export function PublicHeader({
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 w-full border-b border-[var(--ph-color-border)]/75 backdrop-blur-xl transition-colors",
+          "sticky top-0 z-40 w-full border-b border-[var(--ph-color-border)]/75 backdrop-blur-md transition-colors",
           surface === "pearl"
             ? "bg-[var(--ph-ui-glass-pearl)]"
-            : "bg-[var(--ph-ui-glass-white)]",
+            : "bg-[var(--ph-color-surface-white)]/96",
           className,
         )}
       >
-        <Container className="flex h-[68px] items-center justify-between gap-4">
+        <Container className="flex min-h-[78px] items-center justify-between gap-4 py-1 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <Link
             href="/"
             aria-label="PsychHub Home"
-            className="inline-flex shrink-0 items-center rounded-[var(--ph-radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"
+            className="inline-flex shrink-0 items-center justify-self-start rounded-[var(--ph-radius-sm)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"
           >
             <BrandLogo
               surface={surface}
@@ -151,7 +151,7 @@ export function PublicHeader({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center justify-center"
+            className="hidden lg:flex items-center justify-center justify-self-center"
           >
             <ul className="flex items-center gap-7 xl:gap-9">
               {PUBLIC_NAV_ITEMS.map((item) => {
@@ -275,7 +275,7 @@ export function PublicHeader({
             </ul>
           </nav>
 
-          <div className="hidden lg:flex shrink-0 items-center gap-2.5">
+          <div className="hidden lg:flex shrink-0 items-center justify-self-end gap-2.5">
             <Link
               href={PUBLIC_AUTH_LINKS.signIn.href}
               className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-full px-4 text-[14px] font-semibold text-[var(--ph-color-midnight-navy)] transition-colors hover:bg-[var(--ph-color-pearl)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ph-ui-focus-ring)]"

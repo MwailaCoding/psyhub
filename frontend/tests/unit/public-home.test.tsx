@@ -17,6 +17,18 @@ describe("PUB-01 Homepage", () => {
       screen.getByRole("heading", { name: "What is PsychHub?" }),
     ).toBeInTheDocument();
     expect(
+      screen.getByText(
+        /A digital mental wellness platform that brings together professional support and practical learning, so you can learn, connect and thrive on your mental wellness journey\./i,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: /Young woman seated peacefully in a sunlit living room holding a warm mug/i,
+      }),
+    ).toHaveAttribute("src", expect.stringContaining("hero-lifestyle.jpg"));
+    expect(screen.getByText("Professional support.")).toBeInTheDocument();
+    expect(screen.getByText("At your pace.")).toBeInTheDocument();
+    expect(
       screen.getByRole("heading", { name: "How PsychHub Works" }),
     ).toBeInTheDocument();
     expect(

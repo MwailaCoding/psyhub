@@ -23,6 +23,7 @@ import { PublicAccentPhrase, PublicHero } from "@/components/public/PublicHero";
 import { PublicPageShell } from "@/components/public/PublicPageShell";
 import { PublicSection } from "@/components/public/PublicSection";
 import { Heading, Text } from "@/components/ui/Typography";
+import { HomeHeroArtwork } from "./HomeHeroArtwork";
 
 const HOMEPAGE_FAQ_ITEMS: PublicAccordionItem[] = [
   {
@@ -140,14 +141,18 @@ const PROGRAMME_STEPS = [
 export function HomePageView() {
   return (
     <PublicPageShell surface="pearl">
-      {/* Band 1: Asymmetric Split Hero */}
+      {/* Band 1: Editorial Split Hero */}
       <PublicHero
         eyebrow="LEARN • CONNECT • THRIVE"
         titleLevel="display"
+        mediaLayout="showcase"
+        titleClassName="max-w-none text-[length:clamp(2.05rem,3.45vw,3.35rem)] leading-[1.08]"
         title={
           <>
             Your mental wellbeing{" "}
-            <PublicAccentPhrase>deserves space.</PublicAccentPhrase>
+            <PublicAccentPhrase className="block w-fit">
+              deserves space.
+            </PublicAccentPhrase>
           </>
         }
         description="Connect with qualified practitioners for private online sessions, or follow practical mental health courses at your own pace."
@@ -178,12 +183,7 @@ export function HomePageView() {
             </Link>
           </div>
         }
-        artwork={
-          <PublicArtwork
-            variant="hero-profile"
-            alt="PsychHub botanical profile illustration"
-          />
-        }
+        artwork={<HomeHeroArtwork />}
       />
 
       {/* Band 2: What is PsychHub? (2-Column Pillar Cards) */}
@@ -192,24 +192,24 @@ export function HomePageView() {
           <div className="flex items-center justify-center gap-4">
             <span
               aria-hidden="true"
-              className="hidden h-[1.5px] flex-1 max-w-[140px] bg-[var(--ph-color-soft-gold)] sm:block"
+              className="hidden h-[1.5px] flex-1 max-w-[160px] bg-[var(--ph-color-soft-gold)] sm:block"
             />
             <Heading level="h2" tone="navy">
               What is PsychHub?
             </Heading>
             <span
               aria-hidden="true"
-              className="hidden h-[1.5px] flex-1 max-w-[140px] bg-[var(--ph-color-soft-gold)] sm:block"
+              className="hidden h-[1.5px] flex-1 max-w-[160px] bg-[var(--ph-color-soft-gold)] sm:block"
             />
           </div>
           <Text
             variant="body"
             tone="secondary"
-            className="mt-2.5 text-[15px] sm:text-[16px]"
+            className="mx-auto mt-2.5 max-w-2xl text-[15px] sm:text-[16px]"
           >
             A digital mental wellness platform that brings together professional support and
-            practical learning, so you can get the care you need and build everyday wellbeing, all
-            in one place.
+            practical learning, so you can learn, connect and thrive on your mental wellness
+            journey.
           </Text>
         </div>
 
