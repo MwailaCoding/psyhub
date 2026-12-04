@@ -8,7 +8,7 @@ import type {
   PublicFaqItemDTO,
   PublicPrivacyNoticeStatusDTO,
 } from "@/types/domain";
-import { isDevMockEnabled } from "./mocks/guard";
+import { isDevMockEnabled, isPublicPreviewEnabled } from "./mocks/guard";
 import {
   mockListPublicFaqs,
   mockSubmitContactEnquiry,
@@ -48,6 +48,9 @@ export class PublicService {
     payload: ContactEnquiryRequest,
     options?: { useDevMock?: boolean; signal?: AbortSignal },
   ): Promise<ApiResult<ContactEnquiryResponseDTO>> {
+    if (isPublicPreviewEnabled()) {
+      return mockSubmitContactEnquiry(payload);
+    }
     try {
       return await this.client.post<
         ContactEnquiryResponseDTO,
@@ -76,6 +79,20 @@ export class PublicService {
   async getActivePrivacyNotice(options?: {
     signal?: AbortSignal;
   }): Promise<ApiResult<PublicPrivacyNoticeStatusDTO>> {
+    if (isPublicPreviewEnabled()) {
+      return {
+        data: {
+          available: false,
+          requiresAuth: false,
+          notice: null,
+          statusCode: 200,
+          correlationId: "preview-privacy-notice",
+        },
+        status: 200,
+        correlationId: "preview-privacy-notice",
+        source: "preview",
+      };
+    }
     try {
       const res = await this.client.get<PrivacyNoticeVersionDTO>(
         "/api/v1/administration/privacy-notices/active",

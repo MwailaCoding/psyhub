@@ -12,7 +12,12 @@ import type {
   PublicProgrammeDetailDTO,
   PublicProgrammeSummaryDTO,
 } from "@/types/domain";
-import { assertDevMockAllowed } from "./guard";
+import {
+  assertDevMockAllowed,
+  assertPublicShowcaseAllowed,
+  isPublicPreviewEnabled,
+  resolveShowcaseSource,
+} from "./guard";
 
 /**
  * Isolated Development-Only Public Website Populated Fixtures
@@ -281,7 +286,7 @@ export function mockListPublicProfessionals(params?: {
   page?: number;
   limit?: number;
 }): PaginatedApiResult<PublicProfessionalItemDTO> {
-  assertDevMockAllowed("GET /api/v1/public/professionals");
+  assertPublicShowcaseAllowed("GET /api/v1/public/professionals");
 
   const q = params?.query?.trim().toLowerCase() ?? "";
   const page = Math.max(1, params?.page ?? 1);
@@ -321,14 +326,14 @@ export function mockListPublicProfessionals(params?: {
     },
     status: 200,
     correlationId: generateCorrelationId(),
-    source: "dev-mock",
+    source: resolveShowcaseSource(),
   };
 }
 
 export function mockGetPublicProfessionalDetail(
   slugOrId: string,
 ): ApiResult<PublicProfessionalDetailDTO> | null {
-  assertDevMockAllowed("GET /api/v1/public/professionals/{slug_or_id}");
+  assertPublicShowcaseAllowed("GET /api/v1/public/professionals/{slug_or_id}");
   const needle = slugOrId.trim().toLowerCase();
   const match = DEV_MOCK_PUBLIC_PROFESSIONALS.find(
     (p) => p.id.toLowerCase() === needle || p.slug?.toLowerCase() === needle,
@@ -340,7 +345,7 @@ export function mockGetPublicProfessionalDetail(
     data: match,
     status: 200,
     correlationId: generateCorrelationId(),
-    source: "dev-mock",
+    source: resolveShowcaseSource(),
   };
 }
 
@@ -353,7 +358,7 @@ export function mockListPublicProgrammes(params?: {
   page?: number;
   limit?: number;
 }): PaginatedApiResult<PublicProgrammeSummaryDTO> {
-  assertDevMockAllowed("GET /api/v1/programmes");
+  assertPublicShowcaseAllowed("GET /api/v1/programmes");
 
   const q = params?.query?.trim().toLowerCase() ?? "";
   const page = Math.max(1, params?.page ?? 1);
@@ -420,14 +425,14 @@ export function mockListPublicProgrammes(params?: {
     },
     status: 200,
     correlationId: generateCorrelationId(),
-    source: "dev-mock",
+    source: resolveShowcaseSource(),
   };
 }
 
 export function mockGetPublicProgrammeDetail(
   slug: string,
 ): ApiResult<PublicProgrammeDetailDTO> | null {
-  assertDevMockAllowed("GET /api/v1/programmes/{slug}");
+  assertPublicShowcaseAllowed("GET /api/v1/programmes/{slug}");
   const needle = slug.trim().toLowerCase();
   const match = DEV_MOCK_PUBLIC_PROGRAMMES.find(
     (p) => p.slug.toLowerCase() === needle || p.id.toLowerCase() === needle,
@@ -439,12 +444,12 @@ export function mockGetPublicProgrammeDetail(
     data: match,
     status: 200,
     correlationId: generateCorrelationId(),
-    source: "dev-mock",
+    source: resolveShowcaseSource(),
   };
 }
 
 export function mockGetPublicProgrammeAccess(): ApiResult<PublicProgrammeAccessDTO> {
-  assertDevMockAllowed("GET /api/v1/programmes/{slug}/access");
+  assertPublicShowcaseAllowed("GET /api/v1/programmes/{slug}/access");
   return {
     data: {
       has_access: false,
@@ -455,7 +460,7 @@ export function mockGetPublicProgrammeAccess(): ApiResult<PublicProgrammeAccessD
     },
     status: 200,
     correlationId: generateCorrelationId(),
-    source: "dev-mock",
+    source: resolveShowcaseSource(),
   };
 }
 
@@ -463,7 +468,7 @@ export function mockGetPublicLessonPreview(
   programmeSlug: string,
   lessonSlug: string,
 ): ApiResult<LessonPreviewDTO> | null {
-  assertDevMockAllowed(
+  assertPublicShowcaseAllowed(
     "GET /api/v1/programmes/{slug}/lessons/{lesson_slug}/preview",
   );
   const prog = DEV_MOCK_PUBLIC_PROGRAMMES.find(
@@ -471,6 +476,7 @@ export function mockGetPublicLessonPreview(
   );
   if (!prog) return null;
 
+  const isPreview = isPublicPreviewEnabled();
   for (const mod of prog.modules) {
     const lesson = mod.lessons.find(
       (l) => l.slug.toLowerCase() === lessonSlug.trim().toLowerCase(),
@@ -484,15 +490,16 @@ export function mockGetPublicLessonPreview(
           slug: lesson.slug,
           title: lesson.title,
           content_type: lesson.content_type,
-          body_content:
-            "Sample preview lesson content for development UI verification.",
+          body_content: isPreview
+            ? `Welcome to "${lesson.title}". In this guided preview module from ${prog.title}, you will explore practical strategies to notice early stress signals, pace daily commitments intentionally, and build simple grounding habits you can apply right away.`
+            : "Sample preview lesson content for development UI verification.",
           media_stream_url: null,
           duration_seconds: lesson.duration_seconds ?? null,
           is_preview: true,
         },
         status: 200,
         correlationId: generateCorrelationId(),
-        source: "dev-mock",
+        source: resolveShowcaseSource(),
       };
     }
   }
@@ -516,17 +523,20 @@ export function mockListActiveAnnouncements(
 export function mockSubmitContactEnquiry(
   payload: ContactEnquiryRequest,
 ): ApiResult<ContactEnquiryResponseDTO> {
-  assertDevMockAllowed("POST /api/v1/public/contact");
+  assertPublicShowcaseAllowed("POST /api/v1/public/contact");
+  const isPreview = isPublicPreviewEnabled();
   return {
     data: {
-      reference_id: `DEV-ENQ-${generateCorrelationId().slice(0, 8).toUpperCase()}`,
-      status: "dev_mock_received",
+      reference_id: `${isPreview ? "PREV" : "DEV"}-ENQ-${generateCorrelationId().slice(0, 8).toUpperCase()}`,
+      status: isPreview ? "preview_received" : "dev_mock_received",
       submitted_at: new Date().toISOString(),
-      message: `Development-only mock acknowledgement for "${payload.subject}". Backend POST /api/v1/public/contact is not yet implemented.`,
+      message: isPreview
+        ? `Thank you — your enquiry "${payload.subject}" has been recorded in this standalone preview session.`
+        : `Development-only mock acknowledgement for "${payload.subject}". Backend POST /api/v1/public/contact is not yet implemented.`,
     },
     status: 201,
     correlationId: generateCorrelationId(),
-    source: "dev-mock",
+    source: resolveShowcaseSource(),
   };
 }
 

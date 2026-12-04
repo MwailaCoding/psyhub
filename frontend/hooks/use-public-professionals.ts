@@ -6,6 +6,8 @@ import {
   PROFESSIONAL_FILTER_CAPABILITIES,
   ProfessionalsService,
   isDevMockEnabled,
+  isPublicPreviewEnabled,
+  mockGetProfessionalCategories,
   mockGetPublicProfessionalDetail,
   mockListPublicProfessionals,
   professionalsService,
@@ -60,7 +62,7 @@ export function usePublicProfessionals(
   const [loading, setLoading] = useState<boolean>(autoFetch);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [correlationId, setCorrelationId] = useState<string | null>(null);
-  const [source, setSource] = useState<"live" | "dev-mock" | null>(null);
+  const [source, setSource] = useState<"live" | "dev-mock" | "preview" | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -73,6 +75,16 @@ export function usePublicProfessionals(
       const activeQuery = overrideQuery ?? query;
       setLoading(true);
       setError(null);
+
+      if (isPublicPreviewEnabled()) {
+        const previewRes = mockListPublicProfessionals(activeQuery);
+        setItems(previewRes.items);
+        setPagination(previewRes.pagination);
+        setCorrelationId(previewRes.correlationId);
+        setSource(previewRes.source);
+        setLoading(false);
+        return;
+      }
 
       try {
         const res = await service.listPublic(activeQuery, {
@@ -158,7 +170,7 @@ export function usePublicProfessionalDetail(
   const [loading, setLoading] = useState<boolean>(autoFetch && Boolean(slugOrId));
   const [error, setError] = useState<ApiClientError | null>(null);
   const [correlationId, setCorrelationId] = useState<string | null>(null);
-  const [source, setSource] = useState<"live" | "dev-mock" | null>(null);
+  const [source, setSource] = useState<"live" | "dev-mock" | "preview" | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -170,6 +182,29 @@ export function usePublicProfessionalDetail(
 
     setLoading(true);
     setError(null);
+
+    if (isPublicPreviewEnabled()) {
+      const previewRes = mockGetPublicProfessionalDetail(slugOrId);
+      if (previewRes) {
+        setProfessional(previewRes.data);
+        setCorrelationId(previewRes.correlationId);
+        setSource(previewRes.source);
+        setError(null);
+      } else {
+        const notFoundErr = new ApiClientError({
+          status: 404,
+          errorCode: "NOT_FOUND",
+          message: "Professional profile was not found.",
+          correlationId: "preview-not-found",
+        });
+        setProfessional(null);
+        setCorrelationId(notFoundErr.correlationId);
+        setSource("preview");
+        setError(notFoundErr);
+      }
+      setLoading(false);
+      return;
+    }
 
     try {
       const res = await service.getPublicDetail(slugOrId, {
@@ -238,11 +273,18 @@ export function useProfessionalCategories(options?: {
   const [categories, setCategories] = useState<ProfessionalCategoryDTO[]>([]);
   const [loading, setLoading] = useState<boolean>(autoFetch);
   const [error, setError] = useState<ApiClientError | null>(null);
-  const [source, setSource] = useState<"live" | "dev-mock" | null>(null);
+  const [source, setSource] = useState<"live" | "dev-mock" | "preview" | null>(null);
 
   const fetchCategories = useCallback(async () => {
     setLoading(true);
     setError(null);
+    if (isPublicPreviewEnabled()) {
+      const previewRes = mockGetProfessionalCategories();
+      setCategories(previewRes.data);
+      setSource(previewRes.source);
+      setLoading(false);
+      return;
+    }
     try {
       const res = await service.listCategories();
       setCategories(res.data);

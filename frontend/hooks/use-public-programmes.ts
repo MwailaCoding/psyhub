@@ -6,6 +6,9 @@ import {
   PROGRAMME_FILTER_CAPABILITIES,
   ProgrammesService,
   isDevMockEnabled,
+  isPublicPreviewEnabled,
+  mockGetPublicLessonPreview,
+  mockGetPublicProgrammeAccess,
   mockGetPublicProgrammeDetail,
   mockListPublicProgrammes,
   programmesService,
@@ -61,7 +64,7 @@ export function usePublicProgrammes(
   const [loading, setLoading] = useState<boolean>(autoFetch);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [correlationId, setCorrelationId] = useState<string | null>(null);
-  const [source, setSource] = useState<"live" | "dev-mock" | null>(null);
+  const [source, setSource] = useState<"live" | "dev-mock" | "preview" | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -74,6 +77,16 @@ export function usePublicProgrammes(
       const activeQuery = overrideQuery ?? query;
       setLoading(true);
       setError(null);
+
+      if (isPublicPreviewEnabled()) {
+        const previewRes = mockListPublicProgrammes(activeQuery);
+        setItems(previewRes.items);
+        setPagination(previewRes.pagination);
+        setCorrelationId(previewRes.correlationId);
+        setSource(previewRes.source);
+        setLoading(false);
+        return;
+      }
 
       try {
         const res = await service.listPublic(activeQuery, {
@@ -163,7 +176,7 @@ export function usePublicProgrammeDetail(
   const [loading, setLoading] = useState<boolean>(autoFetch && Boolean(slug));
   const [error, setError] = useState<ApiClientError | null>(null);
   const [correlationId, setCorrelationId] = useState<string | null>(null);
-  const [source, setSource] = useState<"live" | "dev-mock" | null>(null);
+  const [source, setSource] = useState<"live" | "dev-mock" | "preview" | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -175,6 +188,31 @@ export function usePublicProgrammeDetail(
 
     setLoading(true);
     setError(null);
+
+    if (isPublicPreviewEnabled()) {
+      const previewRes = mockGetPublicProgrammeDetail(slug);
+      if (previewRes) {
+        setProgramme(previewRes.data);
+        setCorrelationId(previewRes.correlationId);
+        setSource(previewRes.source);
+        setAccess(checkAccess ? mockGetPublicProgrammeAccess().data : null);
+        setError(null);
+      } else {
+        const notFoundErr = new ApiClientError({
+          status: 404,
+          errorCode: "NOT_FOUND",
+          message: "Programme was not found.",
+          correlationId: "preview-not-found",
+        });
+        setProgramme(null);
+        setAccess(null);
+        setCorrelationId(notFoundErr.correlationId);
+        setSource("preview");
+        setError(notFoundErr);
+      }
+      setLoading(false);
+      return;
+    }
 
     try {
       const detailRes = await service.getPublicDetail(slug, {
@@ -238,6 +276,18 @@ export function usePublicProgrammeDetail(
 
   const fetchLessonPreview = useCallback(
     async (lessonSlug: string): Promise<LessonPreviewDTO> => {
+      if (isPublicPreviewEnabled()) {
+        const previewRes = mockGetPublicLessonPreview(slug, lessonSlug);
+        if (previewRes) {
+          return previewRes.data;
+        }
+        throw new ApiClientError({
+          status: 404,
+          errorCode: "NOT_FOUND",
+          message: "Lesson preview is currently unavailable.",
+          correlationId: "preview-lesson-not-found",
+        });
+      }
       const res = await service.getLessonPreview(slug, lessonSlug);
       return res.data;
     },

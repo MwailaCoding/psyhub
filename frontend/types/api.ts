@@ -102,7 +102,7 @@ export interface ApiResult<T> {
   status: number;
   correlationId: string;
   meta?: ResponseMeta;
-  source: "live" | "dev-mock";
+  source: "live" | "dev-mock" | "preview";
 }
 
 export interface PaginatedApiResult<T> {
@@ -111,7 +111,7 @@ export interface PaginatedApiResult<T> {
   status: number;
   correlationId: string;
   meta?: ResponseMeta;
-  source: "live" | "dev-mock";
+  source: "live" | "dev-mock" | "preview";
 }
 
 export interface FilterCapabilityMetadata<

@@ -4,7 +4,11 @@ import type {
   AdminOverviewKpiSummaryDTO,
   ProfessionalCategoryDTO,
 } from "@/types/domain";
-import { assertDevMockAllowed } from "./guard";
+import {
+  assertDevMockAllowed,
+  assertPublicShowcaseAllowed,
+  resolveShowcaseSource,
+} from "./guard";
 
 /**
  * Development-Only Mock Adapters for Unavailable / Unimplemented Backend Endpoints
@@ -55,12 +59,12 @@ const SEEDED_CATEGORIES_MIRROR: ProfessionalCategoryDTO[] = [
 export function mockGetProfessionalCategories(): ApiResult<
   ProfessionalCategoryDTO[]
 > {
-  assertDevMockAllowed("GET /api/v1/professionals/categories");
+  assertPublicShowcaseAllowed("GET /api/v1/professionals/categories");
   return {
     data: SEEDED_CATEGORIES_MIRROR,
     status: 200,
     correlationId: generateCorrelationId(),
-    source: "dev-mock",
+    source: resolveShowcaseSource(),
   };
 }
 

@@ -12,6 +12,7 @@ export interface FrontendEnvConfig {
   readonly apiBaseUrl: string;
   readonly appEnv: FrontendAppEnv;
   readonly enableMockFallbacks: boolean;
+  readonly publicPreviewMode: boolean;
   readonly apiTimeoutMs: number;
   readonly isProduction: boolean;
   readonly isDevelopment: boolean;
@@ -57,6 +58,9 @@ export function getEnvConfig(
   const rawMockFlag = envSource
     ? envSource.NEXT_PUBLIC_ENABLE_MOCK_FALLBACKS
     : process.env.NEXT_PUBLIC_ENABLE_MOCK_FALLBACKS;
+  const rawPreviewFlag = envSource
+    ? envSource.NEXT_PUBLIC_PUBLIC_PREVIEW_MODE
+    : process.env.NEXT_PUBLIC_PUBLIC_PREVIEW_MODE;
   const rawTimeout = envSource
     ? envSource.NEXT_PUBLIC_API_TIMEOUT_MS
     : process.env.NEXT_PUBLIC_API_TIMEOUT_MS;
@@ -70,11 +74,14 @@ export function getEnvConfig(
   const mockRequested = (rawMockFlag ?? "false").toLowerCase() === "true";
   const enableMockFallbacks =
     !isProduction && appEnv !== "staging" && mockRequested;
+  const publicPreviewMode =
+    (rawPreviewFlag ?? "false").trim().toLowerCase() === "true";
 
   return {
     apiBaseUrl: normalizeUrl(rawApiBaseUrl, "/api/backend"),
     appEnv,
     enableMockFallbacks,
+    publicPreviewMode,
     apiTimeoutMs: parseTimeoutMs(rawTimeout),
     isProduction,
     isDevelopment,

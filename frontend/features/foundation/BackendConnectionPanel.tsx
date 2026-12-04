@@ -46,7 +46,7 @@ interface ProbeSnapshot {
   professionals?: EndpointProbeState<{ totalItems: number }>;
   programmes?: EndpointProbeState<{ totalItems: number }>;
   categories?: ProfessionalCategoryDTO[];
-  categoriesSource?: "live" | "dev-mock";
+  categoriesSource?: "live" | "dev-mock" | "preview";
 }
 
 function toApiError(err: unknown): ApiClientError {

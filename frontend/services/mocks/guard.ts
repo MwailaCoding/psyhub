@@ -40,6 +40,15 @@ export function isDevMockEnabled(
   );
 }
 
+export function isPublicPreviewEnabled(
+  envSource?: Record<string, string | undefined>,
+): boolean {
+  const rawPreviewFlag = envSource
+    ? envSource.NEXT_PUBLIC_PUBLIC_PREVIEW_MODE
+    : process.env.NEXT_PUBLIC_PUBLIC_PREVIEW_MODE;
+  return (rawPreviewFlag ?? "").trim().toLowerCase() === "true";
+}
+
 export function assertDevMockAllowed(
   endpointName: string,
   envSource?: Record<string, string | undefined>,
@@ -49,4 +58,21 @@ export function assertDevMockAllowed(
       `Development mock adapter for "${endpointName}" is disabled outside development/test environments.`,
     );
   }
+}
+
+export function assertPublicShowcaseAllowed(
+  endpointName: string,
+  envSource?: Record<string, string | undefined>,
+): void {
+  if (!isPublicPreviewEnabled(envSource) && !isDevMockEnabled(envSource)) {
+    throw new Error(
+      `Public showcase adapter for "${endpointName}" is disabled outside development/test or explicit public preview mode.`,
+    );
+  }
+}
+
+export function resolveShowcaseSource(
+  envSource?: Record<string, string | undefined>,
+): "preview" | "dev-mock" {
+  return isPublicPreviewEnabled(envSource) ? "preview" : "dev-mock";
 }

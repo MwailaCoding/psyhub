@@ -27,7 +27,13 @@ export {
   publicService,
   type PublicAnnouncementCohort,
 } from "./public.service";
-export { assertDevMockAllowed, isDevMockEnabled } from "./mocks/guard";
+export {
+  assertDevMockAllowed,
+  assertPublicShowcaseAllowed,
+  isDevMockEnabled,
+  isPublicPreviewEnabled,
+  resolveShowcaseSource,
+} from "./mocks/guard";
 export {
   mockGetAdminOverviewKpis,
   mockGetNotificationPreferences,
